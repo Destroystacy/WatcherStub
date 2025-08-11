@@ -1,0 +1,96 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.4",
+  "serialNumber": "urn:uuid:enterprise-orchestration-system-001",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2025-08-11T22:56:00Z",
+    "tools": [
+      {
+        "vendor": "Enterprise Orchestration Team",
+        "name": "SBOM Generator",
+        "version": "1.0.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "enterprise-orchestration-system",
+      "name": "Enterprise Orchestration System",
+      "version": "1.0.0",
+      "description": "Compliance-grade modular agent orchestration system"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "flask-2.3.3",
+      "name": "Flask",
+      "version": "2.3.3",
+      "description": "Web framework for Python",
+      "licenses": [{"license": {"id": "BSD-3-Clause"}}],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "09c347a92aa7ff4a8e7f3206795f30d826654baf38b873d0744cd571ca609852"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "flask-cors-4.0.0",
+      "name": "Flask-CORS",
+      "version": "4.0.0", 
+      "description": "Cross Origin Resource Sharing extension for Flask",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f268522fcb2f73e2ecdde1ef45e2fd5c71cc48fe12f47820c5cc309a0573d3dc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "jsonschema-4.25.0",
+      "name": "jsonschema",
+      "version": "4.25.0",
+      "description": "JSON Schema validation library",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d71497fef26351a33265337fa77ffeb82423f3ea21283cd9467bb03999266bc4"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "enterprise-orchestration-system",
+      "dependsOn": [
+        "flask-2.3.3",
+        "flask-cors-4.0.0", 
+        "jsonschema-4.25.0"
+      ]
+    }
+  ],
+  "vulnerabilities": [],
+  "properties": [
+    {
+      "name": "system:architecture",
+      "value": "enterprise-orchestration"
+    },
+    {
+      "name": "system:modules",
+      "value": "28"
+    },
+    {
+      "name": "system:compliance-grade",
+      "value": "true"
+    },
+    {
+      "name": "system:autonomous-evolution",
+      "value": "enabled"
+    }
+  ]
+}

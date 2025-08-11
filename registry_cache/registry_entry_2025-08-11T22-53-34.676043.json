@@ -1,0 +1,13 @@
+{
+  "timestamp": "2025-08-11T22:53:34.676043",
+  "module": "validation",
+  "status": "FAILED",
+  "registry_ref": "REG-VALIDATION-exec_20250811_225306",
+  "dry_run": false,
+  "patch_details": {
+    "patch_id": "exec_20250811_225306",
+    "execution_time": "2025-08-11T22:53:34.675815",
+    "validation_status": false,
+    "rollback_available": true
+  }
+}

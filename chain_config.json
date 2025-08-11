@@ -1,5 +1,40 @@
 {
   "version": 7,
+  "globals": {
+    "retry_budget": {
+      "max_retries": 3,
+      "backoff": "exponential_jitter"
+    },
+    "timeouts": {
+      "default_ms": 30000
+    }
+  },
+  "graph": [
+    {"id": "watcher", "module": "watcher_stub_v1", "next": ["registry_sync"]},
+    {"id": "registry_sync", "module": "registry_sync_v1", "next": ["dashboard_log"]},
+    {"id": "dashboard_log", "module": "dashboard_log_v1", "next": ["validate"]},
+    {"id": "validate", "module": "validate_stub_v1", "next": [{"if": "validation_passed", "then": "handoff", "else": "rollback"}]},
+    {"id": "handoff", "module": "handoff_stub_v1", "next": ["archive"]},
+    {"id": "archive", "module": "archive_stub_v1", "next": ["chain"]},
+    {"id": "chain", "module": "chain_stub_v1", "parallel": ["sync", "launch"]},
+    {"id": "sync", "module": "sync_stub_v1", "next": ["summary"]},
+    {"id": "launch", "module": "launch_stub_v1", "next": ["summary"]},
+    {"id": "rollback", "module": "rollback_stub_v1", "next": ["summary"]},
+    {"id": "summary", "module": "chain_summary_v1"}
+  ],
+  "policies": {
+    "egress_allow": [
+      "api.replit.com",
+      "registry.npmjs.org",
+      "pypi.org",
+      "github.com",
+      "raw.githubusercontent.com"
+    ],
+    "mutation_limits": {
+      "per_day": 2,
+      "max_delta": "small"
+    }
+  },
   "chain": {
     "entrypoint": "chain_stub.py",
     "dry_run": false,

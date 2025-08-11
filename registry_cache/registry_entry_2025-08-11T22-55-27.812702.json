@@ -1,0 +1,13 @@
+{
+  "timestamp": "2025-08-11T22:55:27.812702",
+  "module": "sync",
+  "status": "PARTIAL_FAILURE",
+  "registry_ref": "REG-SYNC-exec_20250811_225502",
+  "dry_run": false,
+  "patch_details": {
+    "patch_id": "exec_20250811_225502",
+    "execution_time": "2025-08-11T22:55:27.811819",
+    "validation_status": true,
+    "rollback_available": true
+  }
+}

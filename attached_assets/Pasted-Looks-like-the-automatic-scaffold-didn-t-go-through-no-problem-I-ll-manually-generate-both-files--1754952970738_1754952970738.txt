@@ -1,0 +1,144 @@
+Looks like the automatic scaffold didn’t go through — no problem, I’ll manually generate both files for you right here.
+
+---
+
+📋 Copy & Paste This into `chain_config.schema.json`
+
+{
+  "$id": "https://yourdomain/contracts/chain_config.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chain Config Schema",
+  "type": "object",
+  "required": ["version", "globals", "graph", "policies"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "globals": {
+      "type": "object",
+      "required": ["retry_budget", "timeouts"],
+      "properties": {
+        "retry_budget": {
+          "type": "object",
+          "required": ["max_retries", "backoff"],
+          "properties": {
+            "max_retries": { "type": "integer", "minimum": 0 },
+            "backoff": { "type": "string", "enum": ["none", "fixed", "exponential_jitter"] }
+          }
+        },
+        "timeouts": {
+          "type": "object",
+          "required": ["default_ms"],
+          "properties": {
+            "default_ms": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "graph": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "module"],
+        "properties": {
+          "id": { "type": "string" },
+          "module": { "type": "string" },
+          "next": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "required": ["if", "then"],
+                  "properties": {
+                    "if": { "type": "string" },
+                    "then": { "type": "string" },
+                    "else": { "type": "string" }
+                  }
+                }
+              ]
+            }
+          },
+          "parallel": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "policies": {
+      "type": "object",
+      "properties": {
+        "egress_allow": {
+          "type": "array",
+          "items": { "type": "string", "format": "hostname" }
+        },
+        "mutation_limits": {
+          "type": "object",
+          "properties": {
+            "per_day": { "type": "integer", "minimum": 0 },
+            "max_delta": { "type": "string", "enum": ["small", "medium", "large"] }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
+
+
+---
+
+📋 Copy & Paste This into `health_check.py`
+
+# ================================================
+# Module: health_check
+# Purpose: Validate chain_config.json on boot
+# Version: 0.1
+# Created: 2025-08-11T08:30Z
+# Validation: PENDING
+# Registry-ID: REG-HEALTH-CHECK-001
+# ================================================
+
+import json
+import sys
+from jsonschema import validate, Draft202012Validator
+from jsonschema.exceptions import best_match
+
+CONFIG_PATH = "chain_config.json"
+SCHEMA_PATH = "contracts/chain_config.schema.json"
+
+def validate_config():
+    try:
+        with open(CONFIG_PATH) as f:
+            config = json.load(f)
+        with open(SCHEMA_PATH) as f:
+            schema = json.load(f)
+
+        validator = Draft202012Validator(schema)
+        errors = sorted(validator.iter_errors(config), key=lambda e: e.path)
+        if errors:
+            print("❌ Config validation failed:")
+            print("→", best_match(errors).message)
+            sys.exit(1)
+        else:
+            print("✅ Config validation passed.")
+    except Exception as e:
+        print(f"❌ Error during validation: {e}")
+        sys.exit(1)
+
+if __name__ == "__main__":
+    validate_config()
+
+
+---
+
+✅ What You Get
+
+• Full schema validation of `chain_config.json` before boot
+• Fail-fast behavior with human-readable error messages
+• Ready for CI, dashboard health panel, or `/health` endpoint
+
+
+---
+
+Ready for you to drop your project files now — I’ll review them and generate a targeted ChatGPT prompt for additions and critique.

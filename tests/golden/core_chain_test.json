@@ -1,0 +1,112 @@
+{
+  "test_suite": "core_chain_validation",
+  "version": "1.0",
+  "description": "Golden I/O snapshots for core chain validation",
+  "tests": [
+    {
+      "test_id": "core_chain_basic",
+      "description": "Basic chain execution with validation",
+      "input": {
+        "execution_id": "test_exec_001",
+        "dry_run": true,
+        "modules": ["watcher_stub", "registry_sync", "validate_stub"],
+        "context": {
+          "test_mode": true,
+          "validation_strict": true
+        }
+      },
+      "expected_output": {
+        "status": "completed",
+        "execution_summary": {
+          "modules_executed": 3,
+          "validation_passed": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "module_results": {
+          "watcher_stub": {"status": "completed", "registry_updates": 1},
+          "registry_sync": {"status": "completed", "synced_entries": 1},
+          "validate_stub": {"status": "completed", "validation_result": true}
+        }
+      }
+    },
+    {
+      "test_id": "core_chain_validation_failure",
+      "description": "Chain execution with validation failure triggering rollback",
+      "input": {
+        "execution_id": "test_exec_002",
+        "dry_run": true,
+        "modules": ["watcher_stub", "registry_sync", "validate_stub"],
+        "context": {
+          "test_mode": true,
+          "validation_strict": true,
+          "force_validation_failure": true
+        }
+      },
+      "expected_output": {
+        "status": "completed_with_rollback",
+        "execution_summary": {
+          "modules_executed": 4,
+          "validation_passed": false,
+          "errors": 1,
+          "warnings": 0,
+          "rollback_triggered": true
+        },
+        "module_results": {
+          "watcher_stub": {"status": "completed", "registry_updates": 1},
+          "registry_sync": {"status": "completed", "synced_entries": 1},
+          "validate_stub": {"status": "failed", "validation_result": false},
+          "rollback_stub": {"status": "completed", "rollback_actions": 2}
+        }
+      }
+    },
+    {
+      "test_id": "core_chain_parallel_execution",
+      "description": "Chain with parallel sync and launch operations",
+      "input": {
+        "execution_id": "test_exec_003",
+        "dry_run": true,
+        "modules": ["chain_stub", "sync_stub", "launch_stub"],
+        "context": {
+          "test_mode": true,
+          "parallel_enabled": true
+        }
+      },
+      "expected_output": {
+        "status": "completed",
+        "execution_summary": {
+          "modules_executed": 3,
+          "parallel_operations": 2,
+          "validation_passed": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "module_results": {
+          "chain_stub": {"status": "completed", "coordination_successful": true},
+          "sync_stub": {"status": "completed", "sync_operations": 1},
+          "launch_stub": {"status": "completed", "deployment_successful": true}
+        }
+      }
+    }
+  ],
+  "validation_rules": {
+    "required_fields": [
+      "status",
+      "execution_summary",
+      "module_results"
+    ],
+    "status_values": ["completed", "completed_with_rollback", "failed"],
+    "module_statuses": ["completed", "failed", "skipped"],
+    "metrics_validation": {
+      "modules_executed": {"type": "integer", "minimum": 1},
+      "errors": {"type": "integer", "minimum": 0},
+      "warnings": {"type": "integer", "minimum": 0}
+    }
+  },
+  "metadata": {
+    "created_at": "2025-08-11T22:56:00Z",
+    "created_by": "enterprise_orchestration_system",
+    "last_updated": "2025-08-11T22:56:00Z",
+    "test_environment": "autonomous_validation"
+  }
+}
