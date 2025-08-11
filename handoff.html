@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Handoff Viewer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .header h1 { color: #2d3748; font-size: 2.2em; font-weight: 700; }
+        .header .subtitle { color: #718096; font-size: 1.1em; margin-top: 8px; }
+        
+        .handoff-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .metric-value { font-size: 1.8em; font-weight: 700; margin-bottom: 4px; }
+        .metric-label { font-size: 0.9em; opacity: 0.9; }
+        
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        
+        .module-card {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .module-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .module-name { font-weight: 600; color: #2d3748; }
+        .status-badge {
+            background: #48bb78;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+        
+        .module-details {
+            font-size: 0.9em;
+            color: #718096;
+            line-height: 1.5;
+        }
+        
+        .handoff-notes {
+            background: #f7fafc;
+            border-left: 4px solid #4f46e5;
+            padding: 16px;
+            border-radius: 4px;
+            margin-top: 24px;
+        }
+        
+        .error { color: #e53e3e; text-align: center; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>System Handoff Viewer</h1>
+            <div class="subtitle">Enterprise Orchestration System State Transfer</div>
+        </div>
+
+        <div id="handoff-container">
+            <div class="error">Loading handoff data...</div>
+        </div>
+    </div>
+
+    <script>
+        async function loadHandoffData() {
+            try {
+                const response = await fetch('./handoff_payload.json');
+                const data = await response.json();
+                renderHandoffData(data);
+            } catch (err) {
+                document.getElementById('handoff-container').innerHTML = 
+                    '<div class="error">Error loading handoff data. Please ensure handoff_payload.json exists.</div>';
+            }
+        }
+
+        function renderHandoffData(data) {
+            const handoff = data.handoff_payload || data.handoff || data;
+            const container = document.getElementById('handoff-container');
+            
+            const metrics = handoff.execution_context || {};
+            const moduleRegistry = handoff.module_registry || {};
+            const modules = handoff.modules || [];
+            
+            container.innerHTML = `
+                <div class="handoff-card">
+                    <h2>System Metrics</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-value">${metrics.execution_cycles || 'N/A'}</div>
+                            <div class="metric-label">Execution Cycles</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">${moduleRegistry.total_modules || modules.length || 'N/A'}</div>
+                            <div class="metric-label">Total Modules</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">${metrics.success_rate || 'N/A'}</div>
+                            <div class="metric-label">Success Rate</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">${moduleRegistry.health_status || 'HEALTHY'}</div>
+                            <div class="metric-label">System Health</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="handoff-card">
+                    <h2>Module Registry</h2>
+                    <div class="module-grid">
+                        ${modules.map(module => `
+                            <div class="module-card">
+                                <div class="module-header">
+                                    <div class="module-name">${module.name}</div>
+                                    <div class="status-badge">${module.status}</div>
+                                </div>
+                                <div class="module-details">
+                                    Registry ID: ${module.registry_id}<br>
+                                    Last Run: ${module.last_run || 'N/A'}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                ${handoff.handoff_notes ? `
+                    <div class="handoff-notes">
+                        <strong>Handoff Notes:</strong><br>
+                        ${handoff.handoff_notes}
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        // Load data immediately
+        loadHandoffData();
+        
+        // Auto-refresh every 60 seconds
+        setInterval(loadHandoffData, 60000);
+    </script>
+</body>
+</html>

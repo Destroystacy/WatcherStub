@@ -81,6 +81,8 @@ Edit `chain_config.json` to enable/disable modules and configure execution param
 ├── registry.json              # Module registry and status
 ├── status.json                # Live system health snapshot
 ├── dashboard.html             # Visual status dashboard
+├── handoff.html               # System state transfer viewer
+├── handoff_payload.json       # Peer agent transfer data
 └── status_monitor.py          # Live status updates
 ```
 
