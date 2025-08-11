@@ -12,6 +12,9 @@ import time
 import os
 from datetime import datetime
 
+# Alias for compatibility with main orchestrator
+Watcher = None
+
 class RegistryWatcher:
     def __init__(self, registry_path, interval=60):
         self.registry_path = registry_path
@@ -45,6 +48,9 @@ class RegistryWatcher:
             else:
                 print(f"[{timestamp}] No updates detected.")
             time.sleep(self.interval)
+
+# Create alias for main orchestrator compatibility
+Watcher = RegistryWatcher
 
 # Example usage
 if __name__ == "__main__":

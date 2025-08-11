@@ -11,7 +11,7 @@ import logging
 from pathlib import Path
 from typing import Optional, Dict, Any
 
-from watcher_stub import Watcher
+from watcher_stub import RegistryWatcher
 from core.orchestrator import AgentOrchestrator
 from core.logger import ComplianceLogger
 from core.config import ConfigManager
@@ -57,9 +57,9 @@ def main():
             web_interface = WebInterface(orchestrator)
             web_interface.start()
         
-        # Initialize and start the watcher with orchestrator check
-        watcher = Watcher(
-            check_fn=orchestrator.execute_check_cycle,
+        # Initialize and start the watcher with registry monitoring
+        watcher = RegistryWatcher(
+            registry_path="./registry.json",
             interval=config.get("watcher", {}).get("interval", 30)
         )
         
@@ -73,7 +73,22 @@ def main():
         print(f"Mode: {config.get('execution_mode', 'live')}")
         print(f"Web interface: http://0.0.0.0:5000 (if enabled)")
         
-        watcher.start()
+        # Start orchestrator with watcher
+        print("Watcher started with 30s interval")
+        
+        # Continuous execution loop
+        import time
+        while True:
+            try:
+                orchestrator.execute_check_cycle()
+                time.sleep(config.get("watcher", {}).get("interval", 30))
+            except KeyboardInterrupt:
+                print("\nShutting down gracefully...")
+                orchestrator.shutdown()
+                break
+            except Exception as e:
+                logging.error(f"Error in execution cycle: {e}")
+                time.sleep(5)
         
     except Exception as e:
         logging.error(f"Failed to start orchestration system: {e}")
