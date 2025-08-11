@@ -1,0 +1,125 @@
+{
+  "report_type": "validation",
+  "generated_at": "2025-08-11T20:02:23.396468",
+  "agent_name": "validation",
+  "validation_record": {
+    "validation_id": "validation_20250811_200215",
+    "timestamp": "2025-08-11T20:02:23.396448",
+    "validation_types": [
+      "syntax",
+      "security",
+      "compliance"
+    ],
+    "results": {
+      "syntax": {
+        "validation_type": "syntax",
+        "rules_checked": 2,
+        "errors": 10,
+        "warnings": 0,
+        "issues": [
+          {
+            "rule": "json_syntax",
+            "severity": "error",
+            "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+            "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+            "line": 9
+          },
+          {
+            "rule": "json_syntax",
+            "severity": "error",
+            "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+            "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+            "line": 9
+          },
+          {
+            "rule": "json_syntax",
+            "severity": "error",
+            "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+            "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+            "line": 9
+          },
+          {
+            "rule": "json_syntax",
+            "severity": "error",
+            "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+            "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+            "line": 9
+          },
+          {
+            "rule": "json_syntax",
+            "severity": "error",
+            "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+            "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+            "line": 9
+          },
+          {
+            "rule": "json_syntax",
+            "severity": "error",
+            "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+            "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+            "line": 9
+          },
+          {
+            "rule": "json_syntax",
+            "severity": "error",
+            "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+            "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+            "line": 9
+          },
+          {
+            "rule": "json_syntax",
+            "severity": "error",
+            "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+            "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+            "line": 9
+          },
+          {
+            "rule": "json_syntax",
+            "severity": "error",
+            "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+            "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+            "line": 9
+          },
+          {
+            "rule": "json_syntax",
+            "severity": "error",
+            "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+            "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+            "line": 9
+          }
+        ]
+      },
+      "security": {
+        "validation_type": "security",
+        "rules_checked": 2,
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      },
+      "compliance": {
+        "validation_type": "compliance",
+        "rules_checked": 2,
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      }
+    },
+    "total_errors": 10,
+    "total_warnings": 0,
+    "status": "completed_with_errors"
+  },
+  "summary": {
+    "total_errors": 10,
+    "total_warnings": 0,
+    "validation_types": [
+      "syntax",
+      "security",
+      "compliance"
+    ],
+    "status": "completed_with_errors"
+  },
+  "recommendations": [
+    "Address 10 error(s) in syntax validation",
+    "Consider reviewing validation rules and system configuration"
+  ]
+}

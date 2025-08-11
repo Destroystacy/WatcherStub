@@ -86,6 +86,12 @@
         "enabled": true,
         "validate": false,
         "trigger": true
+      },
+      {
+        "name": "status_monitor",
+        "enabled": true,
+        "validate": false,
+        "trigger": false
       }
     ]
   }

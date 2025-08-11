@@ -18,7 +18,9 @@ The orchestration framework manages multiple specialized agents (validation, pat
 
 **SUMMARY WATCHER**: Auto-triggered summary generation with summary_watcher.py module that monitors chain completion and generates markdown summaries automatically for enhanced traceability and review capabilities.
 
-**ENHANCED PROJECT STRUCTURE**: Complete documentation ecosystem with README.md system overview, status.json health monitoring, and comprehensive file organization for improved development workflow and peer review.
+**ENHANCED PROJECT STRUCTURE**: Complete documentation ecosystem with README.md system overview, status.json health monitoring, dashboard.html visual interface, and comprehensive file organization for improved development workflow and peer review.
+
+**STATUS MONITORING**: Live system health tracking with status_monitor.py module that updates status.json with real-time module data and dashboard.html providing visual monitoring interface with auto-refresh capabilities.
 
 **MOBILE-FIRST CONFIGURATION**: Environment configuration (config.env) with mobile workspace setup, registry sync intervals, and cross-platform pathing optimized for Replit IDE and mobile orchestration.
 

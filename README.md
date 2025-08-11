@@ -2,7 +2,7 @@
 
 ## Overview
 
-Enterprise-level orchestration framework with 12 specialized modules providing comprehensive lifecycle management, dynamic chain execution, and compliance tracking for regulated environments.
+Enterprise-level orchestration framework with 15 specialized modules providing comprehensive lifecycle management, dynamic chain execution, compliance tracking, and visual dashboard monitoring for regulated environments.
 
 ## System Architecture
 
@@ -13,7 +13,7 @@ Enterprise-level orchestration framework with 12 specialized modules providing c
 - **Compliance Tracking**: Enterprise-grade audit trails and rollback capabilities
 - **Web Interface**: 46 API endpoints for monitoring and management
 
-### Module Registry (12 Active Modules)
+### Module Registry (15 Active Modules)
 1. `watcher_stub` - Registry polling and trigger management
 2. `patch_stub` - System updates and patch application
 3. `registry_sync` - External system synchronization
@@ -28,6 +28,7 @@ Enterprise-level orchestration framework with 12 specialized modules providing c
 12. `chain_report` - Execution result logging
 13. `chain_summary` - Markdown summary generation
 14. `summary_watcher` - Auto-triggered summary generation
+15. `status_monitor` - Live status.json updates
 
 ## Quick Start
 
@@ -77,7 +78,9 @@ Edit `chain_config.json` to enable/disable modules and configure execution param
 ├── chain_stub.py              # Dynamic chain orchestrator
 ├── chain_config.json          # Execution configuration
 ├── registry.json              # Module registry and status
-└── status.json                # Live system health snapshot
+├── status.json                # Live system health snapshot
+├── dashboard.html             # Visual status dashboard
+└── status_monitor.py          # Live status updates
 ```
 
 ## Compliance Features
