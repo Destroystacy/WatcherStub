@@ -1,0 +1,136 @@
+{
+  "$id": "chain_config.v1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Enterprise Chain Configuration Schema",
+  "description": "Defines the structure for orchestration chain configurations",
+  "type": "object",
+  "required": ["version", "globals", "graph", "policies"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Configuration schema version"
+    },
+    "globals": {
+      "type": "object",
+      "properties": {
+        "retry_budget": {
+          "type": "object",
+          "properties": {
+            "max_retries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "backoff": {
+              "enum": ["linear", "exponential", "exponential_jitter"]
+            }
+          },
+          "required": ["max_retries", "backoff"]
+        },
+        "timeouts": {
+          "type": "object",
+          "properties": {
+            "default_ms": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 600000
+            }
+          },
+          "required": ["default_ms"]
+        }
+      },
+      "required": ["retry_budget", "timeouts"]
+    },
+    "graph": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "module"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "module": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*_v\\d+$"
+          },
+          "next": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "if": {
+                      "type": "string"
+                    },
+                    "then": {
+                      "type": "string"
+                    },
+                    "else": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["if", "then", "else"]
+                }
+              }
+            ]
+          },
+          "parallel": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "canary": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "percentage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        }
+      }
+    },
+    "policies": {
+      "type": "object",
+      "properties": {
+        "egress_allow": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "hostname"
+          }
+        },
+        "mutation_limits": {
+          "type": "object",
+          "properties": {
+            "per_day": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "max_delta": {
+              "enum": ["small", "medium", "large"]
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

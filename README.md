@@ -2,7 +2,7 @@
 
 ## Overview
 
-Enterprise-level orchestration framework with 23 specialized modules providing comprehensive lifecycle management, dynamic chain execution, compliance tracking, versioned snapshots, intelligent configuration evolution, enterprise-grade rollback capabilities with comprehensive audit logging and professional visual monitoring including spec diff visualization, and seamless collaboration capabilities for regulated environments.
+Enterprise-level orchestration framework with 26 specialized modules providing comprehensive lifecycle management, dynamic chain execution with circuit breakers and retries, compliance tracking with policy enforcement, versioned snapshots, intelligent configuration evolution with canary deployments, enterprise-grade rollback capabilities with comprehensive audit logging, and professional visual monitoring including spec diff visualization for regulated environments.
 
 ## System Architecture
 
@@ -13,7 +13,7 @@ Enterprise-level orchestration framework with 23 specialized modules providing c
 - **Compliance Tracking**: Enterprise-grade audit trails and rollback capabilities
 - **Web Interface**: 46 API endpoints for monitoring and management
 
-### Module Registry (23 Active Modules)
+### Module Registry (26 Active Modules)
 1. `watcher_stub` - Registry polling and trigger management
 2. `patch_stub` - System updates and patch application
 3. `registry_sync` - External system synchronization
@@ -37,6 +37,9 @@ Enterprise-level orchestration framework with 23 specialized modules providing c
 21. `rollback_logger` - Comprehensive audit logging for all rollback operations
 22. `rollback_viewer` - Professional visual interface for rollback event monitoring
 23. `chain_diff_viewer` - Visual comparison of original vs mutated chain specifications
+24. `policy_engine` - Enterprise policy enforcement with mutation budgets and egress control
+25. `execution_engine` - Circuit breakers, retries, idempotency, and audit logging
+26. `canary_simulator` - Shadow execution and promotion gates for safe deployments
 
 ## Quick Start
 

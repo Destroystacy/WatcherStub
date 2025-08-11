@@ -1,0 +1,28 @@
+{
+  "mutation_limits": {
+    "per_day": 2,
+    "max_delta": "small",
+    "approval_required_for": ["CRITICAL", "HIGH"]
+  },
+  "egress_allow": [
+    "api.replit.com",
+    "registry.npmjs.org",
+    "pypi.org", 
+    "github.com",
+    "raw.githubusercontent.com"
+  ],
+  "escalations": {
+    "sla_breach": {
+      "threshold_minutes": 30,
+      "contacts": ["on_call_engineer", "team_lead"]
+    },
+    "canary_failure": {
+      "threshold_failures": 3,
+      "contacts": ["deployment_team", "security_team"]
+    }
+  },
+  "secrets_scoping": {
+    "rotation_days": 30,
+    "per_module_capabilities": true
+  }
+}

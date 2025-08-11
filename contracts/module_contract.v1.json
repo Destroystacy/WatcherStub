@@ -1,0 +1,71 @@
+{
+  "$id": "module_contract.v1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Enterprise Module Contract Schema",
+  "description": "Defines the interface contract for all orchestration modules",
+  "type": "object",
+  "required": ["name", "version", "inputs", "outputs", "side_effects", "idempotent"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Module identifier in snake_case"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version (major.minor.patch)"
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Expected input parameters and their schemas"
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Guaranteed output structure"
+    },
+    "side_effects": {
+      "type": "array",
+      "items": {
+        "enum": ["network", "fs", "db", "email", "exec", "none"]
+      },
+      "description": "External systems this module interacts with"
+    },
+    "idempotent": {
+      "type": "boolean",
+      "description": "Whether repeated calls with same input produce same result"
+    },
+    "timeout_ms": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 300000,
+      "default": 30000,
+      "description": "Maximum execution time in milliseconds"
+    },
+    "max_retries": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5,
+      "default": 3,
+      "description": "Maximum retry attempts on transient failures"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Required system capabilities or secrets"
+    },
+    "egress_domains": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "hostname"
+      },
+      "description": "Allowed external domains for network calls"
+    }
+  },
+  "additionalProperties": false
+}

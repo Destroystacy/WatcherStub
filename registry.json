@@ -139,10 +139,28 @@
       "registry_id": "REG-ROLLBACK-VIEWER-001"
     },
     "chain_diff_viewer": {
-      "version": "0.1",
+      "version": "0.1", 
       "status": "validated",
       "last_run": "2025-08-11T22:32Z",
       "registry_id": "REG-CHAIN-DIFF-VIEWER-001"
+    },
+    "policy_engine": {
+      "version": "1.0",
+      "status": "validated", 
+      "last_run": "2025-08-11T22:39Z",
+      "registry_id": "REG-POLICY-ENGINE-001"
+    },
+    "execution_engine": {
+      "version": "1.0",
+      "status": "validated",
+      "last_run": "2025-08-11T22:39Z", 
+      "registry_id": "REG-EXECUTION-ENGINE-001"
+    },
+    "canary_simulator": {
+      "version": "1.0",
+      "status": "validated",
+      "last_run": "2025-08-11T22:39Z",
+      "registry_id": "REG-CANARY-SIMULATOR-001"
     }
   }
 }
