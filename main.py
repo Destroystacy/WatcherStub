@@ -79,5 +79,26 @@ def main():
         logging.error(f"Failed to start orchestration system: {e}")
         sys.exit(1)
 
+def test_registry_sync():
+    """Test the registry sync integration with patch stub."""
+    from patch_stub import apply_patch
+    from registry_sync import sync_registry
+
+    mock_payload = {
+        "module": "watcher_stub",
+        "action": "triggered",
+        "registry_ref": "REG-WATCHER-001"
+    }
+
+    patch_result = apply_patch(mock_payload, dry_run=True)
+    registry_entry = sync_registry(patch_result, dry_run=True)
+    
+    print(f"[Test] Patch result: {patch_result}")
+    print(f"[Test] Registry entry: {registry_entry}")
+
 if __name__ == "__main__":
-    main()
+    # Test registry sync integration if requested
+    if len(sys.argv) > 1 and sys.argv[1] == "test":
+        test_registry_sync()
+    else:
+        main()

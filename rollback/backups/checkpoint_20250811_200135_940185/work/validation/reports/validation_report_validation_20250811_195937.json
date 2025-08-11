@@ -1,0 +1,68 @@
+{
+  "report_type": "validation",
+  "generated_at": "2025-08-11T19:59:47.926366",
+  "agent_name": "validation",
+  "validation_record": {
+    "validation_id": "validation_20250811_195937",
+    "timestamp": "2025-08-11T19:59:47.926348",
+    "validation_types": [
+      "syntax",
+      "security",
+      "compliance"
+    ],
+    "results": {
+      "syntax": {
+        "validation_type": "syntax",
+        "rules_checked": 2,
+        "errors": 2,
+        "warnings": 0,
+        "issues": [
+          {
+            "rule": "json_syntax",
+            "severity": "error",
+            "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+            "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+            "line": 9
+          },
+          {
+            "rule": "json_syntax",
+            "severity": "error",
+            "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+            "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+            "line": 9
+          }
+        ]
+      },
+      "security": {
+        "validation_type": "security",
+        "rules_checked": 2,
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      },
+      "compliance": {
+        "validation_type": "compliance",
+        "rules_checked": 2,
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      }
+    },
+    "total_errors": 2,
+    "total_warnings": 0,
+    "status": "completed_with_errors"
+  },
+  "summary": {
+    "total_errors": 2,
+    "total_warnings": 0,
+    "validation_types": [
+      "syntax",
+      "security",
+      "compliance"
+    ],
+    "status": "completed_with_errors"
+  },
+  "recommendations": [
+    "Address 2 error(s) in syntax validation"
+  ]
+}
