@@ -1,0 +1,19 @@
+{
+  "agent_id": "api_peer_agent",
+  "timestamp": "2025-08-11 20:40:04",
+  "source_registry": "registry_cache/registry_entry_2025-08-11T20-07-35.247819.json",
+  "handoff_data": {
+    "timestamp": "2025-08-11T20:07:35.247819",
+    "module": "watcher_stub",
+    "status": "SUCCESS",
+    "registry_ref": "REG-WATCHER-001",
+    "dry_run": true,
+    "patch_details": {
+      "patch_id": "patch_2025-08-11T20-07-35_241636",
+      "execution_time": "2025-08-11T20:07:35.241636",
+      "validation_status": true,
+      "rollback_available": true
+    }
+  },
+  "validation_marker": "handoff_1754944804"
+}

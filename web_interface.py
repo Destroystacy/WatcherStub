@@ -424,6 +424,110 @@ class WebInterface:
                     "timestamp": datetime.now().isoformat()
                 }), 500
         
+        @self.app.route('/api/handoff/prepare', methods=['POST'])
+        def prepare_handoff_api():
+            """Prepare a handoff payload for peer agent communication."""
+            try:
+                import handoff_stub
+                data = request.get_json() or {}
+                
+                registry_path = data.get('registry_path', '')
+                handoff_path = data.get('handoff_path', 'handoffs/handoff.json')
+                agent_id = data.get('agent_id', 'peer_agent_01')
+                
+                if not registry_path:
+                    return jsonify({
+                        "success": False,
+                        "error": "registry_path is required",
+                        "timestamp": datetime.now().isoformat()
+                    }), 400
+                
+                result = handoff_stub.prepare_handoff(registry_path, handoff_path, agent_id)
+                
+                return jsonify({
+                    "success": result["status"] == "success",
+                    "data": result,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Handoff stub module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/handoff/list')
+        def list_handoffs():
+            """List available handoff files."""
+            try:
+                import handoff_stub
+                handoff_dir = request.args.get('directory', 'handoffs')
+                
+                result = handoff_stub.list_handoff_files(handoff_dir)
+                
+                return jsonify({
+                    "success": True,
+                    "data": result,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Handoff stub module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/handoff/validate', methods=['POST'])
+        def validate_handoff_api():
+            """Validate a handoff payload."""
+            try:
+                import handoff_stub
+                data = request.get_json() or {}
+                
+                handoff_path = data.get('handoff_path', '')
+                
+                if not handoff_path:
+                    return jsonify({
+                        "success": False,
+                        "error": "handoff_path is required",
+                        "timestamp": datetime.now().isoformat()
+                    }), 400
+                
+                result = handoff_stub.validate_handoff_payload(handoff_path)
+                
+                return jsonify({
+                    "success": result["status"] == "success",
+                    "data": result,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Handoff stub module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
         @self.app.route('/health')
         def health_check():
             """Health check endpoint."""

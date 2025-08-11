@@ -72,8 +72,12 @@ Preferred communication style: Simple, everyday language.
 - **Registry Sync Module**: User-provided `registry_sync.py` module integrated with compliance-grade logging and persistence
 - **Registry Cache**: Local caching system for reliable registry entry storage and retrieval
 - **Dashboard Log Module**: User-provided `dashboard_log.py` module for mobile-first orchestration with audit-safe traceability, automatically appends registry entries and dry-run results to timestamped log files
-- **API Endpoints**: New web interface endpoints for monitoring and cleanup operations:
+- **Handoff Stub Module**: User-provided `handoff_stub.py` module for peer agent handoff with registry data transfer capabilities, including payload validation and directory management
+- **API Endpoints**: New web interface endpoints for monitoring and operation management:
   - `/api/registry-sync/status` - Registry sync status and recent entries
   - `/api/registry-sync/cleanup` - Registry cache cleanup
   - `/api/dashboard-log/status` - Dashboard log statistics and recent entries
   - `/api/dashboard-log/cleanup` - Dashboard log archiving and cleanup
+  - `/api/handoff/prepare` - Prepare handoff payloads for peer agent communication
+  - `/api/handoff/list` - List available handoff files
+  - `/api/handoff/validate` - Validate handoff payload integrity
