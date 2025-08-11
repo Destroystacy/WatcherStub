@@ -2,7 +2,7 @@
 
 ## Overview
 
-Enterprise-level orchestration framework with 16 specialized modules providing comprehensive lifecycle management, dynamic chain execution, compliance tracking, and visual dashboard monitoring for regulated environments.
+Enterprise-level orchestration framework with 18 specialized modules providing comprehensive lifecycle management, dynamic chain execution, compliance tracking, versioned snapshots, and seamless collaboration capabilities for regulated environments.
 
 ## System Architecture
 
@@ -13,7 +13,7 @@ Enterprise-level orchestration framework with 16 specialized modules providing c
 - **Compliance Tracking**: Enterprise-grade audit trails and rollback capabilities
 - **Web Interface**: 46 API endpoints for monitoring and management
 
-### Module Registry (16 Active Modules)
+### Module Registry (18 Active Modules)
 1. `watcher_stub` - Registry polling and trigger management
 2. `patch_stub` - System updates and patch application
 3. `registry_sync` - External system synchronization
@@ -30,6 +30,8 @@ Enterprise-level orchestration framework with 16 specialized modules providing c
 14. `summary_watcher` - Auto-triggered summary generation
 15. `status_monitor` - Live status.json updates
 16. `status_updater` - Automatic status refresh after chain runs
+17. `chain_archiver` - Versioned snapshots and rollback capability
+18. `sync_trigger` - One-click Replit ↔ Copilot synchronization
 
 ## Quick Start
 

@@ -101,6 +101,18 @@
       "status": "validated",
       "last_run": "2025-08-11T21:54Z",
       "registry_id": "REG-STATUS-UPDATER-001"
+    },
+    "chain_archiver": {
+      "version": "0.1",
+      "status": "validated",
+      "last_run": "2025-08-11T22:15Z",
+      "registry_id": "REG-CHAIN-ARCHIVER-001"
+    },
+    "sync_trigger": {
+      "version": "0.1", 
+      "status": "validated",
+      "last_run": "2025-08-11T22:15Z",
+      "registry_id": "REG-SYNC-TRIGGER-001"
     }
   }
 }

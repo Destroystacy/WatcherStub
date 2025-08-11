@@ -1,0 +1,22 @@
+{
+  "archive_metadata": {
+    "created": "2025-08-11T22:16:25.838401",
+    "version": "1.0",
+    "total_snapshots": 1,
+    "last_update": "2025-08-11T22:16:25.858499"
+  },
+  "snapshots": [
+    {
+      "timestamp": "20250811_221625",
+      "iso_datetime": "2025-08-11T22:16:25.840153",
+      "description": "Manual archive via chain_archiver.py",
+      "system_metrics": {
+        "execution_cycles": 121,
+        "total_modules": 14,
+        "orchestrator_health": "HEALTHY"
+      },
+      "files_count": 6,
+      "archive_path": "archives/snapshot_20250811_221625"
+    }
+  ]
+}
