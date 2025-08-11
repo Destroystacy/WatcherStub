@@ -125,6 +125,12 @@
       "status": "validated",
       "last_run": "2025-08-11T22:24Z", 
       "registry_id": "REG-ROLLBACK-MANAGER-001"
+    },
+    "rollback_logger": {
+      "version": "0.1",
+      "status": "validated",
+      "last_run": "2025-08-11T22:26Z",
+      "registry_id": "REG-ROLLBACK-LOGGER-001"
     }
   }
 }

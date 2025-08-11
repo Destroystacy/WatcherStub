@@ -205,6 +205,21 @@ def log_rollback_operation(snapshot_timestamp, snapshot_info, restored_files, fa
         "rollback_status": "SUCCESS" if restored_files and not failed_files else "PARTIAL" if restored_files else "FAILED"
     }
     
+    # Enhanced logging with rollback_logger integration
+    try:
+        from rollback_logger import log_rollback_event
+        log_rollback_event(
+            snapshot_timestamp, 
+            restored_files, 
+            failed_files, 
+            backup_dir,
+            rollback_entry["rollback_status"]
+        )
+    except ImportError:
+        print("[ROLLBACK] rollback_logger not available, using basic logging")
+    except Exception as e:
+        print(f"[ROLLBACK] Enhanced logging failed: {e}")
+    
     # Load existing log or create new one
     rollback_log = []
     if os.path.exists(ROLLBACK_LOG):
