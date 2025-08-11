@@ -227,3 +227,6 @@ if __name__ == "__main__":
         # Fallback test
         result = prepare_handoff("registry_log.json", "handoff_payload.json")
         print(result)
+def main():
+    print("[handoff_stub] Handoff package prepared.")
+    return {"status": "handoff_ready"}

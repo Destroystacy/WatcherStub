@@ -387,3 +387,6 @@ if __name__ == "__main__":
     # Get statistics
     stats = manager.get_rollback_statistics()
     print(f"Rollback statistics: {stats['total_rollbacks']} total rollbacks")
+def main():
+    print("[rollback_stub] Rollback simulated.")
+    return {"status": "rolled_back", "dry_run": True}

@@ -62,3 +62,7 @@ def apply_patch(payload: Dict[str, Any], dry_run: bool = True) -> Dict[str, Any]
         print(f"[Patch Stub] Dashboard log error: {e}")
     
     return patch_result
+
+def main():
+    print("[patch_stub] Dry-run patch applied.")
+    return {"status": "patched", "dry_run": True}

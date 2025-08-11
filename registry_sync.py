@@ -118,3 +118,6 @@ def cleanup_old_entries(days_to_keep: int = 30) -> int:
         print(f"[Registry Sync] Cleanup failed: {e}")
     
     return cleaned_count
+def main():
+    print("[registry_sync] Registry sync simulated.")
+    return {"status": "synced", "dry_run": True}

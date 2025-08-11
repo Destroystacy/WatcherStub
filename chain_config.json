@@ -1,7 +1,7 @@
 {
   "chain": {
     "entrypoint": "chain_stub.py",
-    "dry_run": true,
+    "dry_run": false,
     "modules": [
       {
         "name": "watcher_stub",

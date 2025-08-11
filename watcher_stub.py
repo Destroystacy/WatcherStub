@@ -52,6 +52,10 @@ class RegistryWatcher:
 # Create alias for main orchestrator compatibility
 Watcher = RegistryWatcher
 
+def main():
+    print("[watcher_stub] Trigger check simulated.")
+    return {"status": "triggered"}
+
 # Example usage
 if __name__ == "__main__":
     watcher = RegistryWatcher(registry_path="./registry.json", interval=60)

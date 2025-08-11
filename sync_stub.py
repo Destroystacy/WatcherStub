@@ -578,3 +578,6 @@ if __name__ == "__main__":
     print(f"Cleanup Result: {cleanup_result['files_examined']} examined, {cleanup_result['files_removed']} removed")
     
     print("=== Registry Sync Integration Complete ===")
+def main():
+    print("[sync_stub] Registry sync finalized.")
+    return {"status": "sync_complete"}

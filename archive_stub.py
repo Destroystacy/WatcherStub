@@ -325,3 +325,6 @@ if __name__ == '__main__':
     # Get statistics
     stats = archiver.get_archive_statistics()
     print(f"Archive statistics: {json.dumps(stats, indent=2)}")
+def main():
+    print("[archive_stub] Archive stored.")
+    return {"status": "archived"}
