@@ -97,6 +97,13 @@ def run_chain():
     # Generate summary if modules were executed
     if module_results:
         generate_summary("Orchestration Chain", module_results)
+        
+        # Update status.json after successful chain run
+        try:
+            from status_updater import update_after_chain_run
+            update_after_chain_run()
+        except ImportError:
+            pass  # status_updater not available
 
 # Entry point
 if __name__ == "__main__":

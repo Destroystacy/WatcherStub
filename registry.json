@@ -95,6 +95,12 @@
       "status": "validated",
       "last_run": "2025-08-11T21:51Z",
       "registry_id": "REG-STATUS-MONITOR-001"
+    },
+    "status_updater": {
+      "version": "0.1",
+      "status": "validated",
+      "last_run": "2025-08-11T21:54Z",
+      "registry_id": "REG-STATUS-UPDATER-001"
     }
   }
 }

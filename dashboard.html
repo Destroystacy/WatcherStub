@@ -1,28 +1,38 @@
+<!-- ================================================
+File: dashboard.html
+Purpose: Render module health snapshot visually
+Version: 0.2
+Created: 2025-08-11T21:50Z
+Enhanced: 2025-08-11T21:54Z
+Validation: VALIDATED
+Registry-ID: REG-DASHBOARD-002
+================================================ -->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orchestration System Dashboard</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .container { max-width: 1400px; margin: 0 auto; }
-        .header {
-            background: rgba(255,255,255,0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 24px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
-        }
-        .header h1 { color: #2d3748; font-size: 2.5em; font-weight: 700; }
-        .header .subtitle { color: #718096; font-size: 1.1em; margin-top: 8px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Orchestration System Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .header {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    .header h1 { color: #2d3748; font-size: 2.5em; font-weight: 700; }
+    .header .subtitle { color: #718096; font-size: 1.1em; margin-top: 8px; }
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -262,15 +272,73 @@
     </div>
 
     <script>
-        // Auto-refresh every 30 seconds
-        setTimeout(() => {
-            window.location.reload();
-        }, 30000);
+        async function loadStatus() {
+            try {
+                const response = await fetch("./status.json");
+                const data = await response.json();
+                
+                // Update system metrics
+                updateSystemMetrics(data);
+                
+                // Update module cards
+                updateModuleCards(data);
+                
+                console.log('🚀 Dashboard updated with live data');
+            } catch (err) {
+                console.error('Error loading status:', err);
+            }
+        }
+
+        function updateSystemMetrics(data) {
+            const snapshot = data.status_snapshot;
+            const metrics = data.performance_metrics;
+            
+            // Update key metrics if elements exist
+            const healthElement = document.querySelector('.metric-value[style*="color: #48bb78"]');
+            if (healthElement) healthElement.textContent = snapshot.orchestrator_health;
+            
+            const moduleCountElement = document.querySelector('.metric-card:nth-child(2) .metric-value');
+            if (moduleCountElement) moduleCountElement.textContent = snapshot.total_modules;
+            
+            const cycleCountElement = document.querySelector('.metric-card:nth-child(3) .metric-value');
+            if (cycleCountElement) cycleCountElement.textContent = snapshot.execution_cycles + '+';
+        }
+
+        function updateModuleCards(data) {
+            const modules = data.modules;
+            
+            // Update individual module status badges
+            Object.entries(modules).forEach(([name, info]) => {
+                const moduleCard = Array.from(document.querySelectorAll('.module-name')).find(el => 
+                    el.textContent.trim() === name
+                )?.closest('.module-card');
+                
+                if (moduleCard) {
+                    const statusBadge = moduleCard.querySelector('.status-badge');
+                    if (statusBadge) {
+                        statusBadge.textContent = info.status;
+                        statusBadge.className = `status-badge ${info.status === 'HEALTHY' ? '' : 'warning'}`;
+                    }
+                    
+                    // Update last checked time
+                    const details = moduleCard.querySelector('.module-details');
+                    if (details && info.last_checked) {
+                        const lastCheckedRegex = /Last run: [^<\n]+/;
+                        const lastCheckedText = `Last run: ${info.last_checked}`;
+                        details.innerHTML = details.innerHTML.replace(lastCheckedRegex, lastCheckedText);
+                    }
+                }
+            });
+        }
+
+        // Load status immediately and set up auto-refresh
+        loadStatus();
+        setInterval(loadStatus, 30000); // Refresh every 30 seconds
 
         // Add real-time status updates
-        console.log('🚀 Orchestration System Dashboard loaded');
-        console.log('📊 Monitoring 14 modules with 120+ execution cycles');
-        console.log('✅ System health: HEALTHY | Compliance: ACTIVE');
+        console.log('🚀 Orchestration System Dashboard loaded with live JSON integration');
+        console.log('📊 Auto-refresh enabled: 30-second intervals');
+        console.log('✅ System health monitoring: ACTIVE');
     </script>
 </body>
 </html>

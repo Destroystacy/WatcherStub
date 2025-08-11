@@ -92,6 +92,12 @@
         "enabled": true,
         "validate": false,
         "trigger": false
+      },
+      {
+        "name": "status_updater",
+        "enabled": true,
+        "validate": false,
+        "trigger": false
       }
     ]
   }

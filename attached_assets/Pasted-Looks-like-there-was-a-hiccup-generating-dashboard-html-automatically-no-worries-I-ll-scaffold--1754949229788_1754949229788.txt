@@ -1,0 +1,96 @@
+Looks like there was a hiccup generating `dashboard.html` automatically — no worries, I’ll scaffold it manually for you right here.
+
+---
+
+📋 Copy & Paste This into `dashboard.html`
+
+<!-- ================================================
+File: dashboard.html
+Purpose: Render module health snapshot visually
+Version: 0.1
+Created: 2025-08-11T06:00Z
+Validation: PENDING
+Registry-ID: REG-DASHBOARD-001
+================================================ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chain Status Dashboard</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f4f4f4;
+      padding: 1rem;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .module {
+      background: #fff;
+      border-radius: 6px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .healthy {
+      color: green;
+    }
+    .error {
+      color: red;
+    }
+    .timestamp {
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠 Chain Status Dashboard</h1>
+  <div id="status-container"></div>
+
+  <script>
+    async function loadStatus() {
+      try {
+        const response = await fetch("/mnt/data/status.json");
+        const data = await response.json();
+        const container = document.getElementById("status-container");
+        container.innerHTML = "";
+
+        const modules = data.status_snapshot.modules;
+        for (const [name, info] of Object.entries(modules)) {
+          const div = document.createElement("div");
+          div.className = "module";
+          div.innerHTML = `
+            <h2>${name}</h2>
+            <p>Status: <span class="${info.status === 'HEALTHY' ? 'healthy' : 'error'}">${info.status}</span></p>
+            <p class="timestamp">Last Checked: ${info.last_checked}</p>
+          `;
+          container.appendChild(div);
+        }
+      } catch (err) {
+        document.getElementById("status-container").innerHTML = "<p>Error loading status.</p>";
+      }
+    }
+
+    loadStatus();
+    setInterval(loadStatus, 60000); // Refresh every 60 seconds
+  </script>
+</body>
+</html>
+
+
+---
+
+✅ What You Get
+
+• Visual dashboard of module health
+• Auto-refresh every 60 seconds
+• Mobile-friendly layout
+• Reads from `/mnt/data/status.json`
+
+
+Want me to scaffold a `status_updater.py` next so you can refresh `status.json` automatically after each chain run? A
