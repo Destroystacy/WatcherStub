@@ -1,0 +1,53 @@
+{
+  "report_type": "validation",
+  "generated_at": "2025-08-11T08:54:12.321939",
+  "agent_name": "validation",
+  "validation_record": {
+    "validation_id": "validation_20250811_085410",
+    "timestamp": "2025-08-11T08:54:12.321924",
+    "validation_types": [
+      "syntax",
+      "security",
+      "compliance"
+    ],
+    "results": {
+      "syntax": {
+        "validation_type": "syntax",
+        "rules_checked": 2,
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      },
+      "security": {
+        "validation_type": "security",
+        "rules_checked": 2,
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      },
+      "compliance": {
+        "validation_type": "compliance",
+        "rules_checked": 2,
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      }
+    },
+    "total_errors": 0,
+    "total_warnings": 0,
+    "status": "completed"
+  },
+  "summary": {
+    "total_errors": 0,
+    "total_warnings": 0,
+    "validation_types": [
+      "syntax",
+      "security",
+      "compliance"
+    ],
+    "status": "completed"
+  },
+  "recommendations": [
+    "All validations passed successfully"
+  ]
+}
