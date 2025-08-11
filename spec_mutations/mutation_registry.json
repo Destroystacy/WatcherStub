@@ -6,5 +6,13 @@
     "diff_path": "spec_mutations/mutation_diff_20250811_222135.json",
     "changes_count": 1,
     "performance_score": 85
+  },
+  {
+    "timestamp": "20250811_233928",
+    "iso_datetime": "2025-08-11T23:39:28.108443",
+    "mutation_path": "spec_mutations/chain_config_mutated_20250811_233928.json",
+    "diff_path": "spec_mutations/mutation_diff_20250811_233928.json",
+    "changes_count": 0,
+    "performance_score": 85
   }
 ]

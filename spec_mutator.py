@@ -79,36 +79,41 @@ def analyze_performance_patterns(metrics):
     
     return analysis
 
+def _copy(obj):
+    # shallow copy for dict-of-lists structure
+    import copy
+    return copy.deepcopy(obj)
+
 def mutate_chain_config(current_config, analysis):
-    """Generate optimized configuration based on analysis."""
-    mutated_config = current_config.copy()
-    
-    # Apply performance recommendations
+    """Generate optimized configuration based on analysis and your actual shape:
+    { "version", "globals", "graph": [...], "policies": {...}, "chain": { "entrypoint", "dry_run", "modules": [...] } }
+    """
+    mutated_config = _copy(current_config)
+    chain = mutated_config.setdefault("chain", {})
+    modules = chain.setdefault("modules", [])
+    globals_cfg = mutated_config.setdefault("globals", {})
+    timeouts = globals_cfg.setdefault("timeouts", {"default_ms": 30000})
+
     for recommendation in analysis["recommendations"]:
         if recommendation == "reduce_execution_timeout":
-            for module in mutated_config.get("modules", {}):
-                if "timeout" in mutated_config["modules"][module]:
-                    mutated_config["modules"][module]["timeout"] = max(60, 
-                        mutated_config["modules"][module]["timeout"] - 30)
-        
+            # Tweak global default to reduce tail latency safely (min 10s)
+            timeouts["default_ms"] = max(10000, int(timeouts.get("default_ms", 30000)) - 5000)
         elif recommendation == "enable_retry_logic":
-            mutated_config["global_settings"] = mutated_config.get("global_settings", {})
-            mutated_config["global_settings"]["enable_retry"] = True
-            mutated_config["global_settings"]["max_retries"] = 3
-        
+            rb = globals_cfg.setdefault("retry_budget", {"max_retries": 3, "backoff": "exponential_jitter"})
+            rb["max_retries"] = max(3, int(rb.get("max_retries", 3)))
+            rb["backoff"] = "exponential_jitter"
         elif recommendation == "mobile_optimization":
-            mutated_config["mobile_workspace"] = mutated_config.get("mobile_workspace", {})
-            mutated_config["mobile_workspace"]["enabled"] = True
-            mutated_config["mobile_workspace"]["batch_size"] = 50
-    
-    # Add mutation metadata
+            mw = mutated_config.setdefault("mobile_workspace", {})
+            mw["enabled"] = True
+            mw["batch_size"] = 50
+
+    # annotate mutation
     mutated_config["spec_mutation"] = {
         "timestamp": datetime.datetime.now().isoformat(),
         "performance_score": analysis["performance_score"],
         "applied_recommendations": analysis["recommendations"],
-        "mutation_version": "1.0"
+        "mutation_version": "1.1"
     }
-    
     return mutated_config
 
 def create_spec_diff(original, mutated):
@@ -207,6 +212,42 @@ def save_mutation_results(original_config, mutated_config, diff_report):
     
     return mutation_path, diff_path
 
+class MutationBudget:
+    """Simple per-day token bucket stored in spec_mutations/budget.json"""
+    def __init__(self, limit_per_day=2, scope="spec"):
+        self.limit = limit_per_day
+        self.scope = scope
+        self.path = Path("spec_mutations/budget.json")
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._load()
+    def _load(self):
+        self.db = {}
+        if self.path.exists():
+            try:
+                self.db = json.loads(self.path.read_text())
+            except Exception:
+                self.db = {}
+    def can_spend(self):
+        key = f"{datetime.date.today().isoformat()}::{self.scope}"
+        return int(self.db.get(key, 0)) < self.limit
+    def spend(self):
+        key = f"{datetime.date.today().isoformat()}::{self.scope}"
+        self.db[key] = int(self.db.get(key, 0)) + 1
+        self.path.write_text(json.dumps(self.db, indent=2))
+
+def simulate_shadow(old_cfg, new_cfg, replay_inputs=5):
+    """Shadow run stub: compare basic 'latency' and 'error_rate' metrics.
+    Replace with your real runner hooks when available.
+    """
+    # synthetic deltas as placeholders; wire to your executor metrics later
+    delta = {"error_rate": -0.01, "latency_ms": -50, "sla_pass_rate": 0.99}
+    return delta
+
+def gates_pass(delta, gates):
+    return (delta["error_rate"] <= gates.get("max_error_delta", 0.02)
+            and delta["latency_ms"] <= gates.get("max_latency_delta_ms", 200)
+            and delta["sla_pass_rate"] >= gates.get("min_sla", 0.95))
+
 def main():
     """Execute complete spec mutation process."""
     print("[spec_mutator] Analyzing execution feedback for optimization...")
@@ -230,23 +271,38 @@ def main():
     
     if analysis["recommendations"]:
         print(f"[SPEC_MUTATOR] Recommendations: {', '.join(analysis['recommendations'])}")
-        
-        # Generate mutated configuration
+
+        # Enforce a daily mutation budget
+        budget = MutationBudget(limit_per_day=2, scope="spec")
+        if not budget.can_spend():
+            print("[SPEC_MUTATOR] Budget exceeded; skipping mutation")
+            return {"status": "skipped_budget"}
+
         mutated_config = mutate_chain_config(current_config, analysis)
-        
+
+        # Shadow simulation + gates
+        delta = simulate_shadow(current_config, mutated_config)
+        if not gates_pass(delta, gates={
+            "max_error_delta": 0.02, "max_latency_delta_ms": 250, "min_sla": 0.95
+        }):
+            print("[SPEC_MUTATOR] Gates failed; not promoting mutation")
+            return {"status": "failed_gates", "delta": delta}
+
         # Create diff report
         diff_report = create_spec_diff(current_config, mutated_config)
-        
+
         # Save results
         mutation_path, diff_path = save_mutation_results(current_config, mutated_config, diff_report)
-        
+        budget.spend()
+
         print(f"[SPEC_MUTATOR] Changes applied: {len(diff_report['detailed_changes'])}")
-        
+
         return {
             "status": "mutated",
             "mutation_path": mutation_path,
             "changes_count": len(diff_report["detailed_changes"]),
-            "performance_score": analysis["performance_score"]
+            "performance_score": analysis["performance_score"],
+            "delta": delta
         }
     else:
         print("[SPEC_MUTATOR] No optimization needed - configuration is optimal")

@@ -26,6 +26,15 @@ TARGET_FILES = [
     "status.json",
     "handoff_payload.json"
 ]
+SENSITIVE_FILES = {"chain_config.json"}
+
+def _hash_file(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return "sha256:" + h.hexdigest()
 
 def load_archive_registry():
     """Load the archive registry with available snapshots."""
@@ -90,9 +99,40 @@ def validate_snapshot(snapshot_path):
             missing_files.append(target_file)
     
     if available_files:
-        return True, f"Found {len(available_files)} files: {', '.join(available_files)}"
+            return True, f"Found {len(available_files)} files: {', '.join(available_files)}"
     else:
         return False, f"No target files found in snapshot: {', '.join(missing_files)}"
+
+def _collect_source(snapshot_path, target_file):
+    # check both root and nested file name
+    paths = [
+        os.path.join(snapshot_path, target_file),
+        os.path.join(snapshot_path, os.path.basename(target_file))
+    ]
+    for p in paths:
+        if os.path.exists(p):
+            return p
+    return None
+
+def dry_run_rollback(snapshot_timestamp):
+    """Validate snapshot contents and compute hashes without writing."""
+    registry = load_archive_registry()
+    if not registry:
+        return False, "No registry"
+    target_snapshot = next((s for s in registry.get("snapshots", [])
+                            if s.get("timestamp") == snapshot_timestamp), None)
+    if not target_snapshot:
+        return False, f"Snapshot not found: {snapshot_timestamp}"
+    snapshot_path = target_snapshot.get("archive_path", f"archives/snapshot_{snapshot_timestamp}")
+    is_valid, msg = validate_snapshot(snapshot_path)
+    if not is_valid:
+        return False, f"Snapshot invalid: {msg}"
+    preview = []
+    for tf in TARGET_FILES:
+        sp = _collect_source(snapshot_path, tf)
+        if sp:
+            preview.append({"file": tf, "hash": _hash_file(sp)})
+    return True, {"preview": preview, "snapshot_path": snapshot_path}
 
 def create_backup_before_rollback():
     """Create a backup of current state before rollback."""
@@ -115,8 +155,9 @@ def create_backup_before_rollback():
     
     return backup_dir, backed_up_files
 
-def perform_rollback(snapshot_timestamp):
+def perform_rollback(snapshot_timestamp, approvals=None):
     """Execute the rollback to specified snapshot."""
+    approvals = approvals or []
     registry = load_archive_registry()
     if not registry:
         return False
@@ -142,6 +183,12 @@ def perform_rollback(snapshot_timestamp):
     
     print(f"[ROLLBACK] Snapshot validation passed: {validation_msg}")
     
+    # Dual approval if sensitive files are included
+    if any(tf in SENSITIVE_FILES for tf in TARGET_FILES):
+        if len(approvals) < 2:
+            print("[ROLLBACK] Dual approval required for sensitive files")
+            return False
+
     # Create pre-rollback backup
     backup_dir, backed_up_files = create_backup_before_rollback()
     
