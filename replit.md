@@ -14,6 +14,8 @@ The orchestration framework manages multiple specialized agents (validation, pat
 
 **CHAIN REPORT LOGGING**: Timestamped execution logging with chain_report.py module for comprehensive module result tracking and mobile-safe file storage at chain_logs/chain_report_log.txt.
 
+**CHAIN SUMMARY GENERATION**: Automated markdown summary generation with chain_summary.py module that creates comprehensive execution reports at chain_logs/chain_summary.md with timestamped module results for dashboard display and peer review.
+
 **MOBILE-FIRST CONFIGURATION**: Environment configuration (config.env) with mobile workspace setup, registry sync intervals, and cross-platform pathing optimized for Replit IDE and mobile orchestration.
 
 ## User Preferences

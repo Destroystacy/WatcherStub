@@ -12,12 +12,18 @@ import logging
 import importlib
 from typing import Callable
 
-# Import chain report logger
+# Import chain report logger and summary generator
 try:
     from chain_report import log_module_result
 except ImportError:
     def log_module_result(module_name, result):
         pass  # Fallback if chain_report not available
+
+try:
+    from chain_summary import generate_summary
+except ImportError:
+    def generate_summary(chain_name, module_results):
+        pass  # Fallback if chain_summary not available
 
 # Setup logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -69,6 +75,7 @@ def run_chain():
     config = load_chain_config()
     dry_run = config.get("dry_run", True)
     modules = []
+    module_results = []  # For summary generation
 
     for mod_cfg in config["modules"]:
         if not mod_cfg.get("enabled", False):
@@ -80,7 +87,16 @@ def run_chain():
         modules.append(Module(name, func, validate, trigger))
 
     for module in modules:
-        module.execute(dry_run=dry_run)
+        result = module.execute(dry_run=dry_run)
+        # Collect results for summary
+        import datetime
+        timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        if result:  # Only include successful executions
+            module_results.append((module.name, result, timestamp))
+    
+    # Generate summary if modules were executed
+    if module_results:
+        generate_summary("Orchestration Chain", module_results)
 
 # Entry point
 if __name__ == "__main__":

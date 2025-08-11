@@ -74,6 +74,12 @@
         "enabled": true,
         "validate": false,
         "trigger": false
+      },
+      {
+        "name": "chain_summary",
+        "enabled": true,
+        "validate": false,
+        "trigger": false
       }
     ]
   }
