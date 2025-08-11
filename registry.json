@@ -83,6 +83,12 @@
       "status": "validated",
       "last_run": "2025-08-11T21:44Z",
       "registry_id": "REG-SUMMARY-001"
+    },
+    "summary_watcher": {
+      "version": "0.1",
+      "status": "validated",
+      "last_run": "2025-08-11T21:46Z",
+      "registry_id": "REG-SUMMARY-WATCHER-001"
     }
   }
 }

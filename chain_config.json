@@ -80,6 +80,12 @@
         "enabled": true,
         "validate": false,
         "trigger": false
+      },
+      {
+        "name": "summary_watcher",
+        "enabled": true,
+        "validate": false,
+        "trigger": true
       }
     ]
   }
