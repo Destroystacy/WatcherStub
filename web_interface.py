@@ -54,6 +54,49 @@ class WebInterface:
             """Main dashboard."""
             return render_template_string(self._get_dashboard_template())
         
+        @self.app.route('/code')
+        def code_viewer():
+            """Project file viewer for AI peer review"""
+            try:
+                with open('project_viewer.html', 'r') as f:
+                    return f.read()
+            except FileNotFoundError:
+                return "Project viewer not found", 404
+        
+        @self.app.route('/api/files/<path:filename>')
+        def serve_file_content(filename):
+            """Serve file contents for code review"""
+            from flask import Response
+            try:
+                # Security check - only allow specific file types and paths
+                allowed_paths = [
+                    'chain_config.json', 'registry.json', 'status.json', 'config.json',
+                    'README.md', 'replit.md', 'pyproject.toml', '.replit',
+                    'chain_stub.py', 'spec_mutator.py', 'rollback_manager.py', 'execution_engine.py',
+                    'health_check.py', 'main.py', 'web_interface.py',
+                    'contracts/chain_config.schema.json', 'tools/validate_contracts.py',
+                    'tests/golden/core_chain_test.json', 'ops/sbom/system_sbom.json',
+                    'sync/README.md', 'docs/runbook.md', 'engine/policies.json'
+                ]
+                
+                # Check if file is in allowed paths
+                if filename not in allowed_paths:
+                    return "File not accessible", 403
+                
+                # Check if file exists and read it
+                file_path = Path(filename)
+                if not file_path.exists():
+                    return f"File not found: {filename}", 404
+                
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    content = f.read()
+                
+                # Return as plain text with proper content type
+                return Response(content, mimetype='text/plain')
+                
+            except Exception as e:
+                return f"Error reading file: {str(e)}", 500
+        
         @self.app.route('/api/status')
         def get_status():
             """Get system status."""
