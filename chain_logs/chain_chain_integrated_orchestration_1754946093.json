@@ -1,0 +1,81 @@
+{
+  "chain_execution_id": "chain_integrated_orchestration_1754946093",
+  "chain_name": "integrated_orchestration",
+  "start_time": "2025-08-11T21:01:33.551896",
+  "dry_run": true,
+  "context": {
+    "source": "api_test",
+    "integration": "full_system"
+  },
+  "module_results": [
+    {
+      "execution_id": "exec_registry_sync_1754946093",
+      "module_name": "registry_sync",
+      "start_time": "2025-08-11T21:01:33.552005",
+      "dry_run": true,
+      "triggered": true,
+      "success": true,
+      "error": null,
+      "duration_seconds": 8.6e-05,
+      "context": {
+        "source": "api_test",
+        "integration": "full_system"
+      },
+      "dry_run_simulation": true,
+      "end_time": "2025-08-11T21:01:33.552091"
+    },
+    {
+      "execution_id": "exec_validation_1754946093",
+      "module_name": "validation",
+      "start_time": "2025-08-11T21:01:33.552162",
+      "dry_run": true,
+      "triggered": true,
+      "success": true,
+      "error": null,
+      "duration_seconds": 8.2e-05,
+      "context": {
+        "source": "api_test",
+        "integration": "full_system"
+      },
+      "dry_run_simulation": true,
+      "end_time": "2025-08-11T21:01:33.552244"
+    },
+    {
+      "execution_id": "exec_handoff_preparation_1754946093",
+      "module_name": "handoff_preparation",
+      "start_time": "2025-08-11T21:01:33.552258",
+      "dry_run": true,
+      "triggered": true,
+      "success": true,
+      "error": null,
+      "duration_seconds": 0.000171,
+      "context": {
+        "source": "api_test",
+        "integration": "full_system"
+      },
+      "dry_run_simulation": true,
+      "end_time": "2025-08-11T21:01:33.552429"
+    },
+    {
+      "execution_id": "exec_archival_1754946093",
+      "module_name": "archival",
+      "start_time": "2025-08-11T21:01:33.552449",
+      "dry_run": true,
+      "triggered": true,
+      "success": true,
+      "error": null,
+      "duration_seconds": 7e-05,
+      "context": {
+        "source": "api_test",
+        "integration": "full_system"
+      },
+      "dry_run_simulation": true,
+      "end_time": "2025-08-11T21:01:33.552519"
+    }
+  ],
+  "overall_success": true,
+  "modules_executed": 4,
+  "modules_triggered": 4,
+  "duration_seconds": 0.000629,
+  "end_time": "2025-08-11T21:01:33.552525"
+}

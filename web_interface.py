@@ -853,6 +853,183 @@ class WebInterface:
                     "timestamp": datetime.now().isoformat()
                 }), 500
         
+        @self.app.route('/api/chain/run', methods=['POST'])
+        def run_orchestration_chain():
+            """Run an orchestration chain."""
+            try:
+                import chain_stub
+                data = request.get_json() or {}
+                
+                chain_type = data.get('chain_type', 'integrated')
+                dry_run = data.get('dry_run', True)
+                context = data.get('context', {})
+                
+                if chain_type == 'integrated':
+                    chain = chain_stub.create_integrated_orchestration_chain(dry_run=dry_run)
+                elif chain_type == 'test':
+                    chain = chain_stub.create_simple_test_chain(dry_run=dry_run)
+                else:
+                    return jsonify({
+                        "success": False,
+                        "error": f"Unknown chain type: {chain_type}",
+                        "timestamp": datetime.now().isoformat()
+                    }), 400
+                
+                result = chain.run(context=context)
+                
+                return jsonify({
+                    "success": True,
+                    "data": result,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Chain module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/chain/module/<module_name>', methods=['POST'])
+        def run_chain_module(module_name):
+            """Run a specific module in a chain."""
+            try:
+                import chain_stub
+                data = request.get_json() or {}
+                
+                chain_type = data.get('chain_type', 'integrated')
+                dry_run = data.get('dry_run', True)
+                context = data.get('context', {})
+                
+                if chain_type == 'integrated':
+                    chain = chain_stub.create_integrated_orchestration_chain(dry_run=dry_run)
+                elif chain_type == 'test':
+                    chain = chain_stub.create_simple_test_chain(dry_run=dry_run)
+                else:
+                    return jsonify({
+                        "success": False,
+                        "error": f"Unknown chain type: {chain_type}",
+                        "timestamp": datetime.now().isoformat()
+                    }), 400
+                
+                result = chain.run_module_by_name(module_name, dry_run=dry_run, context=context)
+                
+                if result is None:
+                    return jsonify({
+                        "success": False,
+                        "error": f"Module {module_name} not found in chain",
+                        "timestamp": datetime.now().isoformat()
+                    }), 404
+                
+                return jsonify({
+                    "success": True,
+                    "data": result,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Chain module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/chain/statistics', methods=['GET'])
+        def chain_statistics():
+            """Get chain execution statistics."""
+            try:
+                import chain_stub
+                chain_type = request.args.get('chain_type', 'integrated')
+                
+                if chain_type == 'integrated':
+                    chain = chain_stub.create_integrated_orchestration_chain(dry_run=True)
+                elif chain_type == 'test':
+                    chain = chain_stub.create_simple_test_chain(dry_run=True)
+                else:
+                    return jsonify({
+                        "success": False,
+                        "error": f"Unknown chain type: {chain_type}",
+                        "timestamp": datetime.now().isoformat()
+                    }), 400
+                
+                stats = chain.get_chain_statistics()
+                
+                return jsonify({
+                    "success": True,
+                    "data": stats,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Chain module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/chain/history', methods=['GET'])
+        def chain_execution_history():
+            """Get chain execution history."""
+            try:
+                import chain_stub
+                chain_type = request.args.get('chain_type', 'integrated')
+                limit = int(request.args.get('limit', 20))
+                
+                if chain_type == 'integrated':
+                    chain = chain_stub.create_integrated_orchestration_chain(dry_run=True)
+                elif chain_type == 'test':
+                    chain = chain_stub.create_simple_test_chain(dry_run=True)
+                else:
+                    return jsonify({
+                        "success": False,
+                        "error": f"Unknown chain type: {chain_type}",
+                        "timestamp": datetime.now().isoformat()
+                    }), 400
+                
+                history = chain.list_chain_history(limit=limit)
+                
+                return jsonify({
+                    "success": True,
+                    "data": {
+                        "history": history,
+                        "count": len(history),
+                        "limit": limit,
+                        "chain_type": chain_type
+                    },
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Chain module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
         @self.app.route('/health')
         def health_check():
             """Health check endpoint."""

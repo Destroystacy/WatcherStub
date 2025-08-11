@@ -1,0 +1,52 @@
+{
+  "chain_execution_id": "chain_test_chain_1754946080",
+  "chain_name": "test_chain",
+  "start_time": "2025-08-11T21:01:20.845055",
+  "dry_run": true,
+  "context": {},
+  "module_results": [
+    {
+      "execution_id": "exec_AlwaysRun_1754946080",
+      "module_name": "AlwaysRun",
+      "start_time": "2025-08-11T21:01:20.845188",
+      "dry_run": true,
+      "triggered": true,
+      "success": true,
+      "error": null,
+      "duration_seconds": 0.000343,
+      "context": {},
+      "dry_run_simulation": true,
+      "end_time": "2025-08-11T21:01:20.845531"
+    },
+    {
+      "execution_id": "exec_NeverRun_1754946080",
+      "module_name": "NeverRun",
+      "start_time": "2025-08-11T21:01:20.845592",
+      "dry_run": true,
+      "triggered": false,
+      "success": false,
+      "error": null,
+      "duration_seconds": 0.000147,
+      "context": {},
+      "end_time": "2025-08-11T21:01:20.845739"
+    },
+    {
+      "execution_id": "exec_DependentModule_1754946080",
+      "module_name": "DependentModule",
+      "start_time": "2025-08-11T21:01:20.845761",
+      "dry_run": true,
+      "triggered": true,
+      "success": true,
+      "error": null,
+      "duration_seconds": 0.000837,
+      "context": {},
+      "dry_run_simulation": true,
+      "end_time": "2025-08-11T21:01:20.846598"
+    }
+  ],
+  "overall_success": false,
+  "modules_executed": 2,
+  "modules_triggered": 2,
+  "duration_seconds": 0.001552,
+  "end_time": "2025-08-11T21:01:20.846607"
+}

@@ -1,0 +1,66 @@
+{
+  "chain_execution_id": "chain_integrated_orchestration_1754946080",
+  "chain_name": "integrated_orchestration",
+  "start_time": "2025-08-11T21:01:20.835244",
+  "dry_run": true,
+  "context": {},
+  "module_results": [
+    {
+      "execution_id": "exec_registry_sync_1754946080",
+      "module_name": "registry_sync",
+      "start_time": "2025-08-11T21:01:20.839827",
+      "dry_run": true,
+      "triggered": true,
+      "success": true,
+      "error": null,
+      "duration_seconds": 0.000247,
+      "context": {},
+      "dry_run_simulation": true,
+      "end_time": "2025-08-11T21:01:20.840074"
+    },
+    {
+      "execution_id": "exec_validation_1754946080",
+      "module_name": "validation",
+      "start_time": "2025-08-11T21:01:20.840096",
+      "dry_run": true,
+      "triggered": true,
+      "success": true,
+      "error": null,
+      "duration_seconds": 0.000197,
+      "context": {},
+      "dry_run_simulation": true,
+      "end_time": "2025-08-11T21:01:20.840293"
+    },
+    {
+      "execution_id": "exec_handoff_preparation_1754946080",
+      "module_name": "handoff_preparation",
+      "start_time": "2025-08-11T21:01:20.840308",
+      "dry_run": true,
+      "triggered": true,
+      "success": true,
+      "error": null,
+      "duration_seconds": 0.00016,
+      "context": {},
+      "dry_run_simulation": true,
+      "end_time": "2025-08-11T21:01:20.840468"
+    },
+    {
+      "execution_id": "exec_archival_1754946080",
+      "module_name": "archival",
+      "start_time": "2025-08-11T21:01:20.840480",
+      "dry_run": true,
+      "triggered": true,
+      "success": true,
+      "error": null,
+      "duration_seconds": 0.000353,
+      "context": {},
+      "dry_run_simulation": true,
+      "end_time": "2025-08-11T21:01:20.840833"
+    }
+  ],
+  "overall_success": true,
+  "modules_executed": 4,
+  "modules_triggered": 4,
+  "duration_seconds": 0.005605,
+  "end_time": "2025-08-11T21:01:20.840849"
+}
