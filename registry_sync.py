@@ -44,6 +44,15 @@ def sync_registry(patch_result: dict, dry_run: bool = True) -> dict:
     # Persist to registry cache
     _persist_registry_entry(entry)
     
+    # Append to dashboard log
+    try:
+        import dashboard_log
+        dashboard_log.append_to_log(entry, "registry")
+    except ImportError:
+        print("[Registry Sync] Dashboard log module not available")
+    except Exception as e:
+        print(f"[Registry Sync] Dashboard log error: {e}")
+    
     return entry
 
 

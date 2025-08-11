@@ -51,4 +51,14 @@ def apply_patch(payload: Dict[str, Any], dry_run: bool = True) -> Dict[str, Any]
     }
     
     print(f"[Patch Stub] Applied patch for {payload.get('module')} (dry_run={dry_run})")
+    
+    # Append to dashboard log
+    try:
+        import dashboard_log
+        dashboard_log.append_to_log(patch_result, "patch")
+    except ImportError:
+        print("[Patch Stub] Dashboard log module not available")
+    except Exception as e:
+        print(f"[Patch Stub] Dashboard log error: {e}")
+    
     return patch_result

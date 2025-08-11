@@ -71,4 +71,9 @@ Preferred communication style: Simple, everyday language.
 ### Enhanced Features
 - **Registry Sync Module**: User-provided `registry_sync.py` module integrated with compliance-grade logging and persistence
 - **Registry Cache**: Local caching system for reliable registry entry storage and retrieval
-- **API Endpoints**: New web interface endpoints for registry sync status monitoring and cleanup operations (`/api/registry-sync/status`, `/api/registry-sync/cleanup`)
+- **Dashboard Log Module**: User-provided `dashboard_log.py` module for mobile-first orchestration with audit-safe traceability, automatically appends registry entries and dry-run results to timestamped log files
+- **API Endpoints**: New web interface endpoints for monitoring and cleanup operations:
+  - `/api/registry-sync/status` - Registry sync status and recent entries
+  - `/api/registry-sync/cleanup` - Registry cache cleanup
+  - `/api/dashboard-log/status` - Dashboard log statistics and recent entries
+  - `/api/dashboard-log/cleanup` - Dashboard log archiving and cleanup

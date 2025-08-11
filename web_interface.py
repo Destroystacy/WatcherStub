@@ -369,6 +369,61 @@ class WebInterface:
                     "timestamp": datetime.now().isoformat()
                 }), 500
         
+        @self.app.route('/api/dashboard-log/status')
+        def get_dashboard_log_status():
+            """Get dashboard log status and statistics."""
+            try:
+                import dashboard_log
+                stats = dashboard_log.get_log_stats()
+                
+                return jsonify({
+                    "success": True,
+                    "data": stats,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Dashboard log module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/dashboard-log/cleanup', methods=['POST'])
+        def cleanup_dashboard_log():
+            """Archive old dashboard log entries."""
+            try:
+                import dashboard_log
+                data = request.get_json() or {}
+                days_to_keep = data.get('days_to_keep', 30)
+                
+                result = dashboard_log.cleanup_old_logs(days_to_keep)
+                
+                return jsonify({
+                    "success": True,
+                    "data": result,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Dashboard log module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
         @self.app.route('/health')
         def health_check():
             """Health check endpoint."""
