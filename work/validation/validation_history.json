@@ -1,181 +1,6 @@
 {
   "history": [
     {
-      "validation_id": "validation_20250811_084928",
-      "timestamp": "2025-08-11T08:49:30.161421",
-      "validation_types": [
-        "syntax",
-        "security",
-        "compliance"
-      ],
-      "results": {
-        "syntax": {
-          "validation_type": "syntax",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "security": {
-          "validation_type": "security",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "compliance": {
-          "validation_type": "compliance",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        }
-      },
-      "total_errors": 0,
-      "total_warnings": 0,
-      "status": "completed"
-    },
-    {
-      "validation_id": "validation_20250811_085000",
-      "timestamp": "2025-08-11T08:50:01.155228",
-      "validation_types": [
-        "syntax",
-        "security",
-        "compliance"
-      ],
-      "results": {
-        "syntax": {
-          "validation_type": "syntax",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "security": {
-          "validation_type": "security",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "compliance": {
-          "validation_type": "compliance",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        }
-      },
-      "total_errors": 0,
-      "total_warnings": 0,
-      "status": "completed"
-    },
-    {
-      "validation_id": "validation_20250811_085031",
-      "timestamp": "2025-08-11T08:50:32.028829",
-      "validation_types": [
-        "syntax",
-        "security",
-        "compliance"
-      ],
-      "results": {
-        "syntax": {
-          "validation_type": "syntax",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "security": {
-          "validation_type": "security",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "compliance": {
-          "validation_type": "compliance",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        }
-      },
-      "total_errors": 0,
-      "total_warnings": 0,
-      "status": "completed"
-    },
-    {
-      "validation_id": "validation_20250811_085102",
-      "timestamp": "2025-08-11T08:51:02.930265",
-      "validation_types": [
-        "syntax",
-        "security",
-        "compliance"
-      ],
-      "results": {
-        "syntax": {
-          "validation_type": "syntax",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "security": {
-          "validation_type": "security",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "compliance": {
-          "validation_type": "compliance",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        }
-      },
-      "total_errors": 0,
-      "total_warnings": 0,
-      "status": "completed"
-    },
-    {
-      "validation_id": "validation_20250811_085132",
-      "timestamp": "2025-08-11T08:51:33.938275",
-      "validation_types": [
-        "syntax",
-        "security",
-        "compliance"
-      ],
-      "results": {
-        "syntax": {
-          "validation_type": "syntax",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "security": {
-          "validation_type": "security",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "compliance": {
-          "validation_type": "compliance",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        }
-      },
-      "total_errors": 0,
-      "total_warnings": 0,
-      "status": "completed"
-    },
-    {
       "validation_id": "validation_20250811_085203",
       "timestamp": "2025-08-11T08:52:05.040281",
       "validation_types": [
@@ -10868,62 +10693,10 @@
       "total_errors": 26,
       "total_warnings": 0,
       "status": "failed"
-    }
-  ],
-  "failed": [
-    {
-      "validation_id": "validation_20250811_195937",
-      "timestamp": "2025-08-11T19:59:47.926348",
-      "validation_types": [
-        "syntax",
-        "security",
-        "compliance"
-      ],
-      "results": {
-        "syntax": {
-          "validation_type": "syntax",
-          "rules_checked": 2,
-          "errors": 2,
-          "warnings": 0,
-          "issues": [
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
-              "line": 9
-            }
-          ]
-        },
-        "security": {
-          "validation_type": "security",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "compliance": {
-          "validation_type": "compliance",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        }
-      },
-      "total_errors": 2,
-      "total_warnings": 0,
-      "status": "completed_with_errors"
     },
     {
-      "validation_id": "validation_20250811_200018",
-      "timestamp": "2025-08-11T20:00:26.765304",
+      "validation_id": "validation_20250811_204635",
+      "timestamp": "2025-08-11T20:46:47.368047",
       "validation_types": [
         "syntax",
         "security",
@@ -10933,347 +10706,7 @@
         "syntax": {
           "validation_type": "syntax",
           "rules_checked": 2,
-          "errors": 4,
-          "warnings": 0,
-          "issues": [
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
-              "line": 9
-            }
-          ]
-        },
-        "security": {
-          "validation_type": "security",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "compliance": {
-          "validation_type": "compliance",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        }
-      },
-      "total_errors": 4,
-      "total_warnings": 0,
-      "status": "completed_with_errors"
-    },
-    {
-      "validation_id": "validation_20250811_200057",
-      "timestamp": "2025-08-11T20:01:05.563645",
-      "validation_types": [
-        "syntax",
-        "security",
-        "compliance"
-      ],
-      "results": {
-        "syntax": {
-          "validation_type": "syntax",
-          "rules_checked": 2,
-          "errors": 6,
-          "warnings": 0,
-          "issues": [
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
-              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
-              "line": 9
-            }
-          ]
-        },
-        "security": {
-          "validation_type": "security",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "compliance": {
-          "validation_type": "compliance",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        }
-      },
-      "total_errors": 6,
-      "total_warnings": 0,
-      "status": "completed_with_errors"
-    },
-    {
-      "validation_id": "validation_20250811_200136",
-      "timestamp": "2025-08-11T20:01:44.961306",
-      "validation_types": [
-        "syntax",
-        "security",
-        "compliance"
-      ],
-      "results": {
-        "syntax": {
-          "validation_type": "syntax",
-          "rules_checked": 2,
-          "errors": 8,
-          "warnings": 0,
-          "issues": [
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
-              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
-              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
-              "line": 9
-            }
-          ]
-        },
-        "security": {
-          "validation_type": "security",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "compliance": {
-          "validation_type": "compliance",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        }
-      },
-      "total_errors": 8,
-      "total_warnings": 0,
-      "status": "completed_with_errors"
-    },
-    {
-      "validation_id": "validation_20250811_200215",
-      "timestamp": "2025-08-11T20:02:23.396448",
-      "validation_types": [
-        "syntax",
-        "security",
-        "compliance"
-      ],
-      "results": {
-        "syntax": {
-          "validation_type": "syntax",
-          "rules_checked": 2,
-          "errors": 10,
-          "warnings": 0,
-          "issues": [
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
-              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
-              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
-              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
-              "line": 9
-            },
-            {
-              "rule": "json_syntax",
-              "severity": "error",
-              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
-              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
-              "line": 9
-            }
-          ]
-        },
-        "security": {
-          "validation_type": "security",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        },
-        "compliance": {
-          "validation_type": "compliance",
-          "rules_checked": 2,
-          "errors": 0,
-          "warnings": 0,
-          "issues": []
-        }
-      },
-      "total_errors": 10,
-      "total_warnings": 0,
-      "status": "completed_with_errors"
-    },
-    {
-      "validation_id": "validation_20250811_200254",
-      "timestamp": "2025-08-11T20:03:07.170168",
-      "validation_types": [
-        "syntax",
-        "security",
-        "compliance"
-      ],
-      "results": {
-        "syntax": {
-          "validation_type": "syntax",
-          "rules_checked": 2,
-          "errors": 12,
+          "errors": 26,
           "warnings": 0,
           "issues": [
             {
@@ -11359,6 +10792,104 @@
               "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
               "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
               "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
             }
           ]
         },
@@ -11377,10 +10908,1756 @@
           "issues": []
         }
       },
-      "total_errors": 12,
+      "total_errors": 26,
       "total_warnings": 0,
       "status": "failed"
     },
+    {
+      "validation_id": "validation_20250811_204702",
+      "timestamp": "2025-08-11T20:47:14.134497",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_204745",
+      "timestamp": "2025-08-11T20:47:57.070193",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_204828",
+      "timestamp": "2025-08-11T20:48:43.509929",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_204916",
+      "timestamp": "2025-08-11T20:49:45.796534",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_205018",
+      "timestamp": "2025-08-11T20:50:43.179135",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_205115",
+      "timestamp": "2025-08-11T20:51:43.950100",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_205225",
+      "timestamp": "2025-08-11T20:52:39.741021",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_205255",
+      "timestamp": "2025-08-11T20:53:12.721838",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    }
+  ],
+  "failed": [
     {
       "validation_id": "validation_20250811_200337",
       "timestamp": "2025-08-11T20:03:48.797057",
@@ -20024,7 +21301,1969 @@
       "total_errors": 26,
       "total_warnings": 0,
       "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_204635",
+      "timestamp": "2025-08-11T20:46:47.368047",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_204702",
+      "timestamp": "2025-08-11T20:47:14.134497",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_204745",
+      "timestamp": "2025-08-11T20:47:57.070193",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_204828",
+      "timestamp": "2025-08-11T20:48:43.509929",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_204916",
+      "timestamp": "2025-08-11T20:49:45.796534",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_205018",
+      "timestamp": "2025-08-11T20:50:43.179135",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_205115",
+      "timestamp": "2025-08-11T20:51:43.950100",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_205225",
+      "timestamp": "2025-08-11T20:52:39.741021",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
+    },
+    {
+      "validation_id": "validation_20250811_205255",
+      "timestamp": "2025-08-11T20:53:12.721838",
+      "validation_types": [
+        "syntax",
+        "security",
+        "compliance"
+      ],
+      "results": {
+        "syntax": {
+          "validation_type": "syntax",
+          "rules_checked": 2,
+          "errors": 26,
+          "warnings": 0,
+          "issues": [
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 248)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201169.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-07.201906.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281156.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T19-59-48.281686.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.127910.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-00-27.128370.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.937572.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-05.938180.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.287965.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-01-45.288494.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 270)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686387.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-02-23.686963.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.537861.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-07.538305.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.121600.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-03-49.122322.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989003.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-04-29.989487.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236393.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-10.236829.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636060.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-05-52.636632.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.727773.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-06-34.728228.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 255)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723190.json",
+              "line": 9
+            },
+            {
+              "rule": "json_syntax",
+              "severity": "error",
+              "message": "JSON syntax error: Expecting value: line 9 column 23 (char 252)",
+              "file": "registry_cache/registry_entry_2025-08-11T20-07-16.723857.json",
+              "line": 9
+            }
+          ]
+        },
+        "security": {
+          "validation_type": "security",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "compliance": {
+          "validation_type": "compliance",
+          "rules_checked": 2,
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        }
+      },
+      "total_errors": 26,
+      "total_warnings": 0,
+      "status": "failed"
     }
   ],
-  "last_updated": "2025-08-11T20:46:04.585723"
+  "last_updated": "2025-08-11T20:53:12.722830"
 }

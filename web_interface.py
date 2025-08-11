@@ -559,6 +559,141 @@ class WebInterface:
                     "timestamp": datetime.now().isoformat()
                 }), 500
         
+        @self.app.route('/api/archive/create', methods=['POST'])
+        def create_archive():
+            """Create an archive of specified data."""
+            try:
+                import archive_stub
+                data = request.get_json() or {}
+                
+                result_data = data.get('data', {})
+                category = data.get('category', 'result')
+                custom_name = data.get('custom_name', '')
+                use_compression = data.get('compression', False)
+                metadata = data.get('metadata', {})
+                
+                archiver = archive_stub.ResultArchiver(use_compression=use_compression)
+                archived_file = archiver.archive_result(result_data, category, custom_name, metadata)
+                
+                return jsonify({
+                    "success": bool(archived_file),
+                    "archived_file": archived_file,
+                    "category": category,
+                    "compressed": use_compression,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Archive module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/archive/list', methods=['GET'])
+        def list_archives():
+            """List archived files with optional filtering."""
+            try:
+                import archive_stub
+                category = request.args.get('category')
+                limit = int(request.args.get('limit', 50))
+                
+                archiver = archive_stub.ResultArchiver()
+                files = archiver.list_archived_files(category=category, limit=limit)
+                
+                return jsonify({
+                    "success": True,
+                    "data": {
+                        "files": files,
+                        "count": len(files),
+                        "filtered_by_category": category,
+                        "limit": limit
+                    },
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Archive module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/archive/statistics', methods=['GET'])
+        def archive_statistics():
+            """Get archive statistics and usage information."""
+            try:
+                import archive_stub
+                archiver = archive_stub.ResultArchiver()
+                stats = archiver.get_archive_statistics()
+                
+                return jsonify({
+                    "success": True,
+                    "data": stats,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Archive module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/archive/cleanup', methods=['POST'])
+        def cleanup_archives():
+            """Clean up old archive files."""
+            try:
+                import archive_stub
+                data = request.get_json() or {}
+                
+                days_old = data.get('days_old', 30)
+                category = data.get('category')
+                
+                archiver = archive_stub.ResultArchiver()
+                deleted_count = archiver.cleanup_old_archives(days_old=days_old, category=category)
+                
+                return jsonify({
+                    "success": True,
+                    "data": {
+                        "deleted_count": deleted_count,
+                        "days_old": days_old,
+                        "category": category
+                    },
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Archive module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
         @self.app.route('/health')
         def health_check():
             """Health check endpoint."""

@@ -1,0 +1,91 @@
+============================================================
+LIFECYCLE CLOSURE VALIDATION REPORT
+Validation ID: validation_1754945075
+Generated: 2025-08-11 20:44:36
+============================================================
+
+VALIDATION LOG:
+----------------------------------------
+[2025-08-11 20:44:35] [INFO] Initiating full lifecycle closure validation...
+[2025-08-11 20:44:35] [INFO] Starting dry-run validation...
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T19-59-07.201169.json: Expecting value: line 9 column 23 (char 248)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T19-59-07.201906.json: Expecting value: line 9 column 23 (char 252)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T19-59-48.281156.json: Expecting value: line 9 column 23 (char 270)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T19-59-48.281686.json: Expecting value: line 9 column 23 (char 252)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-00-27.127910.json: Expecting value: line 9 column 23 (char 270)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-00-27.128370.json: Expecting value: line 9 column 23 (char 252)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-01-05.937572.json: Expecting value: line 9 column 23 (char 270)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-01-05.938180.json: Expecting value: line 9 column 23 (char 252)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-01-45.287965.json: Expecting value: line 9 column 23 (char 270)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-01-45.288494.json: Expecting value: line 9 column 23 (char 252)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-02-23.686387.json: Expecting value: line 9 column 23 (char 270)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-02-23.686963.json: Expecting value: line 9 column 23 (char 252)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-03-07.537861.json: Expecting value: line 9 column 23 (char 255)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-03-07.538305.json: Expecting value: line 9 column 23 (char 252)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-03-49.121600.json: Expecting value: line 9 column 23 (char 255)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-03-49.122322.json: Expecting value: line 9 column 23 (char 252)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-04-29.989003.json: Expecting value: line 9 column 23 (char 255)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-04-29.989487.json: Expecting value: line 9 column 23 (char 252)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-05-10.236393.json: Expecting value: line 9 column 23 (char 255)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-05-10.236829.json: Expecting value: line 9 column 23 (char 252)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-05-52.636060.json: Expecting value: line 9 column 23 (char 255)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-05-52.636632.json: Expecting value: line 9 column 23 (char 252)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-06-34.727773.json: Expecting value: line 9 column 23 (char 255)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-06-34.728228.json: Expecting value: line 9 column 23 (char 252)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-07-16.723190.json: Expecting value: line 9 column 23 (char 255)
+[2025-08-11 20:44:35] [WARNING] Error reading registry file registry_cache/registry_entry_2025-08-11T20-07-16.723857.json: Expecting value: line 9 column 23 (char 252)
+[2025-08-11 20:44:35] [INFO] Dry-run completed successfully. Found 2 dry-run entries.
+[2025-08-11 20:44:35] [INFO] Starting registry sync validation...
+[2025-08-11 20:44:35] [INFO] Registry sync validation passed. Found 74 registry entries and 118 cache files.
+[2025-08-11 20:44:35] [INFO] Starting handoff integrity validation...
+[2025-08-11 20:44:36] [INFO] Handoff integrity validation passed. Found 2/2 valid handoff files.
+[2025-08-11 20:44:36] [INFO] Lifecycle closure validation completed. 3/3 validations passed.
+
+VALIDATION RESULTS SUMMARY:
+----------------------------------------
+{
+  "dry_run": {
+    "status": "SUCCESS",
+    "entries_found": 2,
+    "entries": [
+      {
+        "file": "registry_entry_2025-08-11T20-03-46.345559.json",
+        "module": "watcher_stub",
+        "status": "SUCCESS",
+        "timestamp": "2025-08-11T20:03:46.345559"
+      },
+      {
+        "file": "registry_entry_2025-08-11T20-07-35.247819.json",
+        "module": "watcher_stub",
+        "status": "SUCCESS",
+        "timestamp": "2025-08-11T20:07:35.247819"
+      }
+    ]
+  },
+  "registry_sync": {
+    "status": "SUCCESS",
+    "dashboard_entries": 74,
+    "cache_files": 118
+  },
+  "handoff_integrity": {
+    "status": "SUCCESS",
+    "total_files": 2,
+    "valid_files": 2,
+    "files": [
+      {
+        "file": "test_handoff.json",
+        "agent_id": "mobile_peer_01",
+        "valid": true,
+        "size": 593
+      },
+      {
+        "file": "api_test_handoff.json",
+        "agent_id": "api_peer_agent",
+        "valid": true,
+        "size": 593
+      }
+    ]
+  }
+}
+
+============================================================

@@ -74,6 +74,7 @@ Preferred communication style: Simple, everyday language.
 - **Dashboard Log Module**: User-provided `dashboard_log.py` module for mobile-first orchestration with audit-safe traceability, automatically appends registry entries and dry-run results to timestamped log files
 - **Handoff Stub Module**: User-provided `handoff_stub.py` module for peer agent handoff with registry data transfer capabilities, including payload validation and directory management
 - **Validate Stub Module**: User-provided `validate_stub.py` module for lifecycle closure validation and sync integrity confirmation, with comprehensive reporting and audit-safe validation logging
+- **Archive Stub Module**: User-provided `archive_stub.py` module for timestamped result archiving with compression capabilities, organized storage by category, and automated dashboard log integration
 - **API Endpoints**: New web interface endpoints for monitoring and operation management:
   - `/api/registry-sync/status` - Registry sync status and recent entries
   - `/api/registry-sync/cleanup` - Registry cache cleanup
@@ -83,3 +84,7 @@ Preferred communication style: Simple, everyday language.
   - `/api/handoff/list` - List available handoff files
   - `/api/handoff/validate` - Validate handoff payload integrity
   - `/api/lifecycle/validate` - Run complete lifecycle closure validation
+  - `/api/archive/create` - Create timestamped archives of validation/registry/handoff results
+  - `/api/archive/list` - List archived files with category filtering and metadata
+  - `/api/archive/statistics` - Archive storage statistics and usage information
+  - `/api/archive/cleanup` - Cleanup old archive files with configurable retention
