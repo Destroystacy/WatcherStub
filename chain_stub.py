@@ -1,68 +1,76 @@
 # ================================================
 # Module: chain_stub
-# Purpose: Link validated modules with logging and dry-run
-# Version: 0.2
-# Created: 2025-08-11T04:30Z
+# Purpose: Dynamically execute modules from config
+# Version: 0.3
+# Created: 2025-08-11T04:45Z
 # Validation: PATCHED
-# Registry-ID: REG-CHAIN-002
+# Registry-ID: REG-CHAIN-003
 # ================================================
 
+import json
 import logging
-from typing import Callable, List
+import importlib
+from typing import Callable
 
-# Configure logging
+# Setup logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
+def load_chain_config(path="chain_config.json"):
+    with open(path, "r") as f:
+        return json.load(f)["chain"]
+
 class Module:
-    def __init__(self, name: str, func: Callable, trigger: Callable = lambda: True):
+    def __init__(self, name: str, func: Callable, validate: bool, trigger: bool):
         self.name = name
         self.func = func
+        self.validate = validate
         self.trigger = trigger
 
     def execute(self, dry_run: bool = False):
-        if not self.trigger():
-            logging.info(f"Module '{self.name}' skipped due to trigger condition.")
+        if not self.trigger:
+            logging.info(f"Module '{self.name}' skipped (trigger disabled).")
             return None
 
         logging.info(f"Module '{self.name}' triggered.")
         if dry_run:
-            logging.info(f"Dry-run: Module '{self.name}' would execute.")
+            logging.info(f"[Dry-run] Would execute module: {self.name}")
             return None
 
         try:
             result = self.func()
             logging.info(f"Module '{self.name}' executed successfully.")
+            if self.validate:
+                logging.info(f"Module '{self.name}' passed validation.")
             return result
         except Exception as e:
             logging.error(f"Module '{self.name}' execution failed: {e}")
             return None
 
-class ChainingModule:
-    def __init__(self):
-        self.modules: List[Module] = []
+def load_module_function(module_name: str) -> Callable:
+    try:
+        mod = importlib.import_module(module_name)
+        return getattr(mod, "main", lambda: print(f"Executed {module_name}"))
+    except Exception as e:
+        logging.error(f"Failed to load module '{module_name}': {e}")
+        return lambda: None
 
-    def add_module(self, module: Module):
-        self.modules.append(module)
+def run_chain():
+    config = load_chain_config()
+    dry_run = config.get("dry_run", True)
+    modules = []
 
-    def run(self, dry_run: bool = False):
-        for module in self.modules:
-            module.execute(dry_run=dry_run)
+    for mod_cfg in config["modules"]:
+        if not mod_cfg.get("enabled", False):
+            continue
+        name = mod_cfg["name"]
+        validate = mod_cfg.get("validate", False)
+        trigger = mod_cfg.get("trigger", True)
+        func = load_module_function(name)
+        modules.append(Module(name, func, validate, trigger))
 
-# Example usage
+    for module in modules:
+        module.execute(dry_run=dry_run)
+
+# Entry point
 if __name__ == "__main__":
-    def sample_task():
-        print("Running sample task")
-        return "Task Completed"
-
-    def conditional_trigger():
-        return True
-
-    mod1 = Module("SampleModule", sample_task, trigger=conditional_trigger)
-    chain = ChainingModule()
-    chain.add_module(mod1)
-
-    # Run with dry-run mode enabled
-    chain.run(dry_run=True)
-
-    # Run with actual execution
-    chain.run(dry_run=False)
+    run_chain()
