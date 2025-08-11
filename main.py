@@ -1,0 +1,83 @@
+"""
+Main entry point for the compliance-grade modular agent orchestration system.
+Provides the core watcher functionality with lineage tracking and audit-safe logging.
+"""
+
+import os
+import sys
+import json
+import signal
+import logging
+from pathlib import Path
+from typing import Optional, Dict, Any
+
+from watcher_stub import Watcher
+from core.orchestrator import AgentOrchestrator
+from core.logger import ComplianceLogger
+from core.config import ConfigManager
+from web_interface import WebInterface
+
+def setup_signal_handlers(orchestrator: AgentOrchestrator):
+    """Set up graceful shutdown signal handlers."""
+    def signal_handler(signum, frame):
+        orchestrator.logger.log_event("SYSTEM_SHUTDOWN", {"signal": signum})
+        orchestrator.shutdown()
+        sys.exit(0)
+    
+    signal.signal(signal.SIGINT, signal_handler)
+    signal.signal(signal.SIGTERM, signal_handler)
+
+def mock_check():
+    """Mock validation check for basic watcher functionality."""
+    # This will be replaced by the orchestrator's comprehensive checks
+    return True
+
+def main():
+    """Main application entry point."""
+    try:
+        # Initialize configuration
+        config_manager = ConfigManager()
+        config = config_manager.get_config()
+        
+        # Initialize compliance logger
+        compliance_logger = ComplianceLogger(
+            log_level=config.get("logging", {}).get("level", "INFO"),
+            audit_mode=config.get("logging", {}).get("audit_mode", True)
+        )
+        
+        # Initialize orchestrator
+        orchestrator = AgentOrchestrator(config, compliance_logger)
+        
+        # Set up signal handlers for graceful shutdown
+        setup_signal_handlers(orchestrator)
+        
+        # Start web interface if enabled
+        web_interface = None
+        if config.get("web_interface", {}).get("enabled", True):
+            web_interface = WebInterface(orchestrator)
+            web_interface.start()
+        
+        # Initialize and start the watcher with orchestrator check
+        watcher = Watcher(
+            check_fn=orchestrator.execute_check_cycle,
+            interval=config.get("watcher", {}).get("interval", 30)
+        )
+        
+        compliance_logger.log_event("SYSTEM_STARTUP", {
+            "mode": config.get("execution_mode", "live"),
+            "agents_enabled": list(config.get("agents", {}).keys()),
+            "web_interface": config.get("web_interface", {}).get("enabled", True)
+        })
+        
+        print(f"Starting compliance-grade agent orchestration system...")
+        print(f"Mode: {config.get('execution_mode', 'live')}")
+        print(f"Web interface: http://0.0.0.0:5000 (if enabled)")
+        
+        watcher.start()
+        
+    except Exception as e:
+        logging.error(f"Failed to start orchestration system: {e}")
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,69 @@
+# Compliance-Grade Modular Agent Orchestration System
+
+## Overview
+
+This is a compliance-grade modular agent orchestration system designed for automated monitoring, validation, patching, and synchronization operations. The system provides enterprise-level audit trails, rollback capabilities, and web-based monitoring for regulated environments.
+
+The orchestration framework manages multiple specialized agents (validation, patch management, synchronization) that execute predefined tasks while maintaining comprehensive audit logs and compliance tracking. The system is built with safety-first principles, including dry-run modes, rollback checkpoints, and graceful error handling.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Core Components
+
+**Orchestrator Pattern**: The system uses a centralized orchestrator (`AgentOrchestrator`) that manages the lifecycle and execution of multiple specialized agents. This provides coordinated execution, dependency management, and centralized monitoring.
+
+**Agent-Based Architecture**: Three main agent types handle different operational aspects:
+- `ValidationAgent`: Performs syntax, security, and compliance checks using configurable rules
+- `PatchAgent`: Manages system updates and patch application with backup capabilities  
+- `SyncAgent`: Handles data synchronization with external systems and registries
+
+**Plugin Architecture**: Agents inherit from `BaseAgent` with mixins (`ValidationMixin`, `RetryMixin`) providing common functionality like retry logic and validation patterns.
+
+### Safety and Compliance
+
+**Rollback System**: Comprehensive checkpoint and rollback capabilities (`RollbackManager`) create system state snapshots before operations, enabling safe recovery from failures.
+
+**Audit Logging**: Compliance-grade logging (`ComplianceLogger`) with structured events, timestamped entries, and audit trails for regulatory requirements.
+
+**Configuration Management**: Centralized configuration system (`ConfigManager`) with environment variable overrides and validation.
+
+### Monitoring and Control
+
+**Web Interface**: Flask-based web interface (`WebInterface`) provides real-time monitoring, control panels, and reporting capabilities.
+
+**Watcher System**: Core monitoring loop (`Watcher`) with configurable intervals and trigger conditions.
+
+**Registry Integration**: External system integration (`RegistryManager`) for upstream reporting and synchronization.
+
+### File Organization
+
+**Modular Structure**: Clear separation of concerns with dedicated directories for agents, core components, utilities, and rollback data.
+
+**Work Directories**: Each agent maintains isolated work directories for processing, temporary files, and state management.
+
+**Cross-Platform Support**: Path utilities (`PathUtils`) ensure consistent operation across different operating systems.
+
+## External Dependencies
+
+### Required Python Packages
+- **Flask**: Web interface and API endpoints (`flask`, `flask-cors`)
+- **Standard Library**: Core functionality uses built-in modules (json, threading, pathlib, logging, signal)
+
+### Optional Integrations
+- **External Registries**: Configurable upstream reporting endpoints
+- **Patch Sources**: External patch repositories and update systems
+- **Monitoring Systems**: Integration points for external monitoring and alerting
+
+### File System Requirements
+- **Log Storage**: Persistent storage for audit logs and compliance records
+- **Backup Storage**: Space for rollback checkpoints and system state snapshots
+- **Work Directories**: Temporary storage for agent processing and intermediate files
+
+### Network Dependencies
+- **Registry Sync**: HTTP/HTTPS connectivity for external system synchronization
+- **Web Interface**: Network access for web-based monitoring and control
+- **Patch Sources**: Connectivity to configured patch repositories and update sources
