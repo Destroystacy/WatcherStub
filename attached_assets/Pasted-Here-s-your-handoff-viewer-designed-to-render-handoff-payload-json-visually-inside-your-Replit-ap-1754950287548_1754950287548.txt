@@ -1,0 +1,100 @@
+Here’s your handoff viewer, designed to render `handoff_payload.json` visually inside your Replit app. It’s mobile-friendly, dashboard-compatible, and ready to drop in.
+
+---
+
+📋 Copy & Paste This into `handoff.html`
+
+<!-- ================================================
+File: handoff.html
+Purpose: Render handoff_payload.json visually
+Version: 0.1
+Created: 2025-08-11T06:50Z
+Validation: PENDING
+Registry-ID: REG-HANDOFF-VIEWER-001
+================================================ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chain Handoff Viewer</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f9f9f9;
+      padding: 1rem;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .module {
+      background: #fff;
+      border-radius: 6px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .validated {
+      color: green;
+    }
+    .timestamp {
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>📦 Chain Handoff Viewer</h1>
+  <div id="handoff-container"></div>
+
+  <script>
+    async function loadHandoff() {
+      try {
+        const response = await fetch("/mnt/data/handoff_payload.json");
+        const data = await response.json();
+        const container = document.getElementById("handoff-container");
+        container.innerHTML = "";
+
+        const modules = data.handoff.modules;
+        const notes = data.handoff.handoff_notes;
+        const chainName = data.handoff.chain_name;
+        const timestamp = data.handoff.timestamp;
+
+        container.innerHTML += `<h2>Chain: ${chainName}</h2>`;
+        container.innerHTML += `<p class="timestamp">Timestamp: ${timestamp}</p>`;
+        container.innerHTML += `<p><strong>Notes:</strong> ${notes}</p><hr/>`;
+
+        for (const mod of modules) {
+          const div = document.createElement("div");
+          div.className = "module";
+          div.innerHTML = `
+            <h3>${mod.name}</h3>
+            <p>Status: <span class="${mod.status === 'validated' ? 'validated' : 'error'}">${mod.status}</span></p>
+            <p>Last Run: ${mod.last_run}</p>
+            <p>Registry ID: ${mod.registry_id}</p>
+          `;
+          container.appendChild(div);
+        }
+      } catch (err) {
+        document.getElementById("handoff-container").innerHTML = "<p>Error loading handoff payload.</p>";
+      }
+    }
+
+    loadHandoff();
+  </script>
+</body>
+</html>
+
+
+---
+
+✅ What You Get
+
+• Visual rendering of `handoff_payload.json`
+• Chain name, timestamp, notes, and module metadata
+• Mobile-friendly layout for peer review or dashboard
+
+
+You can now link to `/handoff.html` from your live app or README. Want me to scaffold a `handoff_button.js` next so users can trigger handoff generation from the UI? A
