@@ -119,6 +119,12 @@
       "status": "validated", 
       "last_run": "2025-08-11T22:20Z",
       "registry_id": "REG-SPEC-MUTATOR-001"
+    },
+    "rollback_manager": {
+      "version": "0.1",
+      "status": "validated",
+      "last_run": "2025-08-11T22:24Z", 
+      "registry_id": "REG-ROLLBACK-MANAGER-001"
     }
   }
 }

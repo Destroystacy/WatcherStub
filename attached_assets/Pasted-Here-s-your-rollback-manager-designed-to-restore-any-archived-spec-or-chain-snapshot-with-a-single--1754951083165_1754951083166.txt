@@ -1,0 +1,85 @@
+Here’s your rollback manager, designed to restore any archived spec or chain snapshot with a single command. It’s mobile-safe, Replit-ready, and integrates with your `chain_archiver.py` system.
+
+---
+
+📋 Copy & Paste This into `rollback_manager.py`
+
+# ================================================
+# Module: rollback_manager
+# Purpose: Restore archived chain spec or payload
+# Version: 0.1
+# Created: 2025-08-11T07:15Z
+# Validation: PENDING
+# Registry-ID: REG-ROLLBACK-MANAGER-001
+# ================================================
+
+"""
+This module restores a previous chain snapshot from archive_registry.json.
+It supports rollback of chain_spec.json and handoff_payload.json.
+"""
+
+import os
+import json
+import shutil
+
+ARCHIVE_DIR = "chain_archives"
+REGISTRY_FILE = "archive_registry.json"
+TARGET_FILES = ["chain_spec.json", "handoff_payload.json"]
+
+def list_archives():
+    if not os.path.exists(REGISTRY_FILE):
+        print("No archive registry found.")
+        return []
+    with open(REGISTRY_FILE, "r") as f:
+        return json.load(f)
+
+def rollback_to(timestamp):
+    archive_path = os.path.join(ARCHIVE_DIR, timestamp)
+    if not os.path.exists(archive_path):
+        print(f"Archive not found: {archive_path}")
+        return
+
+    for file in TARGET_FILES:
+        src = os.path.join(archive_path, file)
+        if os.path.exists(src):
+            shutil.copy(src, file)
+            print(f"[ROLLBACK] Restored {file} from {timestamp}")
+        else:
+            print(f"[ROLLBACK] File missing in archive: {file}")
+
+def interactive_rollback():
+    archives = list_archives()
+    if not archives:
+        print("No archives available.")
+        return
+
+    print("Available Snapshots:")
+    for i, entry in enumerate(archives):
+        print(f"{i+1}. {entry['timestamp']} — Files: {entry['files']}")
+
+    choice = input("Enter snapshot number to rollback to: ")
+    try:
+        idx = int(choice) - 1
+        timestamp = archives[idx]["timestamp"]
+        rollback_to(timestamp)
+    except Exception as e:
+        print(f"Invalid selection: {e}")
+
+# Example usage
+if __name__ == "__main__":
+    interactive_rollback()
+
+
+---
+
+✅ What You Get
+
+• Interactive rollback to any archived snapshot
+• Restores `chain_spec.json` and `handoff_payload.json`
+• Reads from `archive_registry.json`
+• Mobile-safe and dashboard-compatible
+
+
+---
+
+Want me to scaffold a `rollback_log.md` next so each rollback is timestamped and documented for audit and peer review?
