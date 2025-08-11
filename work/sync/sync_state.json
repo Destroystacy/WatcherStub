@@ -1,16 +1,16 @@
 {
   "last_sync_times": {
-    "registry": "2025-08-11T23:14:21.003490",
+    "registry": "2025-08-11T23:21:23.238684",
     "backup": "2025-08-11T08:52:36.376343"
   },
   "sync_failures": {
     "registry": 0,
-    "backup": 257
+    "backup": 262
   },
   "data_checksums": {
-    "work_data": "5b682bf47b949497325cfead364a85a7",
-    "log_data": "190b1b48140b26e54ad37f94fd7e0734",
+    "work_data": "bfafda411e3a4e95b40d84986a1f27e6",
+    "log_data": "0ce443adf2cbedcf6d0a713a93246d5b",
     "config": "fce32afaba70240d1fc6a35ef898f873"
   },
-  "last_updated": "2025-08-11T23:14:21.911488"
+  "last_updated": "2025-08-11T23:21:23.947003"
 }
