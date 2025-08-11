@@ -71,6 +71,12 @@
       "status": "validated",
       "last_run": "2025-08-11T04:00Z",
       "registry_id": "REG-STATUS-001"
+    },
+    "chain_report": {
+      "version": "0.1",
+      "status": "validated",
+      "last_run": "2025-08-11T21:40Z",
+      "registry_id": "REG-REPORT-001"
     }
   }
 }

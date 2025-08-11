@@ -12,6 +12,13 @@ import logging
 import importlib
 from typing import Callable
 
+# Import chain report logger
+try:
+    from chain_report import log_module_result
+except ImportError:
+    def log_module_result(module_name, result):
+        pass  # Fallback if chain_report not available
+
 # Setup logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
@@ -41,6 +48,10 @@ class Module:
             logging.info(f"Module '{self.name}' executed successfully.")
             if self.validate:
                 logging.info(f"Module '{self.name}' passed validation.")
+            
+            # Log the result using chain_report
+            log_module_result(self.name, result)
+            
             return result
         except Exception as e:
             logging.error(f"Module '{self.name}' execution failed: {e}")

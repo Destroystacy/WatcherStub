@@ -68,6 +68,12 @@
         "enabled": true,
         "validate": false,
         "trigger": false
+      },
+      {
+        "name": "chain_report",
+        "enabled": true,
+        "validate": false,
+        "trigger": false
       }
     ]
   }
