@@ -528,6 +528,37 @@ class WebInterface:
                     "timestamp": datetime.now().isoformat()
                 }), 500
         
+        @self.app.route('/api/lifecycle/validate', methods=['POST'])
+        def run_lifecycle_validation_api():
+            """Run complete lifecycle closure validation."""
+            try:
+                import validate_stub
+                data = request.get_json() or {}
+                
+                validation_id = data.get('validation_id')
+                save_report = data.get('save_report', True)
+                
+                results = validate_stub.run_lifecycle_validation(validation_id, save_report)
+                
+                return jsonify({
+                    "success": results['overall_success'],
+                    "data": results,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Lifecycle validation module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
         @self.app.route('/health')
         def health_check():
             """Health check endpoint."""
