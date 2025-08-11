@@ -161,6 +161,18 @@
       "status": "validated",
       "last_run": "2025-08-11T22:39Z",
       "registry_id": "REG-CANARY-SIMULATOR-001"
+    },
+    "contract_validator": {
+      "version": "1.0",
+      "status": "validated",
+      "last_run": "2025-08-11T22:49Z",
+      "registry_id": "REG-CONTRACT-VALIDATOR-001"
+    },
+    "health_checker": {
+      "version": "1.0",
+      "status": "validated", 
+      "last_run": "2025-08-11T22:49Z",
+      "registry_id": "REG-HEALTH-CHECKER-001"
     }
   }
 }

@@ -1,4 +1,5 @@
 {
+  "version": 7,
   "chain": {
     "entrypoint": "chain_stub.py",
     "dry_run": false,

@@ -1,0 +1,180 @@
+{
+  "$id": "chain_config.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Chain Configuration Schema",
+  "description": "Schema for validating chain configuration files with FSM/DAG execution model",
+  "type": "object",
+  "required": ["version", "globals", "graph", "policies"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Configuration schema version"
+    },
+    "globals": {
+      "type": "object",
+      "required": ["retry_budget", "timeouts"],
+      "properties": {
+        "retry_budget": {
+          "type": "object",
+          "required": ["max_retries", "backoff"],
+          "properties": {
+            "max_retries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "backoff": {
+              "enum": ["linear", "exponential", "exponential_jitter"]
+            }
+          }
+        },
+        "timeouts": {
+          "type": "object",
+          "required": ["default_ms"],
+          "properties": {
+            "default_ms": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 600000
+            }
+          }
+        }
+      }
+    },
+    "graph": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/node"
+      }
+    },
+    "policies": {
+      "type": "object",
+      "required": ["egress_allow", "mutation_limits"],
+      "properties": {
+        "egress_allow": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "hostname"
+          }
+        },
+        "mutation_limits": {
+          "type": "object",
+          "required": ["per_day", "max_delta"],
+          "properties": {
+            "per_day": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "max_delta": {
+              "enum": ["small", "medium", "large"]
+            }
+          }
+        }
+      }
+    },
+    "canary": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "percentage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "required_success_runs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    }
+  },
+  "definitions": {
+    "node": {
+      "type": "object",
+      "required": ["id", "module"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Node identifier in snake_case"
+        },
+        "module": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*_v\\d+$",
+          "description": "Module name with version suffix"
+        },
+        "next": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/conditional_edge"
+              }
+            }
+          ]
+        },
+        "parallel": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Parallel execution branches"
+        },
+        "canary": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "percentage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 300000
+        },
+        "retry_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        }
+      }
+    },
+    "conditional_edge": {
+      "type": "object",
+      "required": ["if", "then", "else"],
+      "properties": {
+        "if": {
+          "type": "string",
+          "description": "Boolean expression for condition"
+        },
+        "then": {
+          "type": "string",
+          "description": "Next node if condition is true"
+        },
+        "else": {
+          "type": "string",
+          "description": "Next node if condition is false"
+        }
+      }
+    }
+  }
+}

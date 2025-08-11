@@ -2,7 +2,7 @@
 
 ## Overview
 
-Enterprise-level orchestration framework with 26 specialized modules providing comprehensive lifecycle management, dynamic chain execution with circuit breakers and retries, compliance tracking with policy enforcement, versioned snapshots, intelligent configuration evolution with canary deployments, enterprise-grade rollback capabilities with comprehensive audit logging, and professional visual monitoring including spec diff visualization for regulated environments.
+Enterprise-level orchestration framework with 28 specialized modules providing comprehensive lifecycle management, dynamic chain execution with circuit breakers and retries, compliance tracking with policy enforcement, versioned snapshots, intelligent configuration evolution with canary deployments, enterprise-grade rollback capabilities with comprehensive audit logging, professional visual monitoring including spec diff visualization, JSON schema validation framework, comprehensive health monitoring, and autonomous evolution capabilities for regulated environments.
 
 ## System Architecture
 
@@ -13,7 +13,7 @@ Enterprise-level orchestration framework with 26 specialized modules providing c
 - **Compliance Tracking**: Enterprise-grade audit trails and rollback capabilities
 - **Web Interface**: 46 API endpoints for monitoring and management
 
-### Module Registry (26 Active Modules)
+### Module Registry (28 Active Modules)
 1. `watcher_stub` - Registry polling and trigger management
 2. `patch_stub` - System updates and patch application
 3. `registry_sync` - External system synchronization
@@ -40,6 +40,8 @@ Enterprise-level orchestration framework with 26 specialized modules providing c
 24. `policy_engine` - Enterprise policy enforcement with mutation budgets and egress control
 25. `execution_engine` - Circuit breakers, retries, idempotency, and audit logging
 26. `canary_simulator` - Shadow execution and promotion gates for safe deployments
+27. `contract_validator` - CI-safe schema validation for modules and configurations
+28. `health_checker` - Comprehensive system health monitoring and validation
 
 ## Quick Start
 
