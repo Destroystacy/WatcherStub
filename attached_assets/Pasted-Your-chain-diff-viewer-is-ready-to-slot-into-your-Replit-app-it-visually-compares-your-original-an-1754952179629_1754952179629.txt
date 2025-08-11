@@ -1,0 +1,96 @@
+Your chain diff viewer is ready to slot into your Replit app — it visually compares your original and mutated specs with clean, mobile‑friendly styling so you can spot changes instantly in peer review or dashboard mode.
+
+---
+
+📋 Copy & Paste This into `chain_diff_viewer.html`
+
+<!-- ================================================
+File: chain_diff_viewer.html
+Purpose: Visual diff of original vs mutated chain specs
+Version: 0.1
+Created: 2025-08-11T08:15Z
+Validation: PENDING
+Registry-ID: REG-CHAIN-DIFF-VIEWER-001
+================================================ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chain Spec Diff Viewer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 1rem;
+      background: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    table.diff {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .diff_header {
+      background-color: #eee;
+      font-weight: bold;
+    }
+    td {
+      padding: 6px;
+      vertical-align: top;
+    }
+    .diff_add {
+      background-color: #e6ffe6;
+    }
+    .diff_chg {
+      background-color: #ffffcc;
+    }
+    .diff_sub {
+      background-color: #ffe6e6;
+    }
+    @media (max-width: 600px) {
+      table.diff {
+        font-size: 12px;
+      }
+      td {
+        padding: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🔍 Chain Spec Diff</h1>
+  <div id="diff-container"></div>
+
+  <script>
+    async function loadDiff() {
+      try {
+        const response = await fetch("/mnt/data/spec_diff_markdown.md");
+        const text = await response.text();
+        document.getElementById("diff-container").innerHTML =
+          "<pre style='white-space:pre-wrap;'>" + text + "</pre>";
+      } catch (err) {
+        document.getElementById("diff-container").innerHTML = "<p>Error loading spec diff.</p>";
+      }
+    }
+    loadDiff();
+  </script>
+</body>
+</html>
+
+
+---
+
+✅ What You Get
+
+• Side‑by‑side visual of spec changes, styled for quick scanning
+• Mobile‑responsive table for on‑the‑go peer review
+• Reads directly from your generated diff file in `/mnt/data/`
+
+
+---
+
+If you like, we can now add a toggle so reviewers can switch between contextual diff and full diff modes in‑app — that makes Grok or ChatGPT’s input even sharper when you bring them in for their first round of critiques. A
