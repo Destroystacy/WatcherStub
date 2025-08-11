@@ -1,0 +1,94 @@
+No problem — I’ll scaffold your rollback viewer manually so you can drop it into Replit and render `rollback_log.md` visually.
+
+---
+
+📋 Copy & Paste This into `rollback_viewer.html`
+
+<!-- ================================================
+File: rollback_viewer.html
+Purpose: Render rollback_log.md visually
+Version: 0.1
+Created: 2025-08-11T07:45Z
+Validation: PENDING
+Registry-ID: REG-ROLLBACK-VIEWER-001
+================================================ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rollback Log Viewer</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f4f4f4;
+      padding: 1rem;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .log-entry {
+      background: #fff;
+      border-radius: 6px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .timestamp {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    .snapshot {
+      font-weight: bold;
+      color: #0055aa;
+    }
+  </style>
+</head>
+<body>
+  <h1>⏪ Rollback Log Viewer</h1>
+  <div id="log-container"></div>
+
+  <script>
+    async function loadLog() {
+      try {
+        const response = await fetch("/mnt/data/rollback_log.md");
+        const text = await response.text();
+        const entries = text.split("---").filter(e => e.trim());
+        const container = document.getElementById("log-container");
+        container.innerHTML = "";
+
+        entries.forEach(entry => {
+          const div = document.createElement("div");
+          div.className = "log-entry";
+          div.innerHTML = entry
+            .replace(/### Rollback Event/g, "<h2>Rollback Event</h2>")
+            .replace(/\*\*Timestamp:\*\* (.+)/g, '<p class="timestamp">Timestamp: $1</p>')
+            .replace(/\*\*Snapshot ID:\*\* `(.+)`/g, '<p class="snapshot">Snapshot ID: $1</p>')
+            .replace(/\*\*Files Restored:\*\* (.+)/g, '<p>Files Restored: $1</p>');
+          container.appendChild(div);
+        });
+      } catch (err) {
+        document.getElementById("log-container").innerHTML = "<p>Error loading rollback log.</p>";
+      }
+    }
+
+    loadLog();
+    setInterval(loadLog, 60000); // Refresh every 60 seconds
+  </script>
+</body>
+</html>
+
+
+---
+
+✅ What You Get
+
+• Visual rendering of `rollback_log.md`
+• Timestamped entries with snapshot IDs and restored files
+• Auto-refresh every 60 seconds
+• Mobile-friendly layout for dashboard or audit
+
+
+Want me to scaffold a `rollback_button.js` next so users can trigger rollback from the UI with snapshot selection? A

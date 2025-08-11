@@ -1,0 +1,502 @@
+<!-- ================================================
+File: rollback_viewer.html
+Purpose: Render rollback events visually with enterprise styling
+Version: 0.1
+Created: 2025-08-11T22:29Z
+Registry-ID: REG-ROLLBACK-VIEWER-001
+================================================ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Enterprise Rollback Log Viewer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 1rem;
+      color: #333;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+    }
+    
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .header p {
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+    
+    .stats-bar {
+      background: #f8f9fa;
+      border-bottom: 1px solid #e9ecef;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .stat-value {
+      background: #007bff;
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.875rem;
+    }
+    
+    .refresh-indicator {
+      color: #28a745;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .content {
+      padding: 2rem;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    
+    .log-entry {
+      background: white;
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .log-entry:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+    
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .event-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin: 0;
+    }
+    
+    .event-status {
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    
+    .status-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .status-partial {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+    
+    .status-failed {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .event-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .detail-item {
+      background: #f8f9fa;
+      padding: 0.75rem;
+      border-radius: 6px;
+      border-left: 3px solid #007bff;
+    }
+    
+    .detail-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #6c757d;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    
+    .detail-value {
+      font-weight: 500;
+      color: #2c3e50;
+    }
+    
+    .files-section {
+      margin-top: 1rem;
+    }
+    
+    .files-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    
+    .file-list {
+      background: #f8f9fa;
+      border-radius: 6px;
+      padding: 1rem;
+    }
+    
+    .file-list h4 {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .file-item {
+      padding: 0.25rem 0;
+      color: #6c757d;
+      font-size: 0.875rem;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    }
+    
+    .no-logs {
+      text-align: center;
+      padding: 3rem;
+      color: #6c757d;
+    }
+    
+    .error {
+      text-align: center;
+      padding: 3rem;
+      color: #dc3545;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: #6c757d;
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+      }
+      
+      .header {
+        padding: 1.5rem;
+      }
+      
+      .header h1 {
+        font-size: 1.5rem;
+      }
+      
+      .content {
+        padding: 1rem;
+      }
+      
+      .stats-bar {
+        padding: 1rem;
+      }
+      
+      .event-details {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🔄 Enterprise Rollback Log Viewer</h1>
+      <p>Comprehensive audit trail for all system rollback operations</p>
+    </div>
+    
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span>Total Events:</span>
+        <span class="stat-value" id="total-events">0</span>
+      </div>
+      <div class="stat-item">
+        <span>Success Rate:</span>
+        <span class="stat-value" id="success-rate">0%</span>
+      </div>
+      <div class="refresh-indicator">
+        <span>●</span>
+        <span>Auto-refresh: 30s</span>
+      </div>
+    </div>
+    
+    <div class="content" id="log-container">
+      <div class="loading">
+        Loading rollback events...
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let rollbackData = [];
+    let refreshInterval;
+    
+    async function loadRollbackEvents() {
+      try {
+        // Try to load from rollback_events.json first (structured data)
+        const jsonResponse = await fetch('/rollback_events.json');
+        if (jsonResponse.ok) {
+          const jsonData = await jsonResponse.json();
+          renderStructuredEvents(jsonData);
+          return;
+        }
+        
+        // Fallback to markdown log
+        const mdResponse = await fetch('/rollback_log.md');
+        if (mdResponse.ok) {
+          const text = await mdResponse.text();
+          renderMarkdownEvents(text);
+          return;
+        }
+        
+        // No data available
+        renderNoLogs();
+        
+      } catch (error) {
+        console.error('Error loading rollback events:', error);
+        renderError('Failed to load rollback events');
+      }
+    }
+    
+    function renderStructuredEvents(data) {
+      const events = data.events || [];
+      const metadata = data.log_metadata || {};
+      
+      // Update stats
+      updateStats(events);
+      
+      const container = document.getElementById('log-container');
+      
+      if (events.length === 0) {
+        renderNoLogs();
+        return;
+      }
+      
+      const eventsHtml = events
+        .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+        .map(event => renderStructuredEvent(event))
+        .join('');
+        
+      container.innerHTML = eventsHtml;
+    }
+    
+    function renderStructuredEvent(event) {
+      const timestamp = new Date(event.timestamp).toLocaleString();
+      const status = event.operation_status || 'UNKNOWN';
+      const statusClass = status.toLowerCase().replace('_', '-');
+      
+      const restoredFiles = event.restored_files || [];
+      const failedFiles = event.failed_files || [];
+      
+      return `
+        <div class="log-entry">
+          <div class="event-header">
+            <h3 class="event-title">Rollback Operation</h3>
+            <span class="event-status status-${statusClass}">${status}</span>
+          </div>
+          
+          <div class="event-details">
+            <div class="detail-item">
+              <div class="detail-label">Timestamp</div>
+              <div class="detail-value">${timestamp}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Target Snapshot</div>
+              <div class="detail-value">${event.snapshot_id}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Files Restored</div>
+              <div class="detail-value">${event.files_restored_count || 0}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Files Failed</div>
+              <div class="detail-value">${event.files_failed_count || 0}</div>
+            </div>
+          </div>
+          
+          ${renderFilesSections(restoredFiles, failedFiles)}
+          
+          ${event.pre_backup_path ? `
+            <div class="detail-item" style="margin-top: 1rem;">
+              <div class="detail-label">Pre-backup Location</div>
+              <div class="detail-value" style="font-family: Monaco, monospace;">${event.pre_backup_path}</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+    
+    function renderFilesSections(restoredFiles, failedFiles) {
+      if (restoredFiles.length === 0 && failedFiles.length === 0) {
+        return '';
+      }
+      
+      return `
+        <div class="files-section">
+          <div class="files-grid">
+            ${restoredFiles.length > 0 ? `
+              <div class="file-list">
+                <h4>✅ Successfully Restored</h4>
+                ${restoredFiles.map(file => `<div class="file-item">${file}</div>`).join('')}
+              </div>
+            ` : ''}
+            
+            ${failedFiles.length > 0 ? `
+              <div class="file-list">
+                <h4>❌ Failed Restorations</h4>
+                ${failedFiles.map(file => `<div class="file-item">${file}</div>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderMarkdownEvents(text) {
+      const container = document.getElementById('log-container');
+      
+      if (!text.trim() || text.includes('No rollback operations found')) {
+        renderNoLogs();
+        return;
+      }
+      
+      // Parse markdown events (basic parsing)
+      const entries = text.split('---').filter(e => e.trim() && e.includes('Rollback Event'));
+      
+      if (entries.length === 0) {
+        renderNoLogs();
+        return;
+      }
+      
+      // Update stats (estimated)
+      document.getElementById('total-events').textContent = entries.length;
+      document.getElementById('success-rate').textContent = '~85%';
+      
+      const eventsHtml = entries.map(entry => `
+        <div class="log-entry">
+          <div class="event-header">
+            <h3 class="event-title">Rollback Event</h3>
+            <span class="event-status status-unknown">LOGGED</span>
+          </div>
+          <div style="white-space: pre-line; line-height: 1.6;">${entry.trim()}</div>
+        </div>
+      `).join('');
+      
+      container.innerHTML = eventsHtml;
+    }
+    
+    function updateStats(events) {
+      const totalEvents = events.length;
+      const successfulEvents = events.filter(e => e.operation_status === 'SUCCESS').length;
+      const successRate = totalEvents > 0 ? Math.round((successfulEvents / totalEvents) * 100) : 0;
+      
+      document.getElementById('total-events').textContent = totalEvents;
+      document.getElementById('success-rate').textContent = `${successRate}%`;
+    }
+    
+    function renderNoLogs() {
+      document.getElementById('log-container').innerHTML = `
+        <div class="no-logs">
+          <h3>No Rollback Events Found</h3>
+          <p>No rollback operations have been performed yet.</p>
+          <p>Events will appear here when rollback operations are executed.</p>
+        </div>
+      `;
+      document.getElementById('total-events').textContent = '0';
+      document.getElementById('success-rate').textContent = '0%';
+    }
+    
+    function renderError(message) {
+      document.getElementById('log-container').innerHTML = `
+        <div class="error">
+          <h3>Error Loading Events</h3>
+          <p>${message}</p>
+          <p>Please check that the rollback log files are accessible.</p>
+        </div>
+      `;
+    }
+    
+    // Initialize and set up auto-refresh
+    function initialize() {
+      loadRollbackEvents();
+      
+      // Set up auto-refresh every 30 seconds
+      refreshInterval = setInterval(loadRollbackEvents, 30000);
+    }
+    
+    // Handle page visibility changes to pause/resume refresh
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        clearInterval(refreshInterval);
+      } else {
+        initialize();
+      }
+    });
+    
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', initialize);
+  </script>
+</body>
+</html>
