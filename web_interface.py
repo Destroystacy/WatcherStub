@@ -310,6 +310,65 @@ class WebInterface:
                     "timestamp": datetime.now().isoformat()
                 }), 500
         
+        @self.app.route('/api/registry-sync/status')
+        def get_registry_sync_status():
+            """Get registry sync status from enhanced sync module."""
+            try:
+                # Import registry_sync to get status
+                import registry_sync
+                status = registry_sync.get_registry_status()
+                
+                return jsonify({
+                    "success": True,
+                    "data": status,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Registry sync module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/registry-sync/cleanup', methods=['POST'])
+        def cleanup_registry_sync():
+            """Clean up old registry sync entries."""
+            try:
+                import registry_sync
+                data = request.get_json() or {}
+                days_to_keep = data.get('days_to_keep', 30)
+                
+                cleaned_count = registry_sync.cleanup_old_entries(days_to_keep)
+                
+                return jsonify({
+                    "success": True,
+                    "data": {
+                        "cleaned_count": cleaned_count,
+                        "days_kept": days_to_keep
+                    },
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Registry sync module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
         @self.app.route('/health')
         def health_check():
             """Health check endpoint."""

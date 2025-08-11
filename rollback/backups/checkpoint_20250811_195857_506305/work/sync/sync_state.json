@@ -1,0 +1,16 @@
+{
+  "last_sync_times": {
+    "registry": "2025-08-11T19:58:34.421174",
+    "backup": "2025-08-11T08:52:36.376343"
+  },
+  "sync_failures": {
+    "registry": 0,
+    "backup": 41
+  },
+  "data_checksums": {
+    "work_data": "a32a890054c2b1a9c1b099341e414790",
+    "log_data": "4ba380be49496db7e745c0594f68e676",
+    "config": "fce32afaba70240d1fc6a35ef898f873"
+  },
+  "last_updated": "2025-08-11T19:58:34.809525"
+}

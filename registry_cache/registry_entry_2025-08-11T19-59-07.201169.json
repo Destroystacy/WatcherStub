@@ -1,0 +1,9 @@
+{
+  "timestamp": "2025-08-11T19:59:07.201169",
+  "module": "patch",
+  "status": "COMPLETED",
+  "registry_ref": "REG-PATCH-exec_20250811_195857",
+  "dry_run": false,
+  "patch_details": {
+    "patch_id": "exec_20250811_195857",
+    "execution_time": 

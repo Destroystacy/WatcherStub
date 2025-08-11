@@ -33,11 +33,11 @@ Preferred communication style: Simple, everyday language.
 
 ### Monitoring and Control
 
-**Web Interface**: Flask-based web interface (`WebInterface`) provides real-time monitoring, control panels, and reporting capabilities.
+**Web Interface**: Flask-based web interface (`WebInterface`) provides real-time monitoring, control panels, and reporting capabilities with enhanced registry sync endpoints.
 
 **Watcher System**: Core monitoring loop (`Watcher`) with configurable intervals and trigger conditions.
 
-**Registry Integration**: External system integration (`RegistryManager`) for upstream reporting and synchronization.
+**Registry Integration**: External system integration (`RegistryManager`) for upstream reporting and synchronization, now enhanced with the user-provided registry sync module (`registry_sync.py`) for comprehensive patch result logging with trace capabilities.
 
 ### File Organization
 
@@ -64,6 +64,11 @@ Preferred communication style: Simple, everyday language.
 - **Work Directories**: Temporary storage for agent processing and intermediate files
 
 ### Network Dependencies
-- **Registry Sync**: HTTP/HTTPS connectivity for external system synchronization
+- **Registry Sync**: HTTP/HTTPS connectivity for external system synchronization, enhanced with user-provided registry sync module for patch result logging with trace capabilities
 - **Web Interface**: Network access for web-based monitoring and control
 - **Patch Sources**: Connectivity to configured patch repositories and update sources
+
+### Enhanced Features
+- **Registry Sync Module**: User-provided `registry_sync.py` module integrated with compliance-grade logging and persistence
+- **Registry Cache**: Local caching system for reliable registry entry storage and retrieval
+- **API Endpoints**: New web interface endpoints for registry sync status monitoring and cleanup operations (`/api/registry-sync/status`, `/api/registry-sync/cleanup`)

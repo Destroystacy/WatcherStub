@@ -11,6 +11,13 @@ from pathlib import Path
 
 from .logger import ComplianceLogger
 
+# Import the new registry sync module
+try:
+    import registry_sync
+    REGISTRY_SYNC_AVAILABLE = True
+except ImportError:
+    REGISTRY_SYNC_AVAILABLE = False
+
 class RegistryManager:
     """
     Manages registry operations for upstream reporting and sync coordination.
@@ -79,6 +86,10 @@ class RegistryManager:
             "execution_id": execution_record.get("execution_id"),
             "triggered": execution_record.get("triggered", False)
         })
+        
+        # Use enhanced registry sync if available
+        if REGISTRY_SYNC_AVAILABLE and execution_record.get("results"):
+            self._sync_with_enhanced_registry(execution_record)
         
         # Try immediate submission
         if self._submit_report(report):
@@ -233,5 +244,49 @@ class RegistryManager:
                 
         except Exception as e:
             self.logger.log_event("REGISTRY_CLEANUP_FAILED", {
+                "error": str(e)
+            })
+    
+    def _sync_with_enhanced_registry(self, execution_record: Dict[str, Any]):
+        """Sync execution results using the enhanced registry sync module."""
+        if not REGISTRY_SYNC_AVAILABLE:
+            return
+        
+        try:
+            # Process each agent result for registry sync
+            for agent_name, result in execution_record.get("results", {}).items():
+                if result.get("triggered", False):
+                    # Format result for registry sync
+                    patch_result = {
+                        "input": {
+                            "module": agent_name,
+                            "registry_ref": f"REG-{agent_name.upper()}-{execution_record.get('execution_id', 'unknown')}"
+                        },
+                        "status": result.get("status", "UNKNOWN").upper(),
+                        "patch_id": execution_record.get("execution_id"),
+                        "execution_time": execution_record.get("end_time"),
+                        "validation": {
+                            "passed": result.get("status") not in ["failed", "error"]
+                        },
+                        "rollback_info": {
+                            "available": True
+                        }
+                    }
+                    
+                    # Call enhanced registry sync
+                    registry_entry = registry_sync.sync_registry(
+                        patch_result, 
+                        dry_run=execution_record.get("dry_run", False)
+                    )
+                    
+                    self.logger.log_event("ENHANCED_REGISTRY_SYNC", {
+                        "agent_name": agent_name,
+                        "execution_id": execution_record.get("execution_id"),
+                        "registry_entry": registry_entry
+                    })
+                    
+        except Exception as e:
+            self.logger.log_event("ENHANCED_REGISTRY_SYNC_FAILED", {
+                "execution_id": execution_record.get("execution_id"),
                 "error": str(e)
             })

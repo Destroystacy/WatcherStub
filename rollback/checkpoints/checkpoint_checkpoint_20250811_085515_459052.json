@@ -1,0 +1,675 @@
+{
+  "checkpoint_id": "checkpoint_20250811_085515_459052",
+  "name": "exec_20250811_085515",
+  "description": "",
+  "created_at": "2025-08-11T08:55:15.459093",
+  "files_backed_up": [
+    {
+      "original_path": "/home/runner/workspace/config.json",
+      "backup_time": "2025-08-11T08:55:15.472030",
+      "file_type": "file",
+      "size": 2104,
+      "checksum": "fce32afaba70240d1fc6a35ef898f873",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/config.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/work",
+      "backup_time": "2025-08-11T08:55:15.472715",
+      "file_type": "directory",
+      "size": 2217617,
+      "checksum": null,
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/work",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/logs",
+      "backup_time": "2025-08-11T08:55:15.490023",
+      "file_type": "directory",
+      "size": 455715,
+      "checksum": null,
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/logs",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/cache",
+      "backup_time": "2025-08-11T08:55:15.491198",
+      "file_type": "directory",
+      "size": 0,
+      "checksum": null,
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/cache",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.491531",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "72f17c60a2d8b8c72d7d22aacc239b31",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085000_170681/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.492283",
+      "file_type": "file",
+      "size": 356,
+      "checksum": "2985ae566b0a3a7f69000a6f1f3d813c",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085000_170681/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.493154",
+      "file_type": "file",
+      "size": 356,
+      "checksum": "2985ae566b0a3a7f69000a6f1f3d813c",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085031_161614/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.493822",
+      "file_type": "file",
+      "size": 356,
+      "checksum": "2985ae566b0a3a7f69000a6f1f3d813c",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085031_161614/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.494531",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "d620345b90dd07f4403e0fc354a18306",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085102_037347/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.495423",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "d620345b90dd07f4403e0fc354a18306",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085102_037347/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.496305",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "55ecc74ff9cc665e40eca3e61a70129d",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085132_939409/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.496911",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "55ecc74ff9cc665e40eca3e61a70129d",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085132_939409/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.497449",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "31bab2bd230ceeaf810dfe0b268e5777",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085200_150606/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.498000",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "31bab2bd230ceeaf810dfe0b268e5777",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085200_150606/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.498624",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "1254a288b021bc59994053a2f1edbd7c",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085203_949736/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.499319",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "1254a288b021bc59994053a2f1edbd7c",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085203_949736/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.499956",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "440c823a82775c8107da305c4381c5ab",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085231_110718/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.500788",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "440c823a82775c8107da305c4381c5ab",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085231_110718/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.501551",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "00355b0d0d05ef084e3491f761b86f16",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085235_072597/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.502421",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "00355b0d0d05ef084e3491f761b86f16",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085235_072597/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.503183",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "4af29e7fbdb35cf396d92365ab113fd3",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085302_213357/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.504048",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "4af29e7fbdb35cf396d92365ab113fd3",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085302_213357/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.504865",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "7f76be2a54174cb640a005513bf1fa77",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085306_384031/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.505648",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "7f76be2a54174cb640a005513bf1fa77",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085306_384031/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.506554",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "83b5e45ba34cf7fc9c65a3d82f6352ed",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085334_000879/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.507331",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "83b5e45ba34cf7fc9c65a3d82f6352ed",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085334_000879/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.508422",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "542b16404facae9bb375214e5e9b86a8",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085338_207507/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.509260",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "542b16404facae9bb375214e5e9b86a8",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085338_207507/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.510340",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "bb8a1978fa2b651c28d69fde40d74e30",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085405_937148/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.511268",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "bb8a1978fa2b651c28d69fde40d74e30",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085405_937148/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.512104",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "0c399148addb7477f3d064a8d8ee53e7",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085410_368450/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.513306",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "0c399148addb7477f3d064a8d8ee53e7",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085410_368450/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.514565",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "d1efca80d7ea1754ddca10714e5b5cf5",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085438_075625/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.515631",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "d1efca80d7ea1754ddca10714e5b5cf5",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085438_075625/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.516734",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "e8f2f38aae941ce29ac3647fd0b94a67",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085442_660151/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.517954",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "e8f2f38aae941ce29ac3647fd0b94a67",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085442_660151/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.518814",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "ee36ee3e7642f8bf4798bda1ea5b0b11",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085510_531643/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.519462",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "ee36ee3e7642f8bf4798bda1ea5b0b11",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085510_531643/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:55:15.520432",
+      "file_type": "file",
+      "size": 409,
+      "checksum": "31c54120d23195bda992e993455820e4",
+      "backup_path": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "backup_success": true
+    }
+  ],
+  "system_state": {},
+  "rollback_actions": [
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/config.json",
+      "destination": "/home/runner/workspace/config.json",
+      "file_type": "file",
+      "original_checksum": "fce32afaba70240d1fc6a35ef898f873",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/work",
+      "destination": "/home/runner/workspace/work",
+      "file_type": "directory",
+      "original_checksum": null,
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/logs",
+      "destination": "/home/runner/workspace/logs",
+      "file_type": "directory",
+      "original_checksum": null,
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/cache",
+      "destination": "/home/runner/workspace/cache",
+      "file_type": "directory",
+      "original_checksum": null,
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "72f17c60a2d8b8c72d7d22aacc239b31",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085000_170681/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "2985ae566b0a3a7f69000a6f1f3d813c",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085000_170681/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "2985ae566b0a3a7f69000a6f1f3d813c",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085031_161614/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "2985ae566b0a3a7f69000a6f1f3d813c",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085031_161614/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "d620345b90dd07f4403e0fc354a18306",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085102_037347/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "d620345b90dd07f4403e0fc354a18306",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085102_037347/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "55ecc74ff9cc665e40eca3e61a70129d",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085132_939409/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "55ecc74ff9cc665e40eca3e61a70129d",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085132_939409/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "31bab2bd230ceeaf810dfe0b268e5777",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085200_150606/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "31bab2bd230ceeaf810dfe0b268e5777",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085200_150606/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "1254a288b021bc59994053a2f1edbd7c",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085203_949736/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "1254a288b021bc59994053a2f1edbd7c",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085203_949736/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "440c823a82775c8107da305c4381c5ab",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085231_110718/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "440c823a82775c8107da305c4381c5ab",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085231_110718/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "00355b0d0d05ef084e3491f761b86f16",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085235_072597/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "00355b0d0d05ef084e3491f761b86f16",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085235_072597/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "4af29e7fbdb35cf396d92365ab113fd3",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085302_213357/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "4af29e7fbdb35cf396d92365ab113fd3",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085302_213357/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "7f76be2a54174cb640a005513bf1fa77",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085306_384031/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "7f76be2a54174cb640a005513bf1fa77",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085306_384031/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "83b5e45ba34cf7fc9c65a3d82f6352ed",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085334_000879/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "83b5e45ba34cf7fc9c65a3d82f6352ed",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085334_000879/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "542b16404facae9bb375214e5e9b86a8",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085338_207507/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "542b16404facae9bb375214e5e9b86a8",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085338_207507/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "bb8a1978fa2b651c28d69fde40d74e30",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085405_937148/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "bb8a1978fa2b651c28d69fde40d74e30",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085405_937148/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "0c399148addb7477f3d064a8d8ee53e7",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085410_368450/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "0c399148addb7477f3d064a8d8ee53e7",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085410_368450/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "d1efca80d7ea1754ddca10714e5b5cf5",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085438_075625/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "d1efca80d7ea1754ddca10714e5b5cf5",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085438_075625/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "e8f2f38aae941ce29ac3647fd0b94a67",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085442_660151/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "e8f2f38aae941ce29ac3647fd0b94a67",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085442_660151/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "ee36ee3e7642f8bf4798bda1ea5b0b11",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085510_531643/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "ee36ee3e7642f8bf4798bda1ea5b0b11",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085515_459052/sync_state.json",
+      "destination": "/home/runner/workspace/rollback/backups/checkpoint_20250811_085510_531643/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "31c54120d23195bda992e993455820e4",
+      "priority": 1
+    }
+  ],
+  "metadata": {}
+}

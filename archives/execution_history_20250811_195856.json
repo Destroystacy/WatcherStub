@@ -1,0 +1,297 @@
+[
+  {
+    "execution_id": "exec_20250811_195629",
+    "start_time": "2025-08-11 19:56:29.291554",
+    "end_time": "2025-08-11 19:56:39.547466",
+    "dry_run": false,
+    "results": {
+      "validation": {
+        "triggered": false,
+        "status": "completed",
+        "data": {
+          "validation_id": "validation_20250811_195629",
+          "validation_time": "2025-08-11T19:56:29.645541",
+          "validation_results": {
+            "syntax": {
+              "validation_type": "syntax",
+              "rules_checked": 2,
+              "errors": 0,
+              "warnings": 0,
+              "issues": []
+            },
+            "security": {
+              "validation_type": "security",
+              "rules_checked": 2,
+              "errors": 0,
+              "warnings": 0,
+              "issues": []
+            },
+            "compliance": {
+              "validation_type": "compliance",
+              "rules_checked": 2,
+              "errors": 0,
+              "warnings": 0,
+              "issues": []
+            }
+          },
+          "total_errors": 0,
+          "total_warnings": 0,
+          "report_path": "work/validation/reports/validation_report_validation_20250811_195629.json"
+        },
+        "errors": []
+      },
+      "patch": {
+        "triggered": true,
+        "status": "completed",
+        "data": {
+          "available_patches": [
+            {
+              "id": "security_patch_20250811",
+              "type": "security",
+              "severity": "high",
+              "description": "Security patch for known vulnerability",
+              "size": 1048576,
+              "release_date": "2025-08-11T19:56:39.244217",
+              "source": "security_patches"
+            },
+            {
+              "id": "bugfix_patch_20250811",
+              "type": "bugfix",
+              "severity": "medium",
+              "description": "Bug fix patch for stability improvements",
+              "size": 524288,
+              "release_date": "2025-08-11T19:56:39.244454",
+              "source": "bug_fixes"
+            }
+          ],
+          "applied_patches": [],
+          "check_time": "2025-08-11T19:56:39.243969"
+        },
+        "errors": []
+      },
+      "sync": {
+        "triggered": true,
+        "status": "partial_failure",
+        "data": {
+          "synced_targets": [
+            "registry"
+          ],
+          "failed_targets": [
+            "backup"
+          ],
+          "sync_time": "2025-08-11T19:56:39.245715",
+          "data_changes_detected": true
+        },
+        "errors": []
+      }
+    },
+    "triggered": true
+  },
+  {
+    "execution_id": "exec_20250811_195709",
+    "start_time": "2025-08-11 19:57:09.548528",
+    "end_time": "2025-08-11 19:57:17.672683",
+    "dry_run": false,
+    "results": {
+      "validation": {
+        "triggered": false,
+        "status": "completed",
+        "data": {
+          "validation_id": "validation_20250811_195709",
+          "validation_time": "2025-08-11T19:57:09.721575",
+          "validation_results": {
+            "syntax": {
+              "validation_type": "syntax",
+              "rules_checked": 2,
+              "errors": 0,
+              "warnings": 0,
+              "issues": []
+            },
+            "security": {
+              "validation_type": "security",
+              "rules_checked": 2,
+              "errors": 0,
+              "warnings": 0,
+              "issues": []
+            },
+            "compliance": {
+              "validation_type": "compliance",
+              "rules_checked": 2,
+              "errors": 0,
+              "warnings": 0,
+              "issues": []
+            }
+          },
+          "total_errors": 0,
+          "total_warnings": 0,
+          "report_path": "work/validation/reports/validation_report_validation_20250811_195709.json"
+        },
+        "errors": []
+      },
+      "patch": {
+        "triggered": false,
+        "status": "skipped_interval",
+        "data": {
+          "available_patches": [],
+          "applied_patches": [],
+          "check_time": "2025-08-11T19:57:17.345239"
+        },
+        "errors": []
+      },
+      "sync": {
+        "triggered": true,
+        "status": "partial_failure",
+        "data": {
+          "synced_targets": [
+            "registry"
+          ],
+          "failed_targets": [
+            "backup"
+          ],
+          "sync_time": "2025-08-11T19:57:17.346108",
+          "data_changes_detected": true
+        },
+        "errors": []
+      }
+    },
+    "triggered": true
+  },
+  {
+    "execution_id": "exec_20250811_195747",
+    "start_time": "2025-08-11 19:57:47.674012",
+    "end_time": "2025-08-11 19:57:55.907174",
+    "dry_run": false,
+    "results": {
+      "validation": {
+        "triggered": false,
+        "status": "completed",
+        "data": {
+          "validation_id": "validation_20250811_195747",
+          "validation_time": "2025-08-11T19:57:47.853577",
+          "validation_results": {
+            "syntax": {
+              "validation_type": "syntax",
+              "rules_checked": 2,
+              "errors": 0,
+              "warnings": 0,
+              "issues": []
+            },
+            "security": {
+              "validation_type": "security",
+              "rules_checked": 2,
+              "errors": 0,
+              "warnings": 0,
+              "issues": []
+            },
+            "compliance": {
+              "validation_type": "compliance",
+              "rules_checked": 2,
+              "errors": 0,
+              "warnings": 0,
+              "issues": []
+            }
+          },
+          "total_errors": 0,
+          "total_warnings": 0,
+          "report_path": "work/validation/reports/validation_report_validation_20250811_195747.json"
+        },
+        "errors": []
+      },
+      "patch": {
+        "triggered": false,
+        "status": "skipped_interval",
+        "data": {
+          "available_patches": [],
+          "applied_patches": [],
+          "check_time": "2025-08-11T19:57:55.604708"
+        },
+        "errors": []
+      },
+      "sync": {
+        "triggered": true,
+        "status": "partial_failure",
+        "data": {
+          "synced_targets": [
+            "registry"
+          ],
+          "failed_targets": [
+            "backup"
+          ],
+          "sync_time": "2025-08-11T19:57:55.605428",
+          "data_changes_detected": true
+        },
+        "errors": []
+      }
+    },
+    "triggered": true
+  },
+  {
+    "execution_id": "exec_20250811_195825",
+    "start_time": "2025-08-11 19:58:25.908094",
+    "end_time": "2025-08-11 19:58:34.810535",
+    "dry_run": false,
+    "results": {
+      "validation": {
+        "triggered": false,
+        "status": "completed",
+        "data": {
+          "validation_id": "validation_20250811_195826",
+          "validation_time": "2025-08-11T19:58:26.121109",
+          "validation_results": {
+            "syntax": {
+              "validation_type": "syntax",
+              "rules_checked": 2,
+              "errors": 0,
+              "warnings": 0,
+              "issues": []
+            },
+            "security": {
+              "validation_type": "security",
+              "rules_checked": 2,
+              "errors": 0,
+              "warnings": 0,
+              "issues": []
+            },
+            "compliance": {
+              "validation_type": "compliance",
+              "rules_checked": 2,
+              "errors": 0,
+              "warnings": 0,
+              "issues": []
+            }
+          },
+          "total_errors": 0,
+          "total_warnings": 0,
+          "report_path": "work/validation/reports/validation_report_validation_20250811_195826.json"
+        },
+        "errors": []
+      },
+      "patch": {
+        "triggered": false,
+        "status": "skipped_interval",
+        "data": {
+          "available_patches": [],
+          "applied_patches": [],
+          "check_time": "2025-08-11T19:58:34.408352"
+        },
+        "errors": []
+      },
+      "sync": {
+        "triggered": true,
+        "status": "partial_failure",
+        "data": {
+          "synced_targets": [
+            "registry"
+          ],
+          "failed_targets": [
+            "backup"
+          ],
+          "sync_time": "2025-08-11T19:58:34.409184",
+          "data_changes_detected": true
+        },
+        "errors": []
+      }
+    },
+    "triggered": true
+  }
+]
