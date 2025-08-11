@@ -1,0 +1,76 @@
+{
+  "chain_execution_id": "chain_integrated_orchestration_1754946386",
+  "chain_name": "integrated_orchestration",
+  "start_time": "2025-08-11T21:06:26.600704",
+  "dry_run": true,
+  "context": {
+    "sync_enhancement": "full_integration_test"
+  },
+  "module_results": [
+    {
+      "execution_id": "exec_registry_sync_1754946386",
+      "module_name": "registry_sync",
+      "start_time": "2025-08-11T21:06:26.600790",
+      "dry_run": true,
+      "triggered": true,
+      "success": true,
+      "error": null,
+      "duration_seconds": 7.3e-05,
+      "context": {
+        "sync_enhancement": "full_integration_test"
+      },
+      "dry_run_simulation": true,
+      "end_time": "2025-08-11T21:06:26.600863"
+    },
+    {
+      "execution_id": "exec_validation_1754946386",
+      "module_name": "validation",
+      "start_time": "2025-08-11T21:06:26.600880",
+      "dry_run": true,
+      "triggered": true,
+      "success": true,
+      "error": null,
+      "duration_seconds": 6.7e-05,
+      "context": {
+        "sync_enhancement": "full_integration_test"
+      },
+      "dry_run_simulation": true,
+      "end_time": "2025-08-11T21:06:26.600947"
+    },
+    {
+      "execution_id": "exec_handoff_preparation_1754946386",
+      "module_name": "handoff_preparation",
+      "start_time": "2025-08-11T21:06:26.600960",
+      "dry_run": true,
+      "triggered": true,
+      "success": true,
+      "error": null,
+      "duration_seconds": 5.6e-05,
+      "context": {
+        "sync_enhancement": "full_integration_test"
+      },
+      "dry_run_simulation": true,
+      "end_time": "2025-08-11T21:06:26.601016"
+    },
+    {
+      "execution_id": "exec_archival_1754946386",
+      "module_name": "archival",
+      "start_time": "2025-08-11T21:06:26.601029",
+      "dry_run": true,
+      "triggered": true,
+      "success": true,
+      "error": null,
+      "duration_seconds": 7.3e-05,
+      "context": {
+        "sync_enhancement": "full_integration_test"
+      },
+      "dry_run_simulation": true,
+      "end_time": "2025-08-11T21:06:26.601102"
+    }
+  ],
+  "overall_success": true,
+  "modules_executed": 4,
+  "modules_triggered": 4,
+  "duration_seconds": 0.000441,
+  "end_time": "2025-08-11T21:06:26.601145"
+}

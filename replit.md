@@ -77,6 +77,7 @@ Preferred communication style: Simple, everyday language.
 - **Archive Stub Module**: User-provided `archive_stub.py` module for timestamped result archiving with compression capabilities, organized storage by category, and automated dashboard log integration
 - **Rollback Stub Module**: User-provided `rollback_stub.py` module for safe rollback simulation with audit-safe logging, validation failure handling, and comprehensive context tracking
 - **Chain Stub Module**: User-provided `chain_stub.py` module for linking validated modules into orchestration loops with priority-based execution, dependency resolution, and comprehensive module lifecycle management
+- **Sync Stub Module**: User-provided `sync_stub.py` module for finalized registry sync with audit-safe logging, integrity verification, backup capabilities, and comprehensive sync operations management
 - **API Endpoints**: New web interface endpoints for monitoring and operation management:
   - `/api/registry-sync/status` - Registry sync status and recent entries
   - `/api/registry-sync/cleanup` - Registry cache cleanup
@@ -99,3 +100,6 @@ Preferred communication style: Simple, everyday language.
   - `/api/chain/module/<name>` - Run specific modules within orchestration chains
   - `/api/chain/statistics` - Chain execution statistics and module performance metrics
   - `/api/chain/history` - Chain execution history with detailed module results
+  - `/api/sync/run` - Execute registry synchronization operations with audit logging
+  - `/api/sync/status` - Registry sync status and file statistics
+  - `/api/sync/cleanup` - Clean up old registry entries with retention policies

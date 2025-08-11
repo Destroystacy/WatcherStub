@@ -366,6 +366,7 @@ def create_integrated_orchestration_chain(dry_run: bool = True) -> ChainOrchestr
     """
     try:
         import registry_sync
+        import sync_stub
         import validate_stub
         import handoff_stub
         import archive_stub
@@ -375,7 +376,11 @@ def create_integrated_orchestration_chain(dry_run: bool = True) -> ChainOrchestr
             {
                 "name": "registry_sync",
                 "trigger": lambda: True,  # Always trigger registry sync
-                "execute": lambda: registry_sync.sync_registry_entry({
+                "execute": lambda: sync_stub.sync_registry_with_target(
+                    source_path="registry_cache",
+                    target_path="registry_backup", 
+                    dry_run=dry_run
+                ) if 'sync_stub' in globals() else registry_sync.sync_registry_entry({
                     "module": "chain_orchestration", 
                     "status": "EXECUTED",
                     "timestamp": datetime.datetime.now().isoformat()

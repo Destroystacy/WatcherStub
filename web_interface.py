@@ -1030,6 +1030,100 @@ class WebInterface:
                     "timestamp": datetime.now().isoformat()
                 }), 500
         
+        @self.app.route('/api/sync/run', methods=['POST'])
+        def run_registry_sync():
+            """Run registry synchronization operation."""
+            try:
+                import sync_stub
+                data = request.get_json() or {}
+                
+                registry_path = data.get('registry_path', 'registry_cache')
+                target_path = data.get('target_path', None)
+                dry_run = data.get('dry_run', True)
+                
+                sync_manager = sync_stub.create_registry_sync_manager(registry_path, dry_run)
+                result = sync_manager.sync(target_registry=target_path)
+                
+                return jsonify({
+                    "success": True,
+                    "data": result,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Sync module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/sync/status', methods=['GET'])
+        def sync_status():
+            """Get registry sync status and statistics."""
+            try:
+                import sync_stub
+                registry_path = request.args.get('registry_path', 'registry_cache')
+                
+                sync_manager = sync_stub.create_registry_sync_manager(registry_path, dry_run=True)
+                status = sync_manager.get_sync_status()
+                
+                return jsonify({
+                    "success": True,
+                    "data": status,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Sync module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/sync/cleanup', methods=['POST'])
+        def sync_cleanup():
+            """Clean up old registry entries."""
+            try:
+                import sync_stub
+                data = request.get_json() or {}
+                
+                registry_path = data.get('registry_path', 'registry_cache')
+                retention_days = int(data.get('retention_days', 30))
+                dry_run = data.get('dry_run', True)
+                
+                result = sync_stub.cleanup_old_registry_entries(registry_path, retention_days, dry_run)
+                
+                return jsonify({
+                    "success": True,
+                    "data": result,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Sync module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
         @self.app.route('/health')
         def health_check():
             """Health check endpoint."""
