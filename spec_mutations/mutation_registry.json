@@ -1,0 +1,10 @@
+[
+  {
+    "timestamp": "20250811_222135",
+    "iso_datetime": "2025-08-11T22:21:35.403577",
+    "mutation_path": "spec_mutations/chain_config_mutated_20250811_222135.json",
+    "diff_path": "spec_mutations/mutation_diff_20250811_222135.json",
+    "changes_count": 1,
+    "performance_score": 85
+  }
+]

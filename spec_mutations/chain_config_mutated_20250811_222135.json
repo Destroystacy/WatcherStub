@@ -1,0 +1,116 @@
+{
+  "chain": {
+    "entrypoint": "chain_stub.py",
+    "dry_run": false,
+    "modules": [
+      {
+        "name": "watcher_stub",
+        "enabled": true,
+        "validate": false,
+        "trigger": true
+      },
+      {
+        "name": "patch_stub",
+        "enabled": true,
+        "validate": true,
+        "trigger": true
+      },
+      {
+        "name": "registry_sync",
+        "enabled": true,
+        "validate": true,
+        "trigger": false
+      },
+      {
+        "name": "dashboard_log",
+        "enabled": true,
+        "validate": false,
+        "trigger": false
+      },
+      {
+        "name": "handoff_stub",
+        "enabled": true,
+        "validate": true,
+        "trigger": false
+      },
+      {
+        "name": "validate_stub",
+        "enabled": true,
+        "validate": true,
+        "trigger": false
+      },
+      {
+        "name": "archive_stub",
+        "enabled": true,
+        "validate": false,
+        "trigger": false
+      },
+      {
+        "name": "rollback_stub",
+        "enabled": true,
+        "validate": false,
+        "trigger": false
+      },
+      {
+        "name": "sync_stub",
+        "enabled": true,
+        "validate": false,
+        "trigger": false
+      },
+      {
+        "name": "launch_stub",
+        "enabled": true,
+        "validate": true,
+        "trigger": false
+      },
+      {
+        "name": "status_stub",
+        "enabled": true,
+        "validate": false,
+        "trigger": false
+      },
+      {
+        "name": "chain_report",
+        "enabled": true,
+        "validate": false,
+        "trigger": false
+      },
+      {
+        "name": "chain_summary",
+        "enabled": true,
+        "validate": false,
+        "trigger": false
+      },
+      {
+        "name": "summary_watcher",
+        "enabled": true,
+        "validate": false,
+        "trigger": true
+      },
+      {
+        "name": "status_monitor",
+        "enabled": true,
+        "validate": false,
+        "trigger": false
+      },
+      {
+        "name": "status_updater",
+        "enabled": true,
+        "validate": false,
+        "trigger": false
+      }
+    ]
+  },
+  "global_settings": {
+    "enable_retry": true,
+    "max_retries": 3
+  },
+  "spec_mutation": {
+    "timestamp": "2025-08-11T22:21:35.401578",
+    "performance_score": 85,
+    "applied_recommendations": [
+      "enable_retry_logic"
+    ],
+    "mutation_version": "1.0"
+  }
+}

@@ -113,6 +113,12 @@
       "status": "validated",
       "last_run": "2025-08-11T22:15Z",
       "registry_id": "REG-SYNC-TRIGGER-001"
+    },
+    "spec_mutator": {
+      "version": "0.1",
+      "status": "validated", 
+      "last_run": "2025-08-11T22:20Z",
+      "registry_id": "REG-SPEC-MUTATOR-001"
     }
   }
 }

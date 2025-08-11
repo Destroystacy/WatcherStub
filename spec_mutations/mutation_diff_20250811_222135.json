@@ -1,0 +1,21 @@
+{
+  "mutation_summary": {
+    "timestamp": "2025-08-11T22:21:35.401591",
+    "changes_detected": [
+      "global_settings"
+    ],
+    "performance_impact": "neutral",
+    "mobile_optimizations": []
+  },
+  "detailed_changes": [
+    {
+      "field": "global_settings",
+      "original": null,
+      "mutated": {
+        "enable_retry": true,
+        "max_retries": 3
+      },
+      "change_type": "added"
+    }
+  ]
+}
