@@ -1,0 +1,16 @@
+{
+  "deployment_id": "deploy_data_pipeline_1754946774",
+  "module_name": "data_pipeline",
+  "start_time": "2025-08-11T21:12:54.883527",
+  "end_time": "2025-08-11T21:12:56.209739",
+  "duration_seconds": 1.326212,
+  "success": false,
+  "dry_run": true,
+  "rollback_available": true,
+  "health_check_passed": false,
+  "logs": [],
+  "errors": [
+    "No deployment marker found for data_pipeline"
+  ],
+  "rollback_point": "rollback_deploy_data_pipeline_1754946774"
+}

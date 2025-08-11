@@ -371,6 +371,7 @@ def create_integrated_orchestration_chain(dry_run: bool = True) -> ChainOrchestr
         import handoff_stub
         import archive_stub
         import rollback_stub
+        import launch_stub
         
         modules = [
             {

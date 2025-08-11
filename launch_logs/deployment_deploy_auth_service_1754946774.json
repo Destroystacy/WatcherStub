@@ -1,0 +1,17 @@
+{
+  "deployment_id": "deploy_auth_service_1754946774",
+  "module_name": "auth_service",
+  "start_time": "2025-08-11T21:12:54.281326",
+  "end_time": "2025-08-11T21:12:54.882380",
+  "duration_seconds": 0.601054,
+  "success": false,
+  "dry_run": true,
+  "rollback_available": true,
+  "health_check_passed": false,
+  "logs": [],
+  "errors": [
+    "No deployment marker found for auth_service",
+    "Health check failed for auth_service"
+  ],
+  "rollback_point": "rollback_deploy_auth_service_1754946774"
+}

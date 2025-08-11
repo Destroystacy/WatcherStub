@@ -1,0 +1,7 @@
+{
+  "rollback_id": "rollback_deploy_auth_service_1754946774",
+  "deployment_id": "deploy_auth_service_1754946774",
+  "module_name": "auth_service",
+  "created_at": "2025-08-11T21:12:54.292809",
+  "rollback_available": true
+}

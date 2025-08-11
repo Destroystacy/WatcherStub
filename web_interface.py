@@ -1092,6 +1092,130 @@ class WebInterface:
                     "timestamp": datetime.now().isoformat()
                 }), 500
         
+        @self.app.route('/api/launch/deploy', methods=['POST'])
+        def deploy_module():
+            """Deploy a single module with comprehensive safety checks."""
+            try:
+                import launch_stub
+                data = request.get_json() or {}
+                
+                module_name = data.get('module_name', 'unknown_module')
+                module_config = data.get('module_config', {})
+                dry_run = data.get('dry_run', True)
+                
+                launch_manager = launch_stub.create_launch_manager(dry_run=dry_run)
+                result = launch_manager.deploy_module(module_name, module_config)
+                
+                return jsonify({
+                    "success": True,
+                    "data": result,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Launch module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/launch/orchestrate', methods=['POST'])
+        def orchestrate_deployment():
+            """Execute comprehensive orchestration loop with multiple modules."""
+            try:
+                import launch_stub
+                data = request.get_json() or {}
+                
+                modules = data.get('modules', [])
+                parallel = data.get('parallel', False)
+                dry_run = data.get('dry_run', True)
+                
+                result = launch_stub.deploy_validated_modules(modules, parallel, dry_run)
+                
+                return jsonify({
+                    "success": True,
+                    "data": result,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Launch module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/launch/status', methods=['GET'])
+        def launch_status():
+            """Get deployment status and statistics."""
+            try:
+                import launch_stub
+                
+                launch_manager = launch_stub.create_launch_manager(dry_run=True)
+                status = launch_manager.get_deployment_status()
+                
+                return jsonify({
+                    "success": True,
+                    "data": status,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Launch module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/launch/cleanup', methods=['POST'])
+        def launch_cleanup():
+            """Clean up old deployment logs and rollback points."""
+            try:
+                import launch_stub
+                data = request.get_json() or {}
+                
+                retention_days = int(data.get('retention_days', 7))
+                
+                launch_manager = launch_stub.create_launch_manager()
+                result = launch_manager.cleanup_old_deployments(retention_days)
+                
+                return jsonify({
+                    "success": True,
+                    "data": result,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Launch module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
         @self.app.route('/api/sync/cleanup', methods=['POST'])
         def sync_cleanup():
             """Clean up old registry entries."""

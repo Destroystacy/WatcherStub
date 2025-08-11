@@ -1,0 +1,7 @@
+{
+  "rollback_id": "rollback_deploy_notification_system_1754946776",
+  "deployment_id": "deploy_notification_system_1754946776",
+  "module_name": "notification_system",
+  "created_at": "2025-08-11T21:12:56.218685",
+  "rollback_available": true
+}

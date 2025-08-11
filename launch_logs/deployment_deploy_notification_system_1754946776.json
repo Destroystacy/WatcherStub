@@ -1,0 +1,16 @@
+{
+  "deployment_id": "deploy_notification_system_1754946776",
+  "module_name": "notification_system",
+  "start_time": "2025-08-11T21:12:56.210783",
+  "end_time": "2025-08-11T21:12:58.145349",
+  "duration_seconds": 1.934566,
+  "success": false,
+  "dry_run": true,
+  "rollback_available": true,
+  "health_check_passed": false,
+  "logs": [],
+  "errors": [
+    "No deployment marker found for notification_system"
+  ],
+  "rollback_point": "rollback_deploy_notification_system_1754946776"
+}
