@@ -694,6 +694,165 @@ class WebInterface:
                     "timestamp": datetime.now().isoformat()
                 }), 500
         
+        @self.app.route('/api/rollback/simulate', methods=['POST'])
+        def simulate_rollback():
+            """Simulate a rollback operation."""
+            try:
+                import rollback_stub
+                data = request.get_json() or {}
+                
+                reason = data.get('reason', 'Manual rollback simulation')
+                dry_run = data.get('dry_run', True)
+                context = data.get('context', {})
+                checkpoint_id = data.get('checkpoint_id')
+                
+                manager = rollback_stub.RollbackManager()
+                result = manager.simulate_rollback(reason, dry_run, context, checkpoint_id)
+                
+                return jsonify({
+                    "success": True,
+                    "data": result,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Rollback module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/rollback/validation-failure', methods=['POST'])
+        def simulate_validation_failure_rollback():
+            """Simulate rollback for validation failure."""
+            try:
+                import rollback_stub
+                data = request.get_json() or {}
+                
+                validation_results = data.get('validation_results', {})
+                dry_run = data.get('dry_run', True)
+                
+                manager = rollback_stub.RollbackManager()
+                result = manager.simulate_validation_failure_rollback(validation_results, dry_run)
+                
+                return jsonify({
+                    "success": True,
+                    "data": result,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Rollback module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/rollback/history', methods=['GET'])
+        def rollback_history():
+            """Get rollback history."""
+            try:
+                import rollback_stub
+                limit = int(request.args.get('limit', 50))
+                
+                manager = rollback_stub.RollbackManager()
+                history = manager.list_rollback_history(limit=limit)
+                
+                return jsonify({
+                    "success": True,
+                    "data": {
+                        "history": history,
+                        "count": len(history),
+                        "limit": limit
+                    },
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Rollback module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/rollback/statistics', methods=['GET'])
+        def rollback_statistics():
+            """Get rollback statistics."""
+            try:
+                import rollback_stub
+                manager = rollback_stub.RollbackManager()
+                stats = manager.get_rollback_statistics()
+                
+                return jsonify({
+                    "success": True,
+                    "data": stats,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Rollback module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
+        @self.app.route('/api/rollback/cleanup', methods=['POST'])
+        def cleanup_rollback_logs():
+            """Clean up old rollback logs."""
+            try:
+                import rollback_stub
+                data = request.get_json() or {}
+                days_old = data.get('days_old', 30)
+                
+                manager = rollback_stub.RollbackManager()
+                deleted_count = manager.cleanup_old_rollback_logs(days_old=days_old)
+                
+                return jsonify({
+                    "success": True,
+                    "data": {
+                        "deleted_count": deleted_count,
+                        "days_old": days_old
+                    },
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+            except ImportError:
+                return jsonify({
+                    "success": False,
+                    "error": "Rollback module not available",
+                    "timestamp": datetime.now().isoformat()
+                }), 503
+            except Exception as e:
+                return jsonify({
+                    "success": False,
+                    "error": str(e),
+                    "timestamp": datetime.now().isoformat()
+                }), 500
+        
         @self.app.route('/health')
         def health_check():
             """Health check endpoint."""

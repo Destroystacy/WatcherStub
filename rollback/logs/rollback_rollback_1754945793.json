@@ -1,0 +1,22 @@
+{
+  "rollback_id": "rollback_1754945793",
+  "timestamp": "2025-08-11T20:56:33.543630",
+  "reason": "Test rollback operation",
+  "dry_run": true,
+  "status": "SIMULATED",
+  "checkpoint_id": null,
+  "context": {
+    "test_mode": true
+  },
+  "validation_marker": "62ac9ea7beda91a1",
+  "registry_refs": [
+    "REG-SYNC-exec_20250811_205602",
+    "REG-VALIDATION-exec_20250811_205602",
+    "REG-SYNC-exec_20250811_205518",
+    "REG-VALIDATION-exec_20250811_205518",
+    "REG-SYNC-exec_20250811_205433"
+  ],
+  "affected_modules": [
+    "unknown"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "rollback_id": "rollback_1754945827",
+  "timestamp": "2025-08-11T20:57:07.471852",
+  "reason": "Validation failure in: registry_sync, handoff_integrity",
+  "dry_run": true,
+  "status": "SIMULATED",
+  "checkpoint_id": null,
+  "context": {
+    "validation_id": "failed_test_001",
+    "failed_validations": [
+      "registry_sync",
+      "handoff_integrity"
+    ],
+    "success_count": 1,
+    "total_validations": 3,
+    "validation_duration": 2.5
+  },
+  "validation_marker": "a78c5765e3845ecd",
+  "registry_refs": [
+    "REG-SYNC-exec_20250811_205645",
+    "REG-VALIDATION-exec_20250811_205645",
+    "REG-PATCH-exec_20250811_205645",
+    "REG-SYNC-exec_20250811_205602",
+    "REG-VALIDATION-exec_20250811_205602"
+  ],
+  "affected_modules": [
+    "validation"
+  ]
+}

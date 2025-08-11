@@ -1,0 +1,23 @@
+{
+  "rollback_id": "rollback_1754945814",
+  "timestamp": "2025-08-11T20:56:54.136554",
+  "reason": "Test rollback via API integration",
+  "dry_run": true,
+  "status": "SIMULATED",
+  "checkpoint_id": "checkpoint_api_test_001",
+  "context": {
+    "integration_test": true,
+    "source": "web_api"
+  },
+  "validation_marker": "05ed1a2f3c329d5d",
+  "registry_refs": [
+    "REG-SYNC-exec_20250811_205602",
+    "REG-VALIDATION-exec_20250811_205602",
+    "REG-SYNC-exec_20250811_205518",
+    "REG-VALIDATION-exec_20250811_205518",
+    "REG-SYNC-exec_20250811_205433"
+  ],
+  "affected_modules": [
+    "unknown"
+  ]
+}

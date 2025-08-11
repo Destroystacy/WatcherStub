@@ -75,6 +75,7 @@ Preferred communication style: Simple, everyday language.
 - **Handoff Stub Module**: User-provided `handoff_stub.py` module for peer agent handoff with registry data transfer capabilities, including payload validation and directory management
 - **Validate Stub Module**: User-provided `validate_stub.py` module for lifecycle closure validation and sync integrity confirmation, with comprehensive reporting and audit-safe validation logging
 - **Archive Stub Module**: User-provided `archive_stub.py` module for timestamped result archiving with compression capabilities, organized storage by category, and automated dashboard log integration
+- **Rollback Stub Module**: User-provided `rollback_stub.py` module for safe rollback simulation with audit-safe logging, validation failure handling, and comprehensive context tracking
 - **API Endpoints**: New web interface endpoints for monitoring and operation management:
   - `/api/registry-sync/status` - Registry sync status and recent entries
   - `/api/registry-sync/cleanup` - Registry cache cleanup
@@ -88,3 +89,8 @@ Preferred communication style: Simple, everyday language.
   - `/api/archive/list` - List archived files with category filtering and metadata
   - `/api/archive/statistics` - Archive storage statistics and usage information
   - `/api/archive/cleanup` - Cleanup old archive files with configurable retention
+  - `/api/rollback/simulate` - Simulate rollback operations with context and checkpoint support
+  - `/api/rollback/validation-failure` - Simulate rollback for validation failures
+  - `/api/rollback/history` - List rollback operation history with filtering
+  - `/api/rollback/statistics` - Rollback operation statistics and failure analysis
+  - `/api/rollback/cleanup` - Cleanup old rollback logs with configurable retention
