@@ -137,6 +137,12 @@
       "status": "validated",
       "last_run": "2025-08-11T22:30Z",
       "registry_id": "REG-ROLLBACK-VIEWER-001"
+    },
+    "chain_diff_viewer": {
+      "version": "0.1",
+      "status": "validated",
+      "last_run": "2025-08-11T22:32Z",
+      "registry_id": "REG-CHAIN-DIFF-VIEWER-001"
     }
   }
 }

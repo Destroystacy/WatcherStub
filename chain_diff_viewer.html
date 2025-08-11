@@ -1,0 +1,624 @@
+<!-- ================================================
+File: chain_diff_viewer.html
+Purpose: Visual comparison of original vs mutated chain specifications
+Version: 0.1
+Created: 2025-08-11T22:32Z
+Registry-ID: REG-CHAIN-DIFF-VIEWER-001
+================================================ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Enterprise Chain Diff Viewer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.95);
+      min-height: 100vh;
+      backdrop-filter: blur(10px);
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin: -1rem -1rem 2rem -1rem;
+    }
+    
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .header p {
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+    
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .file-selector {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .file-selector select {
+      padding: 0.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background: white;
+      font-size: 0.875rem;
+    }
+    
+    .refresh-btn {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: background-color 0.2s;
+    }
+    
+    .refresh-btn:hover {
+      background: #0056b3;
+    }
+    
+    .diff-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .diff-panel {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    
+    .panel-header {
+      background: #f8f9fa;
+      padding: 1rem;
+      border-bottom: 1px solid #e9ecef;
+      font-weight: 600;
+      color: #495057;
+    }
+    
+    .panel-content {
+      padding: 1rem;
+      max-height: 600px;
+      overflow-y: auto;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+    
+    .json-content {
+      background: #f8f9fa;
+      padding: 1rem;
+      border-radius: 4px;
+      border: 1px solid #e9ecef;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    
+    .diff-stats {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 6px;
+      border-left: 4px solid #007bff;
+    }
+    
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 0.25rem;
+    }
+    
+    .stat-label {
+      font-size: 0.875rem;
+      color: #6c757d;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    
+    .changes-panel {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+    
+    .changes-header {
+      background: #f8f9fa;
+      padding: 1rem;
+      border-bottom: 1px solid #e9ecef;
+      font-weight: 600;
+      color: #495057;
+    }
+    
+    .changes-content {
+      padding: 1rem;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    
+    .change-item {
+      padding: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-radius: 4px;
+      border-left: 3px solid #007bff;
+    }
+    
+    .change-added {
+      background: #d4edda;
+      border-left-color: #28a745;
+    }
+    
+    .change-removed {
+      background: #f8d7da;
+      border-left-color: #dc3545;
+    }
+    
+    .change-modified {
+      background: #fff3cd;
+      border-left-color: #ffc107;
+    }
+    
+    .change-type {
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    
+    .change-path {
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+      font-size: 0.875rem;
+      color: #495057;
+      margin-bottom: 0.25rem;
+    }
+    
+    .change-value {
+      font-size: 0.875rem;
+      color: #6c757d;
+    }
+    
+    .no-data {
+      text-align: center;
+      padding: 3rem;
+      color: #6c757d;
+    }
+    
+    .error {
+      text-align: center;
+      padding: 3rem;
+      color: #dc3545;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: #6c757d;
+    }
+    
+    @media (max-width: 1024px) {
+      .diff-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+      
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 0.5rem;
+      }
+      
+      .header {
+        padding: 1.5rem;
+        margin: -0.5rem -0.5rem 1rem -0.5rem;
+      }
+      
+      .header h1 {
+        font-size: 1.5rem;
+      }
+      
+      .panel-content {
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📊 Enterprise Chain Diff Viewer</h1>
+      <p>Visual comparison of original vs mutated chain specifications</p>
+    </div>
+    
+    <div class="controls">
+      <div class="file-selector">
+        <label for="mutation-file">Mutation File:</label>
+        <select id="mutation-file">
+          <option value="">Loading mutations...</option>
+        </select>
+      </div>
+      
+      <button class="refresh-btn" onclick="loadMutations()">
+        🔄 Refresh
+      </button>
+    </div>
+    
+    <div class="diff-stats" id="diff-stats">
+      <div class="loading">Loading diff statistics...</div>
+    </div>
+    
+    <div class="changes-panel" id="changes-panel">
+      <div class="changes-header">Detected Changes</div>
+      <div class="changes-content" id="changes-content">
+        <div class="loading">Loading change analysis...</div>
+      </div>
+    </div>
+    
+    <div class="diff-container">
+      <div class="diff-panel">
+        <div class="panel-header">Original Specification</div>
+        <div class="panel-content" id="original-content">
+          <div class="loading">Loading original spec...</div>
+        </div>
+      </div>
+      
+      <div class="diff-panel">
+        <div class="panel-header">Mutated Specification</div>
+        <div class="panel-content" id="mutated-content">
+          <div class="loading">Loading mutated spec...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let availableMutations = [];
+    let currentMutation = null;
+    
+    async function loadMutations() {
+      try {
+        // Try to load mutation files from spec_mutations directory
+        const response = await fetch('/api/spec-mutations/list');
+        if (response.ok) {
+          const data = await response.json();
+          availableMutations = data.mutations || [];
+        } else {
+          // Fallback to checking for specific files
+          availableMutations = await discoverMutationFiles();
+        }
+        
+        populateMutationSelector();
+        
+        if (availableMutations.length > 0) {
+          loadMutation(availableMutations[0].filename);
+        } else {
+          showNoData();
+        }
+        
+      } catch (error) {
+        console.error('Error loading mutations:', error);
+        showError('Failed to load mutation files');
+      }
+    }
+    
+    async function discoverMutationFiles() {
+      const mutations = [];
+      const commonFiles = [
+        'mutation_diff_20250811_222135.json',
+        'latest_mutation.json',
+        'spec_diff.json'
+      ];
+      
+      for (const filename of commonFiles) {
+        try {
+          const response = await fetch(`/spec_mutations/${filename}`);
+          if (response.ok) {
+            const timestamp = extractTimestamp(filename);
+            mutations.push({
+              filename,
+              timestamp,
+              path: `/spec_mutations/${filename}`
+            });
+          }
+        } catch (e) {
+          // File doesn't exist, continue
+        }
+      }
+      
+      return mutations.sort((a, b) => b.timestamp.localeCompare(a.timestamp));
+    }
+    
+    function extractTimestamp(filename) {
+      const match = filename.match(/(\d{8}_\d{6})/);
+      return match ? match[1] : '00000000_000000';
+    }
+    
+    function populateMutationSelector() {
+      const selector = document.getElementById('mutation-file');
+      selector.innerHTML = '';
+      
+      if (availableMutations.length === 0) {
+        selector.innerHTML = '<option value="">No mutations found</option>';
+        return;
+      }
+      
+      availableMutations.forEach(mutation => {
+        const option = document.createElement('option');
+        option.value = mutation.filename;
+        option.textContent = `${mutation.filename} (${formatTimestamp(mutation.timestamp)})`;
+        selector.appendChild(option);
+      });
+      
+      selector.addEventListener('change', (e) => {
+        if (e.target.value) {
+          loadMutation(e.target.value);
+        }
+      });
+    }
+    
+    function formatTimestamp(timestamp) {
+      if (timestamp === '00000000_000000') return 'Unknown';
+      const date = timestamp.substring(0, 8);
+      const time = timestamp.substring(9, 15);
+      return `${date.substring(0,4)}-${date.substring(4,6)}-${date.substring(6,8)} ${time.substring(0,2)}:${time.substring(2,4)}:${time.substring(4,6)}`;
+    }
+    
+    async function loadMutation(filename) {
+      try {
+        const response = await fetch(`/spec_mutations/${filename}`);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        
+        const mutationData = await response.json();
+        currentMutation = mutationData;
+        
+        await renderMutationDiff(mutationData);
+        
+      } catch (error) {
+        console.error(`Error loading mutation ${filename}:`, error);
+        showError(`Failed to load mutation: ${error.message}`);
+      }
+    }
+    
+    async function renderMutationDiff(mutationData) {
+      // Render statistics
+      renderDiffStats(mutationData);
+      
+      // Render changes
+      renderChanges(mutationData);
+      
+      // Render side-by-side comparison
+      await renderSideBySide(mutationData);
+    }
+    
+    function renderDiffStats(mutationData) {
+      const statsContainer = document.getElementById('diff-stats');
+      const changes = mutationData.detailed_changes || [];
+      const summary = mutationData.mutation_summary || {};
+      
+      const addedCount = changes.filter(c => c.change_type === 'added').length;
+      const removedCount = changes.filter(c => c.change_type === 'removed').length;
+      const modifiedCount = changes.filter(c => c.change_type === 'modified').length;
+      const totalChanges = changes.length;
+      
+      const performanceImpact = summary.performance_impact || 'unknown';
+      const timestamp = summary.timestamp ? new Date(summary.timestamp).toLocaleString() : 'Unknown';
+      
+      statsContainer.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value">${totalChanges}</div>
+            <div class="stat-label">Total Changes</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">${addedCount}</div>
+            <div class="stat-label">Added</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">${modifiedCount}</div>
+            <div class="stat-label">Modified</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">${removedCount}</div>
+            <div class="stat-label">Removed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">${performanceImpact}</div>
+            <div class="stat-label">Performance Impact</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">${timestamp}</div>
+            <div class="stat-label">Mutation Time</div>
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderChanges(mutationData) {
+      const changesContainer = document.getElementById('changes-content');
+      const changes = mutationData.detailed_changes || [];
+      
+      if (changes.length === 0) {
+        changesContainer.innerHTML = '<div class="no-data">No changes detected in this mutation</div>';
+        return;
+      }
+      
+      const changesHtml = changes.map(change => {
+        const changeTypeClass = `change-${change.change_type}`;
+        const changeTypeLabel = change.change_type.toUpperCase();
+        
+        return `
+          <div class="change-item ${changeTypeClass}">
+            <div class="change-type">${changeTypeLabel}</div>
+            <div class="change-path">${change.field}</div>
+            <div class="change-value">
+              ${change.change_type === 'modified' 
+                ? `${JSON.stringify(change.original)} → ${JSON.stringify(change.mutated)}`
+                : JSON.stringify(change.mutated || change.original)}
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      changesContainer.innerHTML = changesHtml;
+    }
+    
+    async function renderSideBySide(mutationData) {
+      const originalContainer = document.getElementById('original-content');
+      const mutatedContainer = document.getElementById('mutated-content');
+      
+      try {
+        // Try to load original chain config
+        const originalResponse = await fetch('/chain_config.json');
+        let originalSpec = {};
+        
+        if (originalResponse.ok) {
+          originalSpec = await originalResponse.json();
+        }
+        
+        // Generate mutated spec by applying changes
+        const mutatedSpec = applyMutations(originalSpec, mutationData);
+        
+        originalContainer.innerHTML = `
+          <div class="json-content">${JSON.stringify(originalSpec, null, 2)}</div>
+        `;
+        
+        mutatedContainer.innerHTML = `
+          <div class="json-content">${JSON.stringify(mutatedSpec, null, 2)}</div>
+        `;
+        
+      } catch (error) {
+        console.error('Error rendering side-by-side comparison:', error);
+        originalContainer.innerHTML = '<div class="error">Error loading original specification</div>';
+        mutatedContainer.innerHTML = '<div class="error">Error generating mutated specification</div>';
+      }
+    }
+    
+    function applyMutations(originalSpec, mutationData) {
+      const mutatedSpec = JSON.parse(JSON.stringify(originalSpec)); // Deep copy
+      const changes = mutationData.detailed_changes || [];
+      
+      changes.forEach(change => {
+        const path = change.field.split('.');
+        let current = mutatedSpec;
+        
+        // Navigate to the parent object
+        for (let i = 0; i < path.length - 1; i++) {
+          if (!current[path[i]]) {
+            current[path[i]] = {};
+          }
+          current = current[path[i]];
+        }
+        
+        const finalKey = path[path.length - 1];
+        
+        switch (change.change_type) {
+          case 'added':
+          case 'modified':
+            current[finalKey] = change.mutated;
+            break;
+          case 'removed':
+            delete current[finalKey];
+            break;
+        }
+      });
+      
+      return mutatedSpec;
+    }
+    
+    function showNoData() {
+      document.getElementById('diff-stats').innerHTML = '<div class="no-data">No mutation data available</div>';
+      document.getElementById('changes-content').innerHTML = '<div class="no-data">No mutations found</div>';
+      document.getElementById('original-content').innerHTML = '<div class="no-data">Original spec not available</div>';
+      document.getElementById('mutated-content').innerHTML = '<div class="no-data">Mutated spec not available</div>';
+    }
+    
+    function showError(message) {
+      const errorHtml = `<div class="error">${message}</div>`;
+      document.getElementById('diff-stats').innerHTML = errorHtml;
+      document.getElementById('changes-content').innerHTML = errorHtml;
+      document.getElementById('original-content').innerHTML = errorHtml;
+      document.getElementById('mutated-content').innerHTML = errorHtml;
+    }
+    
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadMutations();
+      
+      // Set up auto-refresh every 60 seconds
+      setInterval(loadMutations, 60000);
+    });
+    
+    // Handle page visibility changes
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        loadMutations();
+      }
+    });
+  </script>
+</body>
+</html>
