@@ -1,0 +1,97 @@
+{
+  "checkpoint_id": "checkpoint_20250811_085000_170681",
+  "name": "exec_20250811_085000",
+  "description": "",
+  "created_at": "2025-08-11T08:50:00.170695",
+  "files_backed_up": [
+    {
+      "original_path": "/home/runner/workspace/config.json",
+      "backup_time": "2025-08-11T08:50:00.178349",
+      "file_type": "file",
+      "size": 2104,
+      "checksum": "fce32afaba70240d1fc6a35ef898f873",
+      "backup_path": "rollback/backups/checkpoint_20250811_085000_170681/config.json",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/work",
+      "backup_time": "2025-08-11T08:50:00.178968",
+      "file_type": "directory",
+      "size": 4121,
+      "checksum": null,
+      "backup_path": "rollback/backups/checkpoint_20250811_085000_170681/work",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/logs",
+      "backup_time": "2025-08-11T08:50:00.183896",
+      "file_type": "directory",
+      "size": 34401,
+      "checksum": null,
+      "backup_path": "rollback/backups/checkpoint_20250811_085000_170681/logs",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/cache",
+      "backup_time": "2025-08-11T08:50:00.184624",
+      "file_type": "directory",
+      "size": 0,
+      "checksum": null,
+      "backup_path": "rollback/backups/checkpoint_20250811_085000_170681/cache",
+      "backup_success": true
+    },
+    {
+      "original_path": "/home/runner/workspace/work/sync/sync_state.json",
+      "backup_time": "2025-08-11T08:50:00.185227",
+      "file_type": "file",
+      "size": 356,
+      "checksum": "2985ae566b0a3a7f69000a6f1f3d813c",
+      "backup_path": "rollback/backups/checkpoint_20250811_085000_170681/sync_state.json",
+      "backup_success": true
+    }
+  ],
+  "system_state": {},
+  "rollback_actions": [
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085000_170681/config.json",
+      "destination": "/home/runner/workspace/config.json",
+      "file_type": "file",
+      "original_checksum": "fce32afaba70240d1fc6a35ef898f873",
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085000_170681/work",
+      "destination": "/home/runner/workspace/work",
+      "file_type": "directory",
+      "original_checksum": null,
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085000_170681/logs",
+      "destination": "/home/runner/workspace/logs",
+      "file_type": "directory",
+      "original_checksum": null,
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085000_170681/cache",
+      "destination": "/home/runner/workspace/cache",
+      "file_type": "directory",
+      "original_checksum": null,
+      "priority": 1
+    },
+    {
+      "type": "restore_file",
+      "source": "rollback/backups/checkpoint_20250811_085000_170681/sync_state.json",
+      "destination": "/home/runner/workspace/work/sync/sync_state.json",
+      "file_type": "file",
+      "original_checksum": "2985ae566b0a3a7f69000a6f1f3d813c",
+      "priority": 1
+    }
+  ],
+  "metadata": {}
+}
