@@ -264,7 +264,7 @@ class RegistryManager:
                         },
                         "status": result.get("status", "UNKNOWN").upper(),
                         "patch_id": execution_record.get("execution_id"),
-                        "execution_time": execution_record.get("end_time"),
+                        "execution_time": execution_record.get("end_time").isoformat() if execution_record.get("end_time") else None,
                         "validation": {
                             "passed": result.get("status") not in ["failed", "error"]
                         },

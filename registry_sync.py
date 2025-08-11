@@ -53,9 +53,12 @@ def _persist_registry_entry(entry: Dict[str, Any]) -> None:
         registry_cache = Path("registry_cache")
         registry_cache.mkdir(exist_ok=True)
         
+        # Handle datetime serialization
+        serializable_entry = json.loads(json.dumps(entry, default=str))
+        
         entry_file = registry_cache / f"registry_entry_{entry['timestamp'].replace(':', '-')}.json"
         with open(entry_file, 'w') as f:
-            json.dump(entry, f, indent=2)
+            json.dump(serializable_entry, f, indent=2)
             
     except Exception as e:
         print(f"[Registry Sync] Failed to persist entry: {e}")
