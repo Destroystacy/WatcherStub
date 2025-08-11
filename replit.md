@@ -75,6 +75,7 @@ Preferred communication style: Simple, everyday language.
 - **Patch Sources**: Connectivity to configured patch repositories and update sources
 
 ### Enhanced Features
+- **Watcher Stub Module**: User-provided `watcher_stub.py` module for registry polling and chain update triggering with compliance-grade monitoring and validation markers
 - **Registry Sync Module**: User-provided `registry_sync.py` module integrated with compliance-grade logging and persistence
 - **Registry Cache**: Local caching system for reliable registry entry storage and retrieval
 - **Dashboard Log Module**: User-provided `dashboard_log.py` module for mobile-first orchestration with audit-safe traceability, automatically appends registry entries and dry-run results to timestamped log files

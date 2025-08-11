@@ -1,108 +1,52 @@
-"""
-Core watcher implementation for the orchestration system.
-Provides the fundamental watching and triggering capabilities.
-"""
+# ================================================
+# Module: watcher_stub
+# Purpose: Poll registry and trigger chain updates
+# Version: 0.1
+# Created: 2025-08-11T04:15Z
+# Validation: PENDING
+# Registry-ID: REG-WATCHER-001
+# ================================================
 
+import json
 import time
-import threading
-from typing import Callable, Optional
+import os
 from datetime import datetime
 
-class Watcher:
-    """
-    Core watcher class that monitors for trigger conditions at specified intervals.
-    Supports both blocking and non-blocking execution modes.
-    """
-    
-    def __init__(self, check_fn: Callable[[], bool], interval: int = 30):
-        """
-        Initialize the watcher.
-        
-        Args:
-            check_fn: Function that returns True when trigger conditions are met
-            interval: Check interval in seconds
-        """
-        self.check_fn = check_fn
+class RegistryWatcher:
+    def __init__(self, registry_path, interval=60):
+        self.registry_path = registry_path
         self.interval = interval
-        self.running = False
-        self.thread: Optional[threading.Thread] = None
-        self.last_check: Optional[datetime] = None
-        self.check_count = 0
-        
-    def start(self):
-        """Start the watcher in blocking mode."""
-        self.running = True
-        self.last_check = datetime.now()
-        
-        print(f"Watcher started with {self.interval}s interval")
-        
-        try:
-            while self.running:
-                try:
-                    self.check_count += 1
-                    self.last_check = datetime.now()
-                    
-                    # Execute the check function
-                    result = self.check_fn()
-                    
-                    if result:
-                        print(f"Check {self.check_count}: Trigger conditions met at {self.last_check}")
-                    
-                    # Wait for the next interval
-                    time.sleep(self.interval)
-                    
-                except KeyboardInterrupt:
-                    print("\nWatcher interrupted by user")
-                    break
-                except Exception as e:
-                    print(f"Error during check cycle: {e}")
-                    time.sleep(self.interval)
-                    
-        finally:
-            self.stop()
-    
-    def start_async(self):
-        """Start the watcher in non-blocking mode."""
-        if self.thread and self.thread.is_alive():
-            return
-            
-        self.running = True
-        self.thread = threading.Thread(target=self._run_loop, daemon=True)
-        self.thread.start()
-        
-    def _run_loop(self):
-        """Internal run loop for async execution."""
-        self.last_check = datetime.now()
-        
-        while self.running:
-            try:
-                self.check_count += 1
-                self.last_check = datetime.now()
-                
-                result = self.check_fn()
-                
-                if result:
-                    print(f"Async check {self.check_count}: Trigger conditions met at {self.last_check}")
-                
-                time.sleep(self.interval)
-                
-            except Exception as e:
-                print(f"Error in async check cycle: {e}")
-                time.sleep(self.interval)
-    
-    def stop(self):
-        """Stop the watcher."""
-        self.running = False
-        if self.thread and self.thread.is_alive():
-            self.thread.join(timeout=5.0)
-        print("Watcher stopped")
-    
-    def get_status(self) -> dict:
-        """Get current watcher status."""
-        return {
-            "running": self.running,
-            "interval": self.interval,
-            "last_check": self.last_check.isoformat() if self.last_check else None,
-            "check_count": self.check_count,
-            "thread_active": self.thread.is_alive() if self.thread else False
-        }
+        self.last_triggered = {}
+
+    def load_registry(self):
+        if not os.path.exists(self.registry_path):
+            print(f"Registry file not found: {self.registry_path}")
+            return {}
+        with open(self.registry_path, 'r') as f:
+            return json.load(f).get("registry", {})
+
+    def check_for_updates(self, registry):
+        triggered_modules = []
+        for module, data in registry.items():
+            last_run = data.get("last_run", "")
+            if module not in self.last_triggered or self.last_triggered[module] != last_run:
+                triggered_modules.append(module)
+                self.last_triggered[module] = last_run
+        return triggered_modules
+
+    def run(self):
+        print("Starting registry watcher...")
+        while True:
+            registry = self.load_registry()
+            triggered = self.check_for_updates(registry)
+            timestamp = datetime.utcnow().isoformat()
+            if triggered:
+                print(f"[{timestamp}] Triggered modules: {triggered}")
+            else:
+                print(f"[{timestamp}] No updates detected.")
+            time.sleep(self.interval)
+
+# Example usage
+if __name__ == "__main__":
+    watcher = RegistryWatcher(registry_path="./registry.json", interval=60)
+    watcher.run()
