@@ -87,18 +87,40 @@
                 </button>
             </div>
 
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div class="status-indicator">
+                    <span class="status-icon">🧠</span>
+                    <span class="status-text" id="statusText">Ready for interaction...</span>
+                </div>
+                <button class="pause-button" id="pauseButton">
+                    <span>⏸️</span> Pause
+                </button>
+            </div>
+
             <!-- Enhanced Input Section -->
             <div class="input-section">
                 <div class="input-container">
                     <textarea 
                         id="chatInput" 
                         class="chat-input" 
-                        placeholder="Ask Abraham anything..."
+                        placeholder="Message Abraham..."
                         rows="1"
                     ></textarea>
-                    <button id="sendButton" class="send-button">
-                        ➤
-                    </button>
+                    <div class="input-controls">
+                        <button class="input-control-btn" id="attachButton" title="Attach file">
+                            📎
+                        </button>
+                        <button class="input-control-btn" id="selectButton" title="Select options">
+                            ⚙️ Select
+                        </button>
+                        <button class="input-control-btn" id="enhanceButton" title="Enhance input">
+                            ✨
+                        </button>
+                        <button class="add-queue-button" id="addQueueButton">
+                            Add to Queue ☰
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -187,20 +209,42 @@
             initializeElements() {
                 this.chatContainer = document.getElementById('chatContainer');
                 this.chatInput = document.getElementById('chatInput');
-                this.sendButton = document.getElementById('sendButton');
                 this.sidebar = document.getElementById('sidebar');
                 this.sidebarToggle = document.getElementById('sidebarToggle');
                 this.chronofileStream = document.getElementById('chronofileStream');
+                this.statusText = document.getElementById('statusText');
+                this.isPaused = false;
+                this.updateStatus('Ready for interaction...');
             }
 
             setupEventListeners() {
-                // Send message handlers
-                this.sendButton.addEventListener('click', () => this.sendMessage());
+                // Input handlers - submit on Ctrl+Enter instead of just Enter
                 this.chatInput.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
+                    if (e.key === 'Enter' && e.ctrlKey) {
                         e.preventDefault();
                         this.sendMessage();
                     }
+                });
+
+                // Control button handlers
+                document.getElementById('attachButton').addEventListener('click', () => {
+                    this.handleAttachment();
+                });
+
+                document.getElementById('selectButton').addEventListener('click', () => {
+                    this.showSelectMenu();
+                });
+
+                document.getElementById('enhanceButton').addEventListener('click', () => {
+                    this.enhanceInput();
+                });
+
+                document.getElementById('addQueueButton').addEventListener('click', () => {
+                    this.addToQueue();
+                });
+
+                document.getElementById('pauseButton').addEventListener('click', () => {
+                    this.togglePause();
                 });
 
                 // Auto-resize textarea
@@ -713,6 +757,68 @@ What specific area would you like me to focus on? I can provide detailed analysi
                 suggestionsContainer.style.animation = 'slideInUp 0.3s ease';
             } else {
                 suggestionsContainer.style.display = 'none';
+            }
+        }
+
+        // New input control methods
+        handleAttachment() {
+            // File attachment functionality
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.multiple = true;
+            input.accept = '.txt,.md,.json,.py,.js,.html,.css';
+            input.onchange = (e) => {
+                const files = Array.from(e.target.files);
+                this.updateStatus(`📎 ${files.length} file(s) attached`);
+                // Process files here
+            };
+            input.click();
+        }
+
+        showSelectMenu() {
+            // Show selection menu for context/options
+            this.updateStatus('🎯 Select menu opened');
+            // Implementation for select menu
+        }
+
+        enhanceInput() {
+            // AI enhancement of current input
+            const currentText = this.chatInput.value;
+            if (currentText.trim()) {
+                this.updateStatus('✨ Enhancing input...');
+                // Enhance the input text
+            } else {
+                this.updateStatus('💡 Type something to enhance');
+            }
+        }
+
+        addToQueue() {
+            // Add current input to processing queue
+            const currentText = this.chatInput.value;
+            if (currentText.trim()) {
+                this.updateStatus('📋 Added to queue');
+                // Add to queue logic
+                this.chatInput.value = '';
+            } else {
+                this.updateStatus('⚠️ Nothing to queue');
+            }
+        }
+
+        togglePause() {
+            this.isPaused = !this.isPaused;
+            const pauseButton = document.getElementById('pauseButton');
+            if (this.isPaused) {
+                pauseButton.innerHTML = '<span>▶️</span> Resume';
+                this.updateStatus('⏸️ Paused');
+            } else {
+                pauseButton.innerHTML = '<span>⏸️</span> Pause';
+                this.updateStatus('✅ Resumed');
+            }
+        }
+
+        updateStatus(message) {
+            if (this.statusText) {
+                this.statusText.textContent = message;
             }
         }
 
