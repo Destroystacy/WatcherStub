@@ -1,0 +1,58 @@
+{
+  "runId": "recipe_1754980921944_joipt9v92",
+  "recipePath": "/home/runner/workspace/cua/recipes/notepad_demo.js",
+  "args": {
+    "cliArgs": [
+      "--message",
+      "Hello from Abraham CUA!"
+    ]
+  },
+  "startTime": "2025-08-12T06:42:01.944Z",
+  "endTime": "2025-08-12T06:42:01.963Z",
+  "duration": 19,
+  "success": false,
+  "error": {
+    "message": "browserType.launch: Executable doesn't exist at /home/runner/workspace/.cache/ms-playwright/chromium-1181/chrome-linux/chrome\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝",
+    "stack": "browserType.launch: Executable doesn't exist at /home/runner/workspace/.cache/ms-playwright/chromium-1181/chrome-linux/chrome\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝\n    at GuacamoleDriver.initialize (/home/runner/workspace/cua/drivers/guac_driver.js:42:43)\n    at GuacamoleDriver.createSession (/home/runner/workspace/cua/drivers/guac_driver.js:282:20)\n    at CUARecipeRunner.executeRecipe (/home/runner/workspace/cua/recipe_runner.js:135:47)\n    at async main (/home/runner/workspace/cua/recipe_runner.js:279:24)"
+  },
+  "result": null,
+  "logs": [
+    {
+      "timestamp": "2025-08-12T06:42:01.944Z",
+      "level": "INFO",
+      "message": "Starting recipe execution: /home/runner/workspace/cua/recipes/notepad_demo.js",
+      "runId": "recipe_1754980921944_joipt9v92"
+    },
+    {
+      "timestamp": "2025-08-12T06:42:01.947Z",
+      "level": "INFO",
+      "message": "Recipe validation passed",
+      "runId": "recipe_1754980921944_joipt9v92"
+    },
+    {
+      "timestamp": "2025-08-12T06:42:01.955Z",
+      "level": "INFO",
+      "message": "Loaded configuration from 3 sources",
+      "runId": "recipe_1754980921944_joipt9v92"
+    },
+    {
+      "timestamp": "2025-08-12T06:42:01.955Z",
+      "level": "INFO",
+      "message": "Driver initialized",
+      "runId": "recipe_1754980921944_joipt9v92"
+    },
+    {
+      "timestamp": "2025-08-12T06:42:01.962Z",
+      "level": "ERROR",
+      "message": "Recipe execution failed: browserType.launch: Executable doesn't exist at /home/runner/workspace/.cache/ms-playwright/chromium-1181/chrome-linux/chrome\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝",
+      "runId": "recipe_1754980921944_joipt9v92"
+    },
+    {
+      "timestamp": "2025-08-12T06:42:01.962Z",
+      "level": "INFO",
+      "message": "Driver disconnected",
+      "runId": "recipe_1754980921944_joipt9v92"
+    }
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,20 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "This is a fully operational, enterprise-grade orchestration system built on Replit. It supports modular chaining, mutation governance, rollback safety, peer handoff, and mobile-first dashboards — designed for PLM workflows like tech pack ingestion, BOM validation, and ECO evolution.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@playwright/test": "^1.54.2",
+    "playwright": "^1.54.2"
+  }
+}

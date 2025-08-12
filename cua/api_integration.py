@@ -1,304 +1,329 @@
+#!/usr/bin/env python3
 """
-CUA API Integration
-Provides API endpoints for the Computer Use Automation system.
+Abraham CUA API Integration
+Provides Flask endpoints for CUA Direct Link functionality.
 """
 
+from flask import Blueprint, jsonify, request
+import subprocess
 import json
 import os
 from datetime import datetime
 from pathlib import Path
-from flask import Blueprint, jsonify, request
-from cua.execution_engine import CUAEngine
+import sys
 
-# Create blueprint for CUA endpoints
+# Add parent directory to path for imports
+sys.path.append(str(Path(__file__).parent.parent))
+
 cua_api_bp = Blueprint('cua_api', __name__, url_prefix='/api/cua')
 
-@cua_api_bp.route('/run', methods=['POST'])
-def run_cua_workflow():
-    """Execute a CUA workflow from JSON actions."""
+@cua_api_bp.route('/recipes', methods=['GET'])
+def list_recipes():
+    """List all available CUA recipes."""
     try:
-        data = request.get_json()
-        if not data:
-            return jsonify({"error": "no_json_data"}), 400
+        recipes_dir = Path(__file__).parent / 'recipes'
+        if not recipes_dir.exists():
+            return jsonify({
+                "status": "error",
+                "message": "Recipes directory not found",
+                "recipes": []
+            })
         
-        actions = data.get('actions', [])
-        sandbox = data.get('sandbox', True)
-        max_retries = data.get('max_retries', 3)
+        recipes = []
+        for recipe_file in recipes_dir.glob('*.js'):
+            try:
+                # Read recipe file to extract metadata
+                content = recipe_file.read_text()
+                
+                # Extract description from comments
+                description = "No description available"
+                for line in content.split('\n'):
+                    if line.strip().startswith('* ') and 'Abraham CUA Recipe:' in line:
+                        description = line.split(':', 1)[1].strip()
+                        break
+                
+                recipes.append({
+                    "name": recipe_file.stem,
+                    "filename": recipe_file.name,
+                    "description": description,
+                    "path": str(recipe_file),
+                    "modified": datetime.fromtimestamp(recipe_file.stat().st_mtime).isoformat()
+                })
+                
+            except Exception as e:
+                # Skip problematic files
+                continue
         
-        if not actions:
-            return jsonify({"error": "no_actions_provided"}), 400
-        
-        # Execute workflow
-        engine = CUAEngine(sandbox=sandbox, max_retries=max_retries)
-        result = engine.execute_workflow(actions)
-        
-        return jsonify(result)
+        return jsonify({
+            "status": "success",
+            "recipes": recipes,
+            "total": len(recipes),
+            "timestamp": datetime.now().isoformat()
+        })
         
     except Exception as e:
-        return jsonify({"error": f"workflow_execution_failed:{str(e)}"}), 500
+        return jsonify({
+            "status": "error",
+            "message": f"Failed to list recipes: {str(e)}",
+            "timestamp": datetime.now().isoformat()
+        }), 500
 
-@cua_api_bp.route('/run/<workflow_name>', methods=['POST'])
-def run_predefined_workflow(workflow_name):
-    """Execute a predefined workflow by name."""
+@cua_api_bp.route('/recipes/<recipe_name>/execute', methods=['POST'])
+def execute_recipe(recipe_name):
+    """Execute a specific CUA recipe."""
     try:
-        workflow_path = Path(f"cua/examples/{workflow_name}.json")
-        
-        if not workflow_path.exists():
-            return jsonify({"error": "workflow_not_found", "workflow": workflow_name}), 404
-        
-        with workflow_path.open('r') as f:
-            actions = json.load(f)
-        
-        # Get parameters from request
         data = request.get_json() or {}
-        sandbox = data.get('sandbox', True)
-        max_retries = data.get('max_retries', 3)
+        args = data.get('args', {})
         
-        # Execute workflow
-        engine = CUAEngine(sandbox=sandbox, max_retries=max_retries)
-        result = engine.execute_workflow(actions)
+        # Validate recipe exists
+        recipes_dir = Path(__file__).parent / 'recipes'
+        recipe_file = recipes_dir / f"{recipe_name}.js"
         
-        result['workflow_name'] = workflow_name
-        return jsonify(result)
+        if not recipe_file.exists():
+            return jsonify({
+                "status": "error",
+                "message": f"Recipe '{recipe_name}' not found",
+                "timestamp": datetime.now().isoformat()
+            }), 404
         
-    except Exception as e:
-        return jsonify({"error": f"predefined_workflow_failed:{str(e)}"}), 500
-
-@cua_api_bp.route('/workflows')
-def list_workflows():
-    """List available predefined workflows."""
-    try:
-        examples_dir = Path("cua/examples")
-        workflows = []
+        # Build command
+        runner_path = Path(__file__).parent / 'recipe_runner.js'
+        cmd = ['node', str(runner_path), str(recipe_file)]
         
-        if examples_dir.exists():
-            for workflow_file in examples_dir.glob("*.json"):
-                try:
-                    with workflow_file.open('r') as f:
-                        actions = json.load(f)
-                    
-                    workflows.append({
-                        "name": workflow_file.stem,
-                        "file": str(workflow_file),
-                        "actions_count": len(actions),
-                        "description": _extract_workflow_description(actions)
-                    })
-                except Exception:
-                    continue
+        # Add args if provided
+        for key, value in args.items():
+            cmd.extend([f"--{key}", str(value)])
         
+        # Execute recipe
+        result = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=300,  # 5 minute timeout
+            cwd=str(Path(__file__).parent.parent)
+        )
+        
+        # Parse result
+        success = result.returncode == 0
+        stdout = result.stdout
+        stderr = result.stderr
+        
+        # Try to extract run ID from output
+        run_id = None
+        for line in stdout.split('\n'):
+            if 'recipe_' in line and 'Starting' in line:
+                parts = line.split()
+                for part in parts:
+                    if part.startswith('recipe_'):
+                        run_id = part.rstrip(']')
+                        break
+                break
+        
+        response = {
+            "status": "success" if success else "error",
+            "recipe": recipe_name,
+            "run_id": run_id,
+            "success": success,
+            "stdout": stdout,
+            "stderr": stderr if stderr else None,
+            "args": args,
+            "timestamp": datetime.now().isoformat()
+        }
+        
+        if not success:
+            response["message"] = f"Recipe execution failed: {stderr or 'Unknown error'}"
+            return jsonify(response), 500
+        
+        return jsonify(response)
+        
+    except subprocess.TimeoutExpired:
         return jsonify({
-            "workflows": workflows,
-            "total": len(workflows)
-        })
+            "status": "error",
+            "message": "Recipe execution timeout",
+            "recipe": recipe_name,
+            "timestamp": datetime.now().isoformat()
+        }), 408
         
     except Exception as e:
-        return jsonify({"error": f"list_workflows_failed:{str(e)}"}), 500
+        return jsonify({
+            "status": "error",
+            "message": f"Failed to execute recipe: {str(e)}",
+            "recipe": recipe_name,
+            "timestamp": datetime.now().isoformat()
+        }), 500
 
-@cua_api_bp.route('/runs')
-def get_runs():
-    """Get recent CUA run history."""
+@cua_api_bp.route('/runs', methods=['GET'])
+def list_runs():
+    """List recent CUA recipe runs."""
     try:
-        limit = int(request.args.get('limit', 10))
-        runs_dir = Path("cua/logs/runs")
+        runs_dir = Path(__file__).parent / 'logs' / 'runs'
+        if not runs_dir.exists():
+            return jsonify({
+                "status": "success",
+                "runs": [],
+                "total": 0,
+                "timestamp": datetime.now().isoformat()
+            })
+        
+        # Get query parameters
+        limit = int(request.args.get('limit', 20))
+        recipe_filter = request.args.get('recipe')
+        success_filter = request.args.get('success')
+        
         runs = []
-        
-        if runs_dir.exists():
-            # Get recent run files
-            run_files = sorted(
-                runs_dir.glob("run_*.jsonl"),
-                key=lambda f: f.stat().st_mtime,
-                reverse=True
-            )[:limit]
-            
-            for run_file in run_files:
-                try:
-                    run_summary = _parse_run_log(run_file)
-                    runs.append(run_summary)
-                except Exception:
+        for run_file in sorted(runs_dir.glob('*.json'), key=lambda x: x.stat().st_mtime, reverse=True):
+            try:
+                run_data = json.loads(run_file.read_text())
+                
+                # Apply filters
+                if recipe_filter and recipe_filter not in run_data.get('recipePath', ''):
                     continue
+                
+                if success_filter is not None:
+                    filter_success = success_filter.lower() == 'true'
+                    if run_data.get('success') != filter_success:
+                        continue
+                
+                # Add summary info
+                run_summary = {
+                    "run_id": run_data.get('runId'),
+                    "recipe": Path(run_data.get('recipePath', '')).stem,
+                    "success": run_data.get('success'),
+                    "start_time": run_data.get('startTime'),
+                    "end_time": run_data.get('endTime'),
+                    "duration": run_data.get('duration'),
+                    "error": run_data.get('error', {}).get('message') if run_data.get('error') else None,
+                    "screenshots": len(run_data.get('screenshots', [])),
+                    "log_entries": len(run_data.get('logs', []))
+                }
+                
+                runs.append(run_summary)
+                
+                if len(runs) >= limit:
+                    break
+                    
+            except Exception as e:
+                # Skip problematic files
+                continue
         
         return jsonify({
+            "status": "success",
             "runs": runs,
-            "total": len(runs)
+            "total": len(runs),
+            "filters": {
+                "recipe": recipe_filter,
+                "success": success_filter,
+                "limit": limit
+            },
+            "timestamp": datetime.now().isoformat()
         })
         
     except Exception as e:
-        return jsonify({"error": f"get_runs_failed:{str(e)}"}), 500
+        return jsonify({
+            "status": "error",
+            "message": f"Failed to list runs: {str(e)}",
+            "timestamp": datetime.now().isoformat()
+        }), 500
 
-@cua_api_bp.route('/runs/<run_id>')
+@cua_api_bp.route('/runs/<run_id>', methods=['GET'])
 def get_run_details(run_id):
     """Get detailed information about a specific run."""
     try:
-        run_file = Path(f"cua/logs/runs/run_{run_id}.jsonl")
+        runs_dir = Path(__file__).parent / 'logs' / 'runs'
+        run_file = runs_dir / f"{run_id}.json"
         
         if not run_file.exists():
-            return jsonify({"error": "run_not_found", "run_id": run_id}), 404
+            return jsonify({
+                "status": "error",
+                "message": f"Run '{run_id}' not found",
+                "timestamp": datetime.now().isoformat()
+            }), 404
         
-        # Parse full run log
-        steps = []
-        with run_file.open('r') as f:
-            for line in f:
-                if line.strip():
-                    try:
-                        step_data = json.loads(line.strip())
-                        steps.append(step_data)
-                    except json.JSONDecodeError:
-                        continue
-        
-        # Calculate summary stats
-        if steps:
-            start_time = steps[0]['timestamp']
-            end_time = steps[-1]['timestamp']
-            success_count = sum(1 for step in steps if step.get('result', {}).get('ok', False))
-            
-            summary = {
-                "run_id": run_id,
-                "start_time": start_time,
-                "end_time": end_time,
-                "total_steps": len(steps),
-                "success_count": success_count,
-                "error_count": len(steps) - success_count,
-                "success_rate": success_count / len(steps) if steps else 0
-            }
-        else:
-            summary = {"run_id": run_id, "total_steps": 0}
+        run_data = json.loads(run_file.read_text())
         
         return jsonify({
-            "summary": summary,
-            "steps": steps
+            "status": "success",
+            "run": run_data,
+            "timestamp": datetime.now().isoformat()
         })
         
     except Exception as e:
-        return jsonify({"error": f"get_run_details_failed:{str(e)}"}), 500
-
-@cua_api_bp.route('/skills')
-def list_skills():
-    """List available CUA skills."""
-    try:
-        # Load skill registry
-        registry_path = Path("cua/skill_registry.json")
-        if registry_path.exists():
-            with registry_path.open('r') as f:
-                registry = json.load(f)
-        else:
-            registry = {}
-        
-        # Get skill details
-        skills = []
-        skills_dir = Path("cua/skills")
-        
-        for skill_name, module_path in registry.items():
-            skill_file = skills_dir / f"{skill_name}.py"
-            
-            skill_info = {
-                "name": skill_name,
-                "module": module_path,
-                "available": skill_file.exists()
-            }
-            
-            # Try to extract docstring
-            if skill_file.exists():
-                try:
-                    with skill_file.open('r') as f:
-                        content = f.read()
-                        
-                    # Extract module docstring
-                    if '"""' in content:
-                        start = content.find('"""') + 3
-                        end = content.find('"""', start)
-                        if end > start:
-                            skill_info["description"] = content[start:end].strip()
-                except Exception:
-                    pass
-            
-            skills.append(skill_info)
-        
         return jsonify({
-            "skills": skills,
-            "total": len(skills)
-        })
-        
-    except Exception as e:
-        return jsonify({"error": f"list_skills_failed:{str(e)}"}), 500
+            "status": "error",
+            "message": f"Failed to get run details: {str(e)}",
+            "timestamp": datetime.now().isoformat()
+        }), 500
 
-@cua_api_bp.route('/status')
+@cua_api_bp.route('/status', methods=['GET'])
 def get_cua_status():
-    """Get CUA system status."""
+    """Get overall CUA system status."""
     try:
+        # Check if Node.js and Playwright are available
+        node_available = check_command_available('node')
+        
+        # Check configuration
+        config_path = Path(__file__).parent / 'config' / 'connection.env'
+        config_available = config_path.exists()
+        
+        # Get recent activity
+        runs_dir = Path(__file__).parent / 'logs' / 'runs'
+        recent_runs = 0
+        successful_runs = 0
+        
+        if runs_dir.exists():
+            recent_files = sorted(runs_dir.glob('*.json'), key=lambda x: x.stat().st_mtime, reverse=True)[:10]
+            recent_runs = len(recent_files)
+            
+            for run_file in recent_files:
+                try:
+                    run_data = json.loads(run_file.read_text())
+                    if run_data.get('success'):
+                        successful_runs += 1
+                except:
+                    continue
+        
+        # Get available recipes
+        recipes_dir = Path(__file__).parent / 'recipes'
+        available_recipes = len(list(recipes_dir.glob('*.js'))) if recipes_dir.exists() else 0
+        
         status = {
-            "service": "cua",
-            "timestamp": datetime.now().isoformat(),
-            "version": "1.0.0"
+            "system": {
+                "node_available": node_available,
+                "config_available": config_available,
+                "operational": node_available and config_available
+            },
+            "activity": {
+                "available_recipes": available_recipes,
+                "recent_runs": recent_runs,
+                "successful_runs": successful_runs,
+                "success_rate": (successful_runs / recent_runs * 100) if recent_runs > 0 else 0
+            },
+            "capabilities": [
+                "desktop_automation",
+                "browser_control",
+                "application_integration",
+                "screenshot_capture",
+                "audit_logging"
+            ]
         }
         
-        # Check directories
-        directories = ["cua/logs", "cua/logs/runs", "cua/logs/screenshots", "cua/skills", "cua/examples"]
-        for dir_path in directories:
-            key = f"dir_{dir_path.replace('/', '_')}"
-            status[key] = str(Path(dir_path).exists())
-        
-        # Count recent runs
-        runs_dir = Path("cua/logs/runs")
-        if runs_dir.exists():
-            status["recent_runs"] = str(len(list(runs_dir.glob("run_*.jsonl"))))
-        else:
-            status["recent_runs"] = "0"
-        
-        # Check skills availability
-        skills_dir = Path("cua/skills")
-        if skills_dir.exists():
-            status["available_skills"] = str(len([f for f in skills_dir.glob("*.py") if f.name != "__init__.py"]))
-        else:
-            status["available_skills"] = "0"
-        
-        return jsonify(status)
+        return jsonify({
+            "status": "success",
+            "cua_status": status,
+            "timestamp": datetime.now().isoformat()
+        })
         
     except Exception as e:
-        return jsonify({"error": f"status_check_failed:{str(e)}"}), 500
+        return jsonify({
+            "status": "error",
+            "message": f"Failed to get CUA status: {str(e)}",
+            "timestamp": datetime.now().isoformat()
+        }), 500
 
-def _extract_workflow_description(actions):
-    """Extract a description from workflow actions."""
-    if not actions:
-        return "Empty workflow"
-    
-    skill_names = [action.get('skill', 'unknown') for action in actions]
-    return f"Workflow with {len(actions)} steps: {', '.join(skill_names[:3])}{'...' if len(skill_names) > 3 else ''}"
-
-def _parse_run_log(run_file: Path):
-    """Parse a run log file and extract summary information."""
-    steps = []
-    
-    with run_file.open('r') as f:
-        for line in f:
-            if line.strip():
-                try:
-                    step_data = json.loads(line.strip())
-                    steps.append(step_data)
-                except json.JSONDecodeError:
-                    continue
-    
-    if not steps:
-        return {
-            "run_id": run_file.stem.replace("run_", ""),
-            "timestamp": datetime.fromtimestamp(run_file.stat().st_mtime).isoformat(),
-            "status": "empty"
-        }
-    
-    # Extract summary information
-    run_id = steps[0].get('run_id', run_file.stem.replace("run_", ""))
-    start_time = steps[0]['timestamp']
-    end_time = steps[-1]['timestamp']
-    success_count = sum(1 for step in steps if step.get('result', {}).get('ok', False))
-    sandbox_mode = steps[0].get('sandbox', True)
-    
-    return {
-        "run_id": run_id,
-        "start_time": start_time,
-        "end_time": end_time,
-        "total_steps": len(steps),
-        "success_count": success_count,
-        "error_count": len(steps) - success_count,
-        "success_rate": success_count / len(steps),
-        "sandbox": sandbox_mode,
-        "file": str(run_file)
-    }
+def check_command_available(command):
+    """Check if a command is available in the system."""
+    try:
+        subprocess.run([command, '--version'], capture_output=True, timeout=5)
+        return True
+    except:
+        return False

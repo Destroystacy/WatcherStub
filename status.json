@@ -110,5 +110,14 @@
     "validation_checks": "active",
     "registry_tracking": "active",
     "summary_generation": "active"
-  }
+  },
+  "cua_activity": [
+    {
+      "runId": "recipe_1754980921944_joipt9v92",
+      "recipe": "notepad_demo.js",
+      "success": false,
+      "duration": 19,
+      "timestamp": "2025-08-12T06:42:01.963Z"
+    }
+  ]
 }
