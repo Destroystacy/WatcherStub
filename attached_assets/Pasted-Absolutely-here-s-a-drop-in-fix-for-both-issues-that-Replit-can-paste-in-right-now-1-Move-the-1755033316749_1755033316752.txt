@@ -1,0 +1,188 @@
+Absolutely—here’s a drop‑in fix for both issues that Replit can paste in right now.
+
+# 1) Move the floating clipboard button to the top‑left (next to “Abraham”)
+
+### If you’re using Tailwind/React
+
+Put the button **inside** the header container and make the header `flex` so the button and title sit side‑by‑side. (Don’t keep the button `fixed` at bottom‑right.)
+
+```tsx
+// Header.tsx
+import { Clipboard } from "lucide-react";
+
+export default function Header() {
+  return (
+    <header className="sticky top-0 z-40 bg-[#160B0B]/90 backdrop-blur border-b border-[#3a1d1d]">
+      <div className="mx-auto max-w-6xl px-4 py-3 flex items-center gap-3">
+        {/* Clipboard button now lives next to the title */}
+        <button
+          aria-label="Clipboard"
+          className="shrink-0 rounded-xl border border-[#5a2b2b] bg-[#1d0f0f] px-2.5 py-2 shadow-sm hover:translate-y-[-1px] transition"
+          onClick={() => {/* open clipboard panel */}}
+        >
+          <Clipboard className="w-5 h-5" />
+        </button>
+
+        <h1 className="text-[15px] font-semibold tracking-wide text-[#E8DFBF]">
+          Abraham
+        </h1>
+
+        {/* Right-side cluster (e.g., Quick Actions) */}
+        <div className="ml-auto">
+          {/* your <QuickActions/> dropdown */}
+        </div>
+      </div>
+    </header>
+  );
+}
+```
+
+If your button was previously a “floating FAB” with `fixed bottom-6 right-6`, **remove** those classes. If you must keep a floating version for mobile, you can conditionally show it only on small screens:
+
+```html
+{/* top-left inside header on md+ */}
+<button className="hidden md:inline-flex ...">...</button>
+{/* floating FAB on mobile only */}
+<button className="md:hidden fixed bottom-5 right-5 ...">...</button>
+```
+
+### If you’re using plain HTML/CSS
+
+```html
+<header class="app-header">
+  <div class="header-row">
+    <button class="clip-btn" aria-label="Clipboard">
+      <!-- svg icon -->
+    </button>
+    <h1 class="app-title">Abraham</h1>
+    <div class="spacer"></div>
+    <!-- Quick Actions -->
+  </div>
+</header>
+```
+
+```css
+.app-header{position:sticky;top:0;z-index:40;background:#160B0Bdd;backdrop-filter:blur(6px);border-bottom:1px solid #3a1d1d}
+.header-row{max-width:96rem;margin:0 auto;padding:.75rem 1rem;display:flex;align-items:center;gap:.75rem}
+.clip-btn{border-radius:12px;border:1px solid #5a2b2b;background:#1d0f0f;padding:.5rem .625rem;cursor:pointer}
+.app-title{font:600 15px/1.2 system-ui;letter-spacing:.02em;color:#E8DFBF;margin:0}
+.spacer{margin-left:auto}
+```
+
+> Common reason Replit “can’t move it”: the button is `position: fixed` or absolutely positioned outside the header. Put it **inside** the header’s flex row (or make the header `position: relative` and the button `position: absolute; left:…; top:…;`).
+
+---
+
+# 2) Make the input box match your reference format
+
+You showed a bar with a lilac status strip, a large message field, attach/target/filter icons on the left, and an **“Add to Queue”** button on the right. Here’s a polished, accessible component.
+
+### Tailwind/React version
+
+```tsx
+import { Paperclip, Target, SlidersHorizontal } from "lucide-react";
+
+export function QueueComposer() {
+  return (
+    <div className="mx-auto max-w-4xl px-4">
+      {/* Status strip */}
+      <div className="rounded-t-xl bg-[#CCB9FF] text-[#2b2440] text-sm font-medium px-3 py-1.5">
+        Optimizing Agent memory…
+        <button className="float-right text-xs underline/50 hover:underline ml-3">Pause</button>
+      </div>
+
+      {/* Composer shell */}
+      <div className="rounded-b-xl border border-[#3a1d1d] bg-[#120909] p-3">
+        <div className="flex items-start gap-3">
+          {/* Left icon rail */}
+          <div className="flex flex-col gap-2 pt-1">
+            <button className="p-2 rounded-lg border border-[#2b1414]" aria-label="Attach">
+              <Paperclip className="w-4 h-4" />
+            </button>
+            <button className="p-2 rounded-lg border border-[#2b1414]" aria-label="Select">
+              <Target className="w-4 h-4" />
+            </button>
+            <button className="p-2 rounded-lg border border-[#2b1414]" aria-label="Filters">
+              <SlidersHorizontal className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Text area */}
+          <label className="sr-only" htmlFor="composer">Message Agent</label>
+          <textarea
+            id="composer"
+            placeholder="Message Agent…"
+            className="min-h-[110px] flex-1 resize-y rounded-xl border border-[#2b1414] bg-[#0f0808] px-4 py-3 text-[#E8DFBF] placeholder-[#9b8f72] outline-none focus:ring-2 focus:ring-[#6b3b3b]"
+          />
+
+          {/* Right action */}
+          <div className="pt-1">
+            <button
+              className="inline-flex items-center gap-2 rounded-xl border border-[#5a2b2b] bg-[#1d0f0f] px-4 py-2 text-[#E8DFBF] font-medium shadow-sm hover:translate-y-[-1px] active:translate-y-0 transition"
+            >
+              Add to Queue
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### Plain HTML/CSS version
+
+```html
+<div class="composer">
+  <div class="status">Optimizing Agent memory… <button class="status-btn">Pause</button></div>
+  <div class="shell">
+    <div class="rail">
+      <button aria-label="Attach">📎</button>
+      <button aria-label="Select">🎯</button>
+      <button aria-label="Filters">⚙️</button>
+    </div>
+    <textarea placeholder="Message Agent…"></textarea>
+    <div class="right">
+      <button class="queue">Add to Queue</button>
+    </div>
+  </div>
+</div>
+```
+
+```css
+:root{
+  --maroon:#160B0B; --maroon-2:#1d0f0f; --maroon-3:#2b1414; --border:#3a1d1d;
+  --butter:#E8DFBF; --butter-dim:#9b8f72; --lavender:#CCB9FF;
+}
+.composer{max-width:56rem;margin:0 auto;padding:0 1rem}
+.composer .status{background:var(--lavender);color:#2b2440;padding:.4rem .75rem;border-radius:12px 12px 0 0;font:500 14px/1.2 system-ui}
+.status-btn{float:right;background:transparent;border:0;text-decoration:underline;font-size:12px;cursor:pointer}
+.shell{display:flex;gap:.75rem;align-items:flex-start;background:#120909;border:1px solid var(--border);border-radius:0 0 12px 12px;padding:.75rem}
+.rail{display:flex;flex-direction:column;gap:.5rem;padding-top:.25rem}
+.rail button{background:var(--maroon-2);border:1px solid var(--maroon-3);border-radius:10px;padding:.5rem;cursor:pointer}
+.shell textarea{min-height:110px;flex:1;resize:vertical;background:#0f0808;color:var(--butter);border:1px solid var(--maroon-3);border-radius:12px;padding:.75rem 1rem;outline:none}
+.shell textarea::placeholder{color:var(--butter-dim)}
+.shell textarea:focus{box-shadow:0 0 0 2px #6b3b3b66}
+.right{padding-top:.25rem}
+.queue{background:var(--maroon-2);color:var(--butter);border:1px solid #5a2b2b;border-radius:12px;padding:.5rem 1rem;font-weight:600;cursor:pointer}
+.queue:active{transform:translateY(1px)}
+```
+
+---
+
+## Palette (per your notes)
+
+* Background maroon (darker/muted): `#160B0B`
+* Cards/borders: `#1d0f0f`, `#2b1414`, `#3a1d1d`
+* Text “soft soft yellow (teeth)”: `#E8DFBF`
+* Dim placeholder: `#9B8F72`
+
+---
+
+If you paste these in and the clipboard button still won’t move, it’s almost always because:
+
+1. there’s a leftover `position: fixed`/`absolute` style on the old FAB class, or
+2. the header layout is `position: relative` + the button is absolutely positioned with conflicting media queries, or
+3. another container has `pointer-events: none`/`overflow: hidden` clipping it.
+
+If you want, paste your current header snippet here and I’ll refactor it line‑by‑line.

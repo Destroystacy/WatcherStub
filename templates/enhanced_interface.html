@@ -18,11 +18,12 @@
             <!-- Glassmorphic Header -->
             <header class="chat-header">
                 <div class="logo-section">
+                    <!-- Clipboard button moved next to Abraham title -->
+                    <button class="clipboard-header-btn" onclick="copyToClipboard()" title="Copy to Clipboard" aria-label="Clipboard">
+                        📋
+                    </button>
                     <div class="logo">ABRAHAM</div>
                     <div class="header-buttons">
-                        <button class="header-btn" onclick="copyToClipboard()" title="Copy to Clipboard">
-                            📋
-                        </button>
                         <button class="header-btn" onclick="toggleWorkLog()" title="Toggle Work Log">
                             📊
                         </button>
@@ -87,38 +88,41 @@
                 </button>
             </div>
 
-            <!-- Status Bar -->
-            <div class="status-bar">
-                <div class="status-indicator">
-                    <span class="status-icon">🧠</span>
-                    <span class="status-text" id="statusText">Ready for interaction...</span>
+            <!-- Enhanced Composer with Status Strip -->
+            <div class="queue-composer">
+                <!-- Status strip (lilac background) -->
+                <div class="composer-status">
+                    Optimizing Agent memory...
+                    <button class="status-pause-btn" id="pauseButton">Pause</button>
                 </div>
-                <button class="pause-button" id="pauseButton">
-                    <span>⏸️</span> Pause
-                </button>
-            </div>
-
-            <!-- Enhanced Input Section -->
-            <div class="input-section">
-                <div class="input-container">
-                    <textarea 
-                        id="chatInput" 
-                        class="chat-input" 
-                        placeholder="Message Abraham..."
-                        rows="1"
-                    ></textarea>
-                    <div class="input-controls">
-                        <button class="input-control-btn" id="attachButton" title="Attach file">
+                
+                <!-- Main composer shell -->
+                <div class="composer-shell">
+                    <!-- Left icon rail -->
+                    <div class="icon-rail">
+                        <button class="rail-btn" id="attachButton" aria-label="Attach file" title="Attach">
                             📎
                         </button>
-                        <button class="input-control-btn" id="selectButton" title="Select options">
-                            ⚙️ Select
+                        <button class="rail-btn" id="selectButton" aria-label="Select options" title="Select">
+                            🎯
                         </button>
-                        <button class="input-control-btn" id="enhanceButton" title="Enhance input">
-                            ✨
+                        <button class="rail-btn" id="enhanceButton" aria-label="Enhance input" title="Filters">
+                            ⚙️
                         </button>
-                        <button class="add-queue-button" id="addQueueButton">
-                            Add to Queue ☰
+                    </div>
+                    
+                    <!-- Main text area -->
+                    <textarea 
+                        id="chatInput" 
+                        class="composer-textarea" 
+                        placeholder="Message Agent..."
+                        rows="4"
+                    ></textarea>
+                    
+                    <!-- Right action button -->
+                    <div class="composer-action">
+                        <button class="queue-btn" id="addQueueButton">
+                            Add to Queue
                         </button>
                     </div>
                 </div>
@@ -212,7 +216,6 @@
                 this.sidebar = document.getElementById('sidebar');
                 this.sidebarToggle = document.getElementById('sidebarToggle');
                 this.chronofileStream = document.getElementById('chronofileStream');
-                this.statusText = document.getElementById('statusText');
                 this.isPaused = false;
                 this.updateStatus('Ready for interaction...');
             }
@@ -884,8 +887,15 @@ What specific area would you like me to focus on? I can provide detailed analysi
         }
 
         updateStatus(message) {
-            if (this.statusText) {
-                this.statusText.textContent = message;
+            // Update the composer status strip
+            const composerStatus = document.querySelector('.composer-status');
+            if (composerStatus) {
+                const statusText = composerStatus.firstChild;
+                if (statusText && statusText.nodeType === 3) { // Text node
+                    statusText.textContent = message;
+                } else {
+                    composerStatus.innerHTML = `${message} <button class="status-pause-btn" id="pauseButton">Pause</button>`;
+                }
             }
         }
 
