@@ -593,30 +593,64 @@ What specific area would you like me to focus on? I can provide detailed analysi
         document.addEventListener('DOMContentLoaded', () => {
             new AbrahamInterface();
             
-            // Remove any floating action buttons or clipboard buttons that might be added by browser/extensions
+            // Aggressively remove any floating elements
+            function removeFloatingElements() {
+                // Target all possible floating clipboard elements
+                const selectors = [
+                    '[class*="fab"]',
+                    '[class*="float"]', 
+                    '.clipboard-button',
+                    '[data-action*="copy"]',
+                    '[style*="position: fixed"][style*="bottom"]',
+                    '[style*="position: fixed"][style*="right"]',
+                    'button[style*="position: fixed"]',
+                    'div[style*="position: fixed"][style*="z-index"]',
+                    '*[style*="bottom: 0"]',
+                    '*[style*="bottom: 10px"]',
+                    '*[style*="bottom: 20px"]',
+                    '*[style*="bottom: 30px"]',
+                    '*[style*="right: 0"]',
+                    '*[style*="right: 10px"]',
+                    '*[style*="right: 20px"]',
+                    '*[style*="right: 30px"]'
+                ];
+                
+                selectors.forEach(selector => {
+                    document.querySelectorAll(selector).forEach(el => {
+                        // Don't remove our legitimate elements
+                        if (!el.matches('.neural-bg, .sidebar, .worklog-panel, .clipboard-notification, .chat-header, .header-btn')) {
+                            el.style.display = 'none';
+                            el.style.visibility = 'hidden';
+                            el.style.opacity = '0';
+                            el.style.pointerEvents = 'none';
+                            el.remove();
+                        }
+                    });
+                });
+            }
+            
+            // Run immediately and repeatedly
+            removeFloatingElements();
+            setInterval(removeFloatingElements, 100);
+            
+            // Also use mutation observer for new elements
             const observer = new MutationObserver((mutations) => {
                 mutations.forEach((mutation) => {
                     mutation.addedNodes.forEach((node) => {
-                        if (node.nodeType === 1) { // Element node
-                            // Check if it's a floating clipboard button
-                            if (node.matches && (
-                                node.matches('[class*="fab"]') || 
-                                node.matches('[class*="float"]') || 
-                                node.matches('.clipboard-button') ||
-                                node.matches('[data-action*="copy"]') ||
-                                (node.style && node.style.position === 'fixed' && 
-                                 node.style.bottom && node.style.right)
-                            )) {
-                                node.style.display = 'none';
-                                node.remove();
+                        if (node.nodeType === 1) {
+                            // Check if it's positioned fixed in bottom-right
+                            if (node.style && node.style.position === 'fixed') {
+                                const hasBottom = node.style.bottom || getComputedStyle(node).bottom !== 'auto';
+                                const hasRight = node.style.right || getComputedStyle(node).right !== 'auto';
+                                
+                                if (hasBottom && hasRight && !node.matches('.neural-bg, .sidebar, .worklog-panel, .clipboard-notification, .chat-header')) {
+                                    node.style.display = 'none';
+                                    node.remove();
+                                }
                             }
                             
-                            // Also check child elements
-                            const floatingElements = node.querySelectorAll('[class*="fab"], [class*="float"], .clipboard-button, [data-action*="copy"]');
-                            floatingElements.forEach(el => {
-                                el.style.display = 'none';
-                                el.remove();
-                            });
+                            // Remove any child floating elements
+                            setTimeout(() => removeFloatingElements(), 10);
                         }
                     });
                 });
@@ -624,7 +658,9 @@ What specific area would you like me to focus on? I can provide detailed analysi
             
             observer.observe(document.body, {
                 childList: true,
-                subtree: true
+                subtree: true,
+                attributes: true,
+                attributeFilter: ['style', 'class']
             });
         });
 

@@ -842,8 +842,30 @@ body {
   pointer-events: none !important;
 }
 
-/* Hide any bottom-right positioned elements that might be clipboard related */
-*[style*="bottom"][style*="right"]:not(.sidebar):not(.worklog-panel):not(.clipboard-notification) {
+/* Aggressively hide any bottom-right positioned elements */
+*[style*="bottom"][style*="right"]:not(.sidebar):not(.worklog-panel):not(.clipboard-notification),
+*[style*="position: fixed"][style*="bottom"],
+*[style*="position: fixed"][style*="right"],
+div[style*="position: fixed"][style*="z-index"],
+button[style*="position: fixed"],
+span[style*="position: fixed"],
+*[class*="floating"]:not(.neural-bg):not(.sidebar):not(.worklog-panel):not(.clipboard-notification) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: static !important;
+}
+
+/* Target specific bottom-right coordinate ranges */
+*[style*="bottom: 0"],
+*[style*="bottom: 10px"],
+*[style*="bottom: 20px"],
+*[style*="bottom: 30px"],
+*[style*="right: 0"],
+*[style*="right: 10px"],
+*[style*="right: 20px"],
+*[style*="right: 30px"] {
   display: none !important;
 }
 
