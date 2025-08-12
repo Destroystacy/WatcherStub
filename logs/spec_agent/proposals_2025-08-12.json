@@ -19,5 +19,12 @@
     "proposal_id": "spec-evolution-20250812_044617",
     "gaps_count": 5,
     "mutations_count": 4
+  },
+  {
+    "timestamp": "2025-08-12T04:48:17.449713Z",
+    "action": "spec_evolution_proposed",
+    "proposal_id": "spec-evolution-20250812_044817",
+    "gaps_count": 5,
+    "mutations_count": 4
   }
 ]
