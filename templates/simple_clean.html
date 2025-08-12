@@ -209,6 +209,54 @@
             cursor: not-allowed;
             transform: none;
         }
+
+        /* CTA Buttons and Suggestion Chips */
+        .cta-container {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #C7A96B 0%, #B89955 100%);
+            border: none;
+            border-radius: 12px;
+            color: #1a1a1a;
+            padding: 8px 16px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(199, 169, 107, 0.3);
+        }
+
+        .chips-container {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .suggestion-chip {
+            background: rgba(50, 50, 50, 0.8);
+            border: 1px solid rgba(199, 169, 107, 0.3);
+            border-radius: 20px;
+            color: #C7A96B;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .suggestion-chip:hover {
+            background: rgba(199, 169, 107, 0.2);
+            border-color: #C7A96B;
+        }
         
         .advanced-controls {
             position: fixed;
@@ -386,13 +434,73 @@
             }
         }
         
-        function addMessage(content, type) {
+        function addMessage(content, type, responseData = null) {
             const messagesArea = document.getElementById('messagesArea');
             const messageDiv = document.createElement('div');
             messageDiv.className = `message ${type}`;
             messageDiv.textContent = content;
+            
+            // Add CTA buttons if present
+            if (type === 'assistant' && responseData && responseData.cta) {
+                const ctaContainer = document.createElement('div');
+                ctaContainer.className = 'cta-container';
+                
+                responseData.cta.forEach(button => {
+                    const btn = document.createElement('button');
+                    btn.className = 'cta-button';
+                    btn.textContent = button.label;
+                    btn.onclick = () => handleCTAAction(button.action, button.params);
+                    ctaContainer.appendChild(btn);
+                });
+                
+                messageDiv.appendChild(ctaContainer);
+            }
+            
+            // Add suggestion chips if present
+            if (type === 'assistant' && responseData && responseData.chips) {
+                const chipsContainer = document.createElement('div');
+                chipsContainer.className = 'chips-container';
+                
+                responseData.chips.forEach(chipText => {
+                    const chip = document.createElement('button');
+                    chip.className = 'suggestion-chip';
+                    chip.textContent = chipText;
+                    chip.onclick = () => {
+                        document.getElementById('chatInput').value = chipText;
+                        sendMessage();
+                    };
+                    chipsContainer.appendChild(chip);
+                });
+                
+                messageDiv.appendChild(chipsContainer);
+            }
+            
             messagesArea.appendChild(messageDiv);
             messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+
+        function handleCTAAction(action, params) {
+            console.log('CTA Action:', action, params);
+            
+            // Handle different action types
+            if (action.startsWith('runs:')) {
+                if (action === 'runs:open' && params.run_id) {
+                    addMessage(`Opening run details for ${params.run_id}...`, 'assistant');
+                    // In a real implementation, this would open a modal or navigate to run details
+                }
+            } else if (action.startsWith('deploy:')) {
+                if (action === 'deploy:confirm' && params.branch) {
+                    document.getElementById('chatInput').value = `deploy to ${params.branch}`;
+                    sendMessage();
+                }
+            } else if (action.startsWith('docs:')) {
+                addMessage('Opening documentation...', 'assistant');
+            } else if (action.startsWith('po:')) {
+                if (action === 'po:parse') {
+                    document.getElementById('chatInput').value = `parse PO files in ${params.path || '/uploads'}`;
+                    sendMessage();
+                }
+            }
         }
         
         async function sendMessage() {
@@ -422,7 +530,12 @@
                     },
                     body: JSON.stringify({
                         message: message,
-                        conversation_id: 'main'
+                        conversation_id: 'main',
+                        context: {
+                            ui_mode: 'simple',
+                            default_branch: 'main'
+                        },
+                        history: []
                     })
                 });
                 
@@ -435,9 +548,9 @@
                     messagesArea.removeChild(lastMessage);
                 }
                 
-                // Add response
+                // Add response with enhanced data
                 const responseText = data.response || 'I received your message and I\'m processing it. How can I help you further?';
-                addMessage(responseText, 'assistant');
+                addMessage(responseText, 'assistant', data);
                 
             } catch (error) {
                 console.error('Error:', error);

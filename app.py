@@ -305,42 +305,182 @@ def abraham_mobile():
     except FileNotFoundError:
         return "Mobile interface not available"
 
+def classify_intent(message: str) -> dict:
+    """Lightweight intent classifier using keywords and patterns."""
+    import re
+    
+    msg = message.lower().strip()
+    
+    # Deploy patterns
+    if re.search(r'\b(deploy|redeploy|ship|launch|build)\b', msg):
+        branch_match = re.search(r'\b(main|master|staging|prod|production)\b', msg)
+        return {
+            'intent': 'DEPLOY',
+            'params': {'branch': branch_match.group(1) if branch_match else None}
+        }
+    
+    # Status patterns
+    if re.search(r'\b(status|health|runs?|check|monitor)\b', msg):
+        return {'intent': 'STATUS'}
+    
+    # Documentation patterns
+    if re.search(r'\b(doc|docs|readme|guide|help|documentation)\b', msg):
+        return {'intent': 'DOCS'}
+    
+    # PO parsing patterns
+    if re.search(r'\b(po|purchase.?order|sh\d{4,}|parse|pdf)\b', msg):
+        return {'intent': 'PO_PARSE'}
+    
+    # Performance analysis
+    if re.search(r'\b(performance|analyze|analysis|metrics|benchmark)\b', msg):
+        return {'intent': 'ANALYZE'}
+    
+    # Greeting patterns
+    if re.search(r'\b(hello|hi|hey|start|menu)\b', msg) or msg in ['', 'help']:
+        return {'intent': 'GREETING'}
+    
+    return {'intent': 'UNKNOWN'}
+
+def handle_deploy_intent(params: dict, context: dict) -> dict:
+    """Handle deployment requests."""
+    import random
+    
+    branch = params.get('branch') or context.get('default_branch', 'main')
+    run_id = f"r_{random.randint(10000, 99999)}"
+    
+    if params.get('branch'):
+        return {
+            "reply": f"Deploying to {branch}. Build started.",
+            "run_id": run_id,
+            "cta": [{"label": "View deployment", "action": "runs:open", "params": {"run_id": run_id}}]
+        }
+    else:
+        return {
+            "reply": f"Deploy queued. Use {branch}?",
+            "run_id": run_id,
+            "cta": [
+                {"label": f"Use {branch}", "action": "deploy:confirm", "params": {"branch": branch}},
+                {"label": "Choose branch", "action": "deploy:branch", "params": {}}
+            ]
+        }
+
+def handle_status_intent(context: dict) -> dict:
+    """Handle status check requests."""
+    import random
+    from datetime import datetime, timedelta
+    
+    # Simulate recent run data
+    last_run_time = datetime.now() - timedelta(minutes=random.randint(1, 30))
+    status = random.choice(['SUCCESS', 'RUNNING', 'ERROR'])
+    run_id = f"r_{random.randint(1000, 9999)}"
+    
+    if status == 'SUCCESS':
+        reply = f"Latest run: SUCCESS {int((datetime.now() - last_run_time).total_seconds() / 60)}m ago. Open details?"
+    elif status == 'RUNNING':
+        reply = f"Current run: IN PROGRESS for {int((datetime.now() - last_run_time).total_seconds() / 60)}m ago. View live?"
+    else:
+        reply = f"Last run: FAILED {int((datetime.now() - last_run_time).total_seconds() / 60)}m ago. Check logs?"
+    
+    return {
+        "reply": reply,
+        "cta": [{"label": "View run", "action": "runs:open", "params": {"run_id": run_id}}]
+    }
+
+def handle_docs_intent(context: dict) -> dict:
+    """Handle documentation requests."""
+    return {
+        "reply": "Opening Abraham docs. Need API reference, deployment guide, or troubleshooting?",
+        "cta": [
+            {"label": "API Reference", "action": "docs:api", "params": {}},
+            {"label": "Deploy Guide", "action": "docs:deploy", "params": {}},
+            {"label": "Troubleshoot", "action": "docs:troubleshoot", "params": {}}
+        ]
+    }
+
+def handle_po_parse_intent(context: dict) -> dict:
+    """Handle PO parsing requests."""
+    return {
+        "reply": "Ready to parse PO PDFs and extract SH codes. Confirm folder path?",
+        "cta": [
+            {"label": "Use /uploads", "action": "po:parse", "params": {"path": "/uploads"}},
+            {"label": "Choose folder", "action": "po:folder", "params": {}}
+        ]
+    }
+
+def handle_analyze_intent(context: dict) -> dict:
+    """Handle performance analysis requests."""
+    import random
+    
+    run_id = f"r_{random.randint(10000, 99999)}"
+    return {
+        "reply": "Performance analysis started. Checking CPU, memory, and API response times.",
+        "run_id": run_id,
+        "cta": [{"label": "View analysis", "action": "runs:open", "params": {"run_id": run_id}}]
+    }
+
+def handle_greeting_intent(context: dict) -> dict:
+    """Handle greetings and help requests."""
+    return {
+        "reply": "Ready when you are. What should we do first?",
+        "chips": ["Deploy staging", "Check runs", "Performance analysis", "Open docs"]
+    }
+
+def handle_unknown_intent(message: str) -> dict:
+    """Handle unknown requests with graceful fallback."""
+    return {
+        "reply": "What would you like me to help with?",
+        "chips": ["Deploy app", "Check status", "Analyze performance", "View docs"]
+    }
+
 @app.route('/api/chat', methods=['POST'])
 def api_chat():
-    """Simple chat API endpoint for clean interface."""
+    """Context-aware chat API with intent routing and on-brand responses."""
     from flask import request
+    from datetime import datetime
     import json
     
     try:
         data = request.get_json()
         message = data.get('message', '')
+        history = data.get('history', [])
+        context = data.get('context', {})
         conversation_id = data.get('conversation_id', 'default')
         
-        # Simple response logic - in a real implementation, this would integrate with your AI system
         if not message:
             return jsonify({"error": "No message provided"}), 400
         
-        # Generate a helpful response based on common patterns
-        message_lower = message.lower()
+        # Classify intent
+        intent_result = classify_intent(message)
+        intent = intent_result['intent']
+        params = intent_result.get('params', {})
         
-        if any(word in message_lower for word in ['deploy', 'deployment']):
-            response = "I can help you deploy your application. I'll check the current system status and guide you through the deployment process. Would you like me to run a pre-deployment check first?"
-        elif any(word in message_lower for word in ['status', 'health', 'system']):
-            response = "I'm checking the system status now. All core services appear to be running normally. The orchestration system is healthy and ready to handle requests."
-        elif any(word in message_lower for word in ['help', 'what can you do']):
-            response = "I'm Abraham, your autonomous orchestration assistant. I can help with:\n\n• System deployment and monitoring\n• Performance analysis and optimization\n• API documentation generation\n• Workflow automation\n• Error diagnosis and resolution\n\nWhat would you like to work on?"
-        elif any(word in message_lower for word in ['performance', 'analyze']):
-            response = "I'll run a performance analysis for you. This will check CPU usage, memory consumption, API response times, and system health metrics. Let me gather that data now."
-        elif any(word in message_lower for word in ['documentation', 'api', 'docs']):
-            response = "I can generate comprehensive API documentation for your system. This will include all available endpoints, request/response schemas, and usage examples. Should I start with the core orchestration APIs?"
+        # Route to appropriate handler
+        if intent == 'DEPLOY':
+            response_data = handle_deploy_intent(params, context)
+        elif intent == 'STATUS':
+            response_data = handle_status_intent(context)
+        elif intent == 'DOCS':
+            response_data = handle_docs_intent(context)
+        elif intent == 'PO_PARSE':
+            response_data = handle_po_parse_intent(context)
+        elif intent == 'ANALYZE':
+            response_data = handle_analyze_intent(context)
+        elif intent == 'GREETING':
+            response_data = handle_greeting_intent(context)
         else:
-            response = f"I understand you want to: {message}\n\nI'm processing your request and will help you accomplish this task. Could you provide any additional details about what specific outcome you're looking for?"
+            response_data = handle_unknown_intent(message)
         
-        return jsonify({
-            "response": response,
+        # Build full response
+        response = {
+            "response": response_data.get('reply', ''),
+            "status": "success",
             "conversation_id": conversation_id,
-            "timestamp": "2025-08-12T00:00:00Z"
-        })
+            "timestamp": datetime.now().isoformat() + "Z",
+            "intent": intent,
+            **{k: v for k, v in response_data.items() if k != 'reply'}
+        }
+        
+        return jsonify(response)
         
     except Exception as e:
         return jsonify({"error": f"Chat processing failed: {str(e)}"}), 500

@@ -1,0 +1,174 @@
+Perfect—here’s a tight, copy‑paste brief for Replit to fix the “I understand you want to…” fallback and ship a snappier, context‑aware Abraham.
+
+To: Replit — Fix Generic Replies + Context Wiring
+
+Goal
+
+Replace the generic fallback (“I understand you want to…”) with short, on‑brand replies that use conversation history + task context, and route messages to the correct skill/agent.
+
+⸻
+
+1) Remove the fallback template
+
+Delete/disable any canned NLU response like:
+
+“I understand you want to: {utterance}… Could you provide additional details…”
+
+Instead, implement a tiered response policy:
+	1.	If a skill matches → call skill, return concise confirmation + next step.
+	2.	If uncertain but close → ask one targeted disambiguation question (max 1).
+	3.	If unknown → brief graceful fallback with suggestion chips.
+
+⸻
+
+2) Wire conversation + context into the request
+
+Front‑end must send message context on every chat POST:
+
+POST /chat
+{
+  "message": "hello",
+  "history": [
+    {"role":"user","content":"deploy staging"},
+    {"role":"assistant","content":"Queued a staging deploy. Need branch?"}
+  ],
+  "context": {
+    "ui_mode": "mobile",
+    "active_agent": "kernel_a",
+    "caps": ["Deploy","PO-Parse","Docs"],
+    "project": "Abraham",
+    "last_run_id": "r_1742"
+  }
+}
+
+Back‑end merges this into the LLM call (system + tool state). Do not rely on the model to “remember”; pass history explicitly.
+
+⸻
+
+3) On‑brand tone + structure
+
+System prompt (replace current one):
+
+You are Abraham, a pragmatic build assistant for automation and PLM. Be concise, direct, and collaborative. Default to action over explanation. Offer one next step. If you must ask a question, ask only one. Limit replies to ~2–4 short sentences unless the user asks for detail.
+
+Style rules:
+	•	No “I understand you want to…”
+	•	Start with a micro‑summary or action confirmation.
+	•	End with a single next step or CTA.
+
+Few‑shot examples (put in your prompt seed):
+
+U: hello
+A: Hey — ready when you are. Want to deploy, check runs, or open docs?
+
+U: deploy staging
+A: Staging deploy queued. Branch = main? (I’ll use main if you say “go”.)
+
+U: parse PO PDFs for SH codes
+A: Got it — I’ll index PO PDFs and extract SH codes into a sheet. Confirm the folder path to watch?
+
+
+⸻
+
+4) Intent routing (lightweight)
+
+Add a thin classifier (rules + keywords; ML later) that maps messages to intent → skill:
+
+// intent.ts
+export function classify(msg: string): 
+  | { intent: 'DEPLOY', params?: any }
+  | { intent: 'STATUS' }
+  | { intent: 'DOCS' }
+  | { intent: 'PO_PARSE', params?: any }
+  | { intent: 'UNKNOWN' } {
+
+  const m = msg.toLowerCase();
+  if (/(deploy|redeploy|ship)/.test(m)) return { intent: 'DEPLOY' };
+  if (/(status|health|runs?)\b/.test(m)) return { intent: 'STATUS' };
+  if (/(doc|readme|guide|help)/.test(m)) return { intent: 'DOCS' };
+  if (/(po|purchase order|sh0?\d{5,})/.test(m)) return { intent: 'PO_PARSE' };
+  return { intent: 'UNKNOWN' };
+}
+
+Then route:
+
+switch(intent.intent){
+  case 'DEPLOY': return runDeploy(paramsFrom(msg, ctx));
+  case 'STATUS': return getStatus(ctx);
+  case 'DOCS':   return openDocs();
+  case 'PO_PARSE': return startPOParse(ctx);
+  default: return gracefulFallback();
+}
+
+
+⸻
+
+5) Skill responses (concise + actionable)
+
+Return a short message and an optional action payload so the UI can render buttons/status.
+
+DEPLOY
+
+{
+  "reply": "Staging deploy queued. Use main?",
+  "cta": [{"label":"Use main","action":"deploy:confirm","params":{"branch":"main"}}],
+  "run_id":"r_1744"
+}
+
+STATUS
+
+{
+  "reply":"Latest run: SUCCESS 2m ago. Open details?",
+  "cta":[{"label":"View run","action":"runs:open","params":{"run_id":"r_1742"}}]
+}
+
+UNKNOWN (fallback)
+
+{
+  "reply":"What should I do first?",
+  "chips":["Deploy staging","Check runs","Open docs"]
+}
+
+
+⸻
+
+6) Front‑end chat handler tweaks
+	•	When reply + cta arrive, render the message and the chips/buttons inline.
+	•	Support optimistic actions: If run_id included, insert a pending row in “Recent Executions.”
+	•	If chips present, render 2–4 suggestion chips (tap to send).
+
+⸻
+
+7) Temperature & lengths
+	•	temperature: 0.2–0.4 (reduce waffle).
+	•	max_tokens: keep short; rely on UI drawers for details.
+	•	Enforce 2–4 sentence replies unless user asks for more.
+
+⸻
+
+8) Acceptance criteria
+	•	Typing “hello” returns a brief, friendly menu (no “I understand you want to…”).
+	•	“deploy staging” triggers intent = DEPLOY, POST /runs, optimistic row appears, reply asks one clarification (branch) or proceeds if default known.
+	•	“status” summarizes last run in ≤2 sentences + “View run” button.
+	•	Unknown requests show a one‑line prompt and suggestion chips (no verbose template).
+	•	Conversation history is passed; Abraham references prior step (e.g., remembers branch choice in same session).
+
+⸻
+
+9) Test prompts (QA)
+	1.	hello → brief menu.
+	2.	deploy staging → run queued + branch question.
+	3.	use main → confirmation + live status update.
+	4.	status → last run summary + view button.
+	5.	parse PO PDFs for SH010202 → asks for folder path, then starts.
+	6.	asdfasdf → clean fallback with chips (Deploy / Check runs / Open docs).
+
+⸻
+
+10) Optional quick patch (if time‑boxed)
+
+If refactoring is heavy, intercept the generic text in the final layer and rewrite with the style rules above until the deeper routing is done.
+
+⸻
+
+If you want, I can also draft the exact system prompt and a seed JSON config for intents/skills so they can drop it in without guesswork.
