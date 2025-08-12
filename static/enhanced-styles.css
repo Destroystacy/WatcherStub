@@ -822,3 +822,31 @@ body {
   background: rgba(0, 255, 255, 0.1);
 }
 
+/* Hide any system/browser clipboard buttons that might appear */
+*[data-tooltip*="clipboard" i],
+*[title*="clipboard" i],
+*[aria-label*="clipboard" i],
+.clipboard-button,
+#clipboard-button,
+[id*="clipboard" i]:not(.clipboard-notification):not(.header-btn),
+[class*="clipboard" i]:not(.clipboard-notification):not(.header-btn),
+[data-action*="copy" i]:not(.header-btn) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Ensure our header clipboard button is prominent */
+.header-btn[onclick*="copyToClipboard"] {
+  background: rgba(0, 255, 255, 0.15) !important;
+  border: 1px solid var(--primary-cyan) !important;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3) !important;
+}
+
+.header-btn[onclick*="copyToClipboard"]:hover {
+  background: rgba(0, 255, 255, 0.25) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(0, 255, 255, 0.4) !important;
+}
+
