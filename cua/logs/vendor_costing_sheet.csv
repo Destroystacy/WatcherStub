@@ -1,0 +1,6 @@
+Item,Vendor,Cost,Quantity,Total
+Widget A,Vendor 1,$10.00,100,$1000.00
+Widget B,Vendor 2,$15.50,50,$775.00
+Widget C,Vendor 1,$8.25,200,$1650.00
+
+Total Cost: $3425.00

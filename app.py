@@ -25,6 +25,13 @@ try:
 except ImportError:
     print("Warning: Enhanced API endpoints not available")
 
+# Import and register CUA API endpoints
+try:
+    from cua.api_integration import cua_api_bp
+    app.register_blueprint(cua_api_bp)
+except ImportError:
+    print("Warning: CUA API endpoints not available")
+
 @app.route('/')
 def home():
     """Root endpoint for health checks and main page."""

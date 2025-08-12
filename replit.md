@@ -52,6 +52,15 @@ Preferred communication style: Simple, everyday language.
 - Added canary gates and mutation validation with shadow simulation
 - All dashboard "Loading..." issues resolved with live data feeds
 
+**CUA System Integration (August 12, 2025)**
+- Implemented complete Computer Use Automation (CUA) framework
+- 5 core skills: open_app, type_text, save_file, browser_open_url, download_file
+- Robust execution engine with retry logic and comprehensive logging
+- Sandbox mode for safe testing and real mode for production use
+- Full API integration with endpoints at /api/cua/*
+- Cross-platform support for Windows, macOS, and Linux automation
+- Screenshot capture and JSONL execution logging for audit trails
+
 ## System Architecture
 
 ### Core Components

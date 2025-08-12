@@ -1,0 +1,7 @@
+{
+  "open_app": "cua.skills.open_app",
+  "type_text": "cua.skills.type_text",
+  "save_file": "cua.skills.save_file",
+  "browser_open_url": "cua.skills.browser_open_url",
+  "download_file": "cua.skills.download_file"
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "skill": "open_app",
+    "params": {
+      "name": "Notepad",
+      "wait_time": 1.0
+    }
+  },
+  {
+    "skill": "type_text",
+    "params": {
+      "text": "Hello from CUA! This is a test workflow.",
+      "enter": true,
+      "delay": 0.1
+    }
+  },
+  {
+    "skill": "browser_open_url",
+    "params": {
+      "url": "https://example.com",
+      "new_tab": true
+    }
+  },
+  {
+    "skill": "download_file",
+    "params": {
+      "url": "https://httpbin.org/json",
+      "dest_dir": "cua/logs/downloads",
+      "timeout": 10
+    }
+  },
+  {
+    "skill": "save_file",
+    "params": {
+      "path": "cua/logs/workflow_output.txt",
+      "contents": "CUA workflow completed successfully!\nTimestamp: $(date)"
+    }
+  }
+]
