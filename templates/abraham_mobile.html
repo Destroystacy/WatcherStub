@@ -95,9 +95,21 @@
         }
 
         .action-card:hover {
-          border-color: var(--accent);
+          border-color: var(--accent-color, var(--accent));
           transform: translateY(-2px);
-          box-shadow: var(--shadow-lg);
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-icon {
+          width: 40px;
+          height: 40px;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.2rem;
+          color: white;
+          flex-shrink: 0;
         }
 
         .action-card h3 {
@@ -741,28 +753,48 @@
               title: 'Deploy Application',
               description: 'Build and deploy your application to production',
               icon: '🚀',
-              action: 'deploy'
+              action: 'deploy',
+              color: '#4CAF50'
             },
             {
               id: 'analyze',
               title: 'Run Performance Analysis',
               description: 'Analyze system performance and identify bottlenecks',
               icon: '📊',
-              action: 'analyze'
+              action: 'analyze',
+              color: '#2196F3'
             },
             {
               id: 'status',
               title: 'Check System Status',
               description: 'Get current health status of all system components',
               icon: '🔍',
-              action: 'status'
+              action: 'status',
+              color: '#FF9800'
             },
             {
               id: 'docs',
               title: 'Generate Documentation',
               description: 'Auto-generate API docs and system documentation',
               icon: '📚',
-              action: 'docs'
+              action: 'docs',
+              color: '#9C27B0'
+            },
+            {
+              id: 'po_parse',
+              title: 'Parse PO Documents',
+              description: 'Extract SH codes and data from purchase order PDFs',
+              icon: '📄',
+              action: 'po_parse',
+              color: '#795548'
+            },
+            {
+              id: 'monitor',
+              title: 'Real-time Monitoring',
+              description: 'View live system metrics and performance data',
+              icon: '📡',
+              action: 'monitor',
+              color: '#607D8B'
             }
           ];
 
@@ -772,10 +804,14 @@
                 key: action.id,
                 className: 'action-card',
                 onClick: () => onAction(action.action),
-                'aria-label': `${action.title}: ${action.description}`
+                'aria-label': `${action.title}: ${action.description}`,
+                style: { '--accent-color': action.color }
               },
                 React.createElement('div', { className: 'flex items-center space-x-3 mb-2' },
-                  React.createElement('span', { className: 'text-2xl', 'aria-hidden': 'true' }, action.icon),
+                  React.createElement('div', { 
+                    className: 'action-icon',
+                    style: { backgroundColor: action.color }
+                  }, action.icon),
                   React.createElement('h3', {}, action.title)
                 ),
                 React.createElement('p', {}, action.description)
@@ -841,8 +877,13 @@
                 className: 'sr-only'
               }, isHealthy ? 'System is online' : 'System is offline'),
               React.createElement('header', { 
-                className: 'sticky top-0 bg-[var(--bg)] border-b border-[var(--border)] p-4',
-                role: 'banner'
+                className: 'sticky top-0 z-50 p-4',
+                role: 'banner',
+                style: {
+                  background: 'rgba(42, 15, 20, 0.95)',
+                  backdropFilter: 'blur(10px)',
+                  borderBottom: '1px solid var(--border)'
+                }
               },
                 React.createElement('div', { className: 'flex items-center justify-between max-w-7xl mx-auto' },
                   React.createElement('div', { className: 'flex items-center space-x-3' },

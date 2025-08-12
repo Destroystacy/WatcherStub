@@ -48,8 +48,8 @@ try:
     app.register_blueprint(database_cache_bp)
     app.register_blueprint(performance_monitor_bp)
     app.register_blueprint(abraham_operator_bp)
-except ImportError:
-    print("Warning: Enhanced API endpoints not available")
+except ImportError as e:
+    print(f"Warning: Enhanced API endpoints not available: {e}")
 
 # Import and register CUA API endpoints
 try:
@@ -544,6 +544,7 @@ def api_runs_list():
 def api_runs_create():
     """Create new run."""
     from flask import request
+    import random
     data = request.get_json() or {}
     
     run_id = f"r_{random.randint(10000, 99999)}"
