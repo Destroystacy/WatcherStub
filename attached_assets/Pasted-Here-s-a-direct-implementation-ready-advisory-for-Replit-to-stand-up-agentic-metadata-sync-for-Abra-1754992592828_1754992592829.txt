@@ -1,0 +1,128 @@
+Here’s a direct, implementation-ready advisory for Replit to stand up agentic metadata sync for Abraham:
+
+---
+
+🧭 Advisory: Implement Agent Metadata Sync for Abraham
+
+📌 Objective
+
+Enable multi-agent awareness and handoff traceability by hosting a shared metadata file (`meta.json`) and exposing it via a lightweight dashboard route (`/meta`). This allows Copilot, ChatGPT, Grok, and Replit agents to sync actions, signatures, and next steps.
+
+---
+
+🛠️ Step-by-Step Implementation
+
+1. Create `meta.json` in the root directory
+
+{
+  "project": "Abraham",
+  "last_updated": "2025-08-12T23:55Z",
+  "active_modules": ["Mobile UI", "Rollback Endpoint", "Spec Agent Scaffold"],
+  "agent_signatures": {
+    "Copilot": "Signed off on ActionCard.tsx + tokens.ts",
+    "ChatGPT": "UI polish + peer review log 14",
+    "Grok": "Critique + roadmap validation",
+    "Replit": "Live preview deployed"
+  },
+  "next_actions": [
+    "Wire backend endpoints",
+    "CUA recipe hooks",
+    "Offline queue + PO search"
+  ]
+}
+
+
+🔒 Optional: Add a `meta.lock` flag or hash to prevent race conditions during updates.
+
+---
+
+2. Expose `/meta` route via Express or Flask
+
+Node.js (Express)
+
+const express = require('express');
+const fs = require('fs');
+const app = express();
+
+app.get('/meta', (req, res) => {
+  fs.readFile('./meta.json', 'utf8', (err, data) => {
+    if (err) return res.status(500).send('Error loading metadata');
+    res.setHeader('Content-Type', 'application/json');
+    res.send(data);
+  });
+});
+
+app.listen(3000, () => console.log('Meta endpoint live at /meta'));
+
+
+Python (Flask)
+
+from flask import Flask, jsonify
+import json
+
+app = Flask(__name__)
+
+@app.route('/meta')
+def meta():
+    with open('meta.json') as f:
+        data = json.load(f)
+    return jsonify(data)
+
+app.run(port=3000)
+
+
+---
+
+3. Auto-update metadata on agent actions
+
+• Hook into build/deploy scripts to append agent signatures
+• Use timestamped commits or CI hooks to refresh `last_updated`
+• Optionally log diffs to `meta_history.json` for audit trail
+
+
+---
+
+4. Add a lightweight dashboard viewer (optional)
+
+React Stub
+
+import React, { useEffect, useState } from 'react';
+
+export default function MetaViewer() {
+  const [meta, setMeta] = useState(null);
+
+  useEffect(() => {
+    fetch('/meta')
+      .then(res => res.json())
+      .then(setMeta);
+  }, []);
+
+  if (!meta) return <div>Loading metadata...</div>;
+
+  return (
+    <div>
+      <h2>{meta.project} Metadata</h2>
+      <p>Last Updated: {meta.last_updated}</p>
+      <h3>Active Modules</h3>
+      <ul>{meta.active_modules.map(m => <li key={m}>{m}</li>)}</ul>
+      <h3>Agent Signatures</h3>
+      <ul>{Object.entries(meta.agent_signatures).map(([agent, sig]) => (
+        <li key={agent}><strong>{agent}:</strong> {sig}</li>
+      ))}</ul>
+      <h3>Next Actions</h3>
+      <ul>{meta.next_actions.map(a => <li key={a}>{a}</li>)}</ul>
+    </div>
+  );
+}
+
+
+---
+
+✅ Outcome
+
+• All agents can read/write from a single source of truth
+• Enables federated orchestration and traceable handoff
+• Paves the way for CI chaining, attestation, and rollback sync
+
+
+Want me to scaffold the `meta.json` updater or dashboard hydration next?

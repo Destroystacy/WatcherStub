@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abraham Metadata Dashboard</title>
+    <style>
+        :root {
+          --bg: #0e070a;
+          --bg-2: #160a0e;
+          --ink: #f3e7b6;
+          --ink-dimmer: #cfc397;
+          --accent: #5a1e29;
+          --radius: 14px;
+          --shadow: 0 8px 24px rgba(0,0,0,.35);
+          --border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: radial-gradient(1200px 900px at 70% -20%, #1b0e13 0%, var(--bg) 44%);
+            color: var(--ink);
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            border-bottom: var(--border);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--ink), var(--ink-dimmer));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .header p {
+            color: var(--ink-dimmer);
+            font-size: 1.1rem;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: linear-gradient(180deg, color-mix(in oklab, var(--bg-2) 70%, black), var(--bg-2));
+            border: var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4ade80;
+        }
+
+        .agent-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .agent-item {
+            padding: 10px 0;
+            border-bottom: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
+            font-size: 0.95rem;
+        }
+
+        .agent-item:last-child {
+            border-bottom: none;
+        }
+
+        .agent-name {
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .agent-signature {
+            color: var(--ink-dimmer);
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+
+        .module-tag {
+            background: color-mix(in oklab, var(--accent) 35%, black);
+            color: var(--ink);
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            margin: 2px;
+            display: inline-block;
+        }
+
+        .action-item {
+            background: color-mix(in oklab, var(--accent) 15%, transparent);
+            border: var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: color-mix(in oklab, var(--bg) 50%, black);
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+        }
+
+        .meta-info .version {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .last-updated {
+            font-size: 0.9rem;
+            color: var(--ink-dimmer);
+        }
+
+        .refresh-btn {
+            background: color-mix(in oklab, var(--accent) 60%, black);
+            color: var(--ink);
+            border: var(--border);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .refresh-btn:hover {
+            background: color-mix(in oklab, var(--accent) 80%, black);
+            transform: translateY(-1px);
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading .status-indicator {
+            animation: pulse 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Abraham Metadata</h1>
+            <p>Multi-agent orchestration sync dashboard</p>
+        </div>
+
+        <div class="meta-info">
+            <div>
+                <span class="version" id="project-version">Loading...</span>
+                <div class="last-updated" id="last-updated">Loading...</div>
+            </div>
+            <button class="refresh-btn" onclick="refreshMetadata()">Refresh</button>
+        </div>
+
+        <div class="meta-grid" id="meta-grid">
+            <div class="card loading">
+                <h3><span class="status-indicator"></span>Loading metadata...</h3>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let metadata = null;
+
+        async function fetchMetadata() {
+            try {
+                const response = await fetch('/meta');
+                metadata = await response.json();
+                renderMetadata();
+            } catch (error) {
+                console.error('Failed to fetch metadata:', error);
+                document.getElementById('meta-grid').innerHTML = 
+                    '<div class="card"><h3>Error loading metadata</h3><p>Please check console for details.</p></div>';
+            }
+        }
+
+        function renderMetadata() {
+            if (!metadata) return;
+
+            // Update meta info
+            document.getElementById('project-version').textContent = `${metadata.project} v${metadata.version}`;
+            document.getElementById('last-updated').textContent = `Last updated: ${new Date(metadata.last_updated).toLocaleString()}`;
+
+            // Render cards
+            const grid = document.getElementById('meta-grid');
+            grid.innerHTML = `
+                <div class="card">
+                    <h3><span class="status-indicator"></span>Project Status</h3>
+                    <p><strong>Build Status:</strong> ${metadata.build_status}</p>
+                    <p><strong>Replit URL:</strong> <a href="${metadata.replit_url}" target="_blank" style="color: var(--accent);">Live Preview</a></p>
+                    <p><strong>Strategic Position:</strong> ${metadata.strategic_positioning}</p>
+                </div>
+
+                <div class="card">
+                    <h3>Active Modules</h3>
+                    <div>
+                        ${metadata.active_modules.map(module => `<span class="module-tag">${module}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Agent Signatures</h3>
+                    <ul class="agent-list">
+                        ${Object.entries(metadata.agent_signatures).map(([agent, signature]) => `
+                            <li class="agent-item">
+                                <div class="agent-name">${agent}</div>
+                                <div class="agent-signature">${signature}</div>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Current State</h3>
+                    ${Object.entries(metadata.current_state).map(([key, value]) => `
+                        <p><strong>${key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}:</strong> ${value}</p>
+                    `).join('')}
+                </div>
+
+                <div class="card">
+                    <h3>Next Actions</h3>
+                    ${metadata.next_actions.map(action => `
+                        <div class="action-item">${action}</div>
+                    `).join('')}
+                </div>
+
+                <div class="card">
+                    <h3>Technical Stack</h3>
+                    ${Object.entries(metadata.technical_stack).map(([key, value]) => `
+                        <p><strong>${key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}:</strong> ${value}</p>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function refreshMetadata() {
+            document.getElementById('meta-grid').innerHTML = 
+                '<div class="card loading"><h3><span class="status-indicator"></span>Refreshing...</h3></div>';
+            fetchMetadata();
+        }
+
+        // Initial load
+        fetchMetadata();
+
+        // Auto-refresh every 30 seconds
+        setInterval(fetchMetadata, 30000);
+    </script>
+</body>
+</html>

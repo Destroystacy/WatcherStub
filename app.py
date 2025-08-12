@@ -110,6 +110,15 @@ def abraham_operator():
     except FileNotFoundError:
         return jsonify({"error": "abraham_operator_not_found"}), 404
 
+@app.route('/meta/dashboard')
+def meta_dashboard():
+    """Agent metadata sync dashboard."""
+    try:
+        with open('templates/meta_dashboard.html', 'r') as f:
+            return f.read()
+    except FileNotFoundError:
+        return jsonify({"error": "meta_dashboard_not_found"}), 404
+
 @app.route('/evolution')
 def evolution_dashboard():
     """Autonomous system evolution dashboard."""
@@ -512,6 +521,46 @@ def api_healthz():
         "version": "0.2.1",
         "uptime_s": 1234
     })
+
+@app.route('/meta')
+def meta_endpoint():
+    """Agent metadata sync endpoint"""
+    import json
+    try:
+        with open('meta.json', 'r') as f:
+            data = json.load(f)
+        return jsonify(data)
+    except FileNotFoundError:
+        return jsonify({"error": "Metadata not found"}), 404
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/meta/update', methods=['POST'])
+def update_meta():
+    """Update agent metadata"""
+    import json
+    from datetime import datetime
+    from flask import request
+    try:
+        data = request.json
+        agent = data.get('agent', 'Unknown')
+        signature = data.get('signature', '')
+        
+        # Load current metadata
+        with open('meta.json', 'r') as f:
+            meta = json.load(f)
+        
+        # Update agent signature and timestamp
+        meta['agent_signatures'][agent] = signature
+        meta['last_updated'] = datetime.now().isoformat()
+        
+        # Save updated metadata
+        with open('meta.json', 'w') as f:
+            json.dump(meta, f, indent=2)
+        
+        return jsonify({"status": "updated", "agent": agent})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 @app.route('/api/agents')
 def api_agents_mobile():
