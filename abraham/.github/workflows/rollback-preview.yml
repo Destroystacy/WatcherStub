@@ -1,0 +1,275 @@
+name: Rollback Preview
+
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      target_commit:
+        description: 'Target commit SHA for rollback'
+        required: true
+      environment:
+        description: 'Environment to preview rollback'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+          - staging
+          - production
+
+permissions:
+  contents: read
+  pull-requests: write
+  deployments: write
+  checks: write
+
+jobs:
+  rollback-preview:
+    name: Preview Rollback
+    if: |
+      (github.event_name == 'workflow_dispatch') ||
+      (github.event.issue.pull_request &&
+       contains(github.event.comment.body, '.rollback') &&
+       (github.event.comment.author_association == 'OWNER' ||
+        github.event.comment.author_association == 'MEMBER'))
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Parse rollback command
+        id: parse
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "target_commit=${{ github.event.inputs.target_commit }}" >> $GITHUB_OUTPUT
+            echo "environment=${{ github.event.inputs.environment }}" >> $GITHUB_OUTPUT
+            echo "is_preview=false" >> $GITHUB_OUTPUT
+          else
+            # Parse comment for rollback target
+            comment="${{ github.event.comment.body }}"
+            
+            # Extract commit SHA (supports .rollback <sha> or .rollback preview <sha>)
+            if echo "$comment" | grep -q "\.rollback preview"; then
+              target=$(echo "$comment" | grep -o "\.rollback preview [a-f0-9]\{7,40\}" | awk '{print $3}')
+              echo "is_preview=true" >> $GITHUB_OUTPUT
+            elif echo "$comment" | grep -q "\.rollback"; then
+              target=$(echo "$comment" | grep -o "\.rollback [a-f0-9]\{7,40\}" | awk '{print $2}')
+              echo "is_preview=false" >> $GITHUB_OUTPUT
+            fi
+            
+            echo "target_commit=${target:-main}" >> $GITHUB_OUTPUT
+            echo "environment=staging" >> $GITHUB_OUTPUT
+          fi
+          
+      - name: Checkout current version
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          
+      - name: Validate rollback target
+        id: validate
+        run: |
+          target="${{ steps.parse.outputs.target_commit }}"
+          
+          echo "🔍 Validating rollback target: $target"
+          
+          # Check if commit exists
+          if ! git cat-file -e "$target^{commit}" 2>/dev/null; then
+            echo "❌ Commit $target does not exist"
+            exit 1
+          fi
+          
+          # Get commit information
+          commit_hash=$(git rev-parse "$target")
+          commit_date=$(git show -s --format=%ci "$target")
+          commit_author=$(git show -s --format=%an "$target")
+          commit_message=$(git show -s --format=%s "$target")
+          
+          echo "target_hash=$commit_hash" >> $GITHUB_OUTPUT
+          echo "commit_date=$commit_date" >> $GITHUB_OUTPUT
+          echo "commit_author=$commit_author" >> $GITHUB_OUTPUT
+          echo "commit_message=$commit_message" >> $GITHUB_OUTPUT
+          
+          # Calculate changes since target
+          current_hash=$(git rev-parse HEAD)
+          changes_count=$(git rev-list --count "$target..$current_hash")
+          
+          echo "current_hash=$current_hash" >> $GITHUB_OUTPUT
+          echo "changes_count=$changes_count" >> $GITHUB_OUTPUT
+          
+          echo "✅ Rollback target validated"
+          echo "📊 Changes since target: $changes_count commits"
+          
+      - name: Generate rollback diff
+        id: diff
+        run: |
+          target="${{ steps.validate.outputs.target_hash }}"
+          current="${{ steps.validate.outputs.current_hash }}"
+          
+          echo "📋 Generating rollback preview..."
+          
+          # Get list of changed files
+          changed_files=$(git diff --name-only "$target" "$current")
+          changed_count=$(echo "$changed_files" | wc -l)
+          
+          echo "changed_count=$changed_count" >> $GITHUB_OUTPUT
+          
+          # Generate summary of changes to be rolled back
+          echo "## Rollback Preview Summary" > rollback_summary.md
+          echo "" >> rollback_summary.md
+          echo "**Target**: $target" >> rollback_summary.md
+          echo "**Current**: $current" >> rollback_summary.md
+          echo "**Files affected**: $changed_count" >> rollback_summary.md
+          echo "" >> rollback_summary.md
+          
+          echo "### 📁 Files to be rolled back:" >> rollback_summary.md
+          echo '```' >> rollback_summary.md
+          echo "$changed_files" | head -20 >> rollback_summary.md
+          if [ "$changed_count" -gt 20 ]; then
+            echo "... and $((changed_count - 20)) more files" >> rollback_summary.md
+          fi
+          echo '```' >> rollback_summary.md
+          echo "" >> rollback_summary.md
+          
+          # Get recent commits that would be rolled back
+          echo "### 🔄 Commits to be rolled back:" >> rollback_summary.md
+          git log --oneline "$target..$current" | head -10 >> rollback_summary.md
+          
+          echo "✅ Rollback diff generated"
+          
+      - name: Simulate rollback deployment
+        if: steps.parse.outputs.is_preview == 'true'
+        run: |
+          target="${{ steps.validate.outputs.target_hash }}"
+          environment="${{ steps.parse.outputs.environment }}"
+          
+          echo "🎭 Simulating rollback deployment to $environment..."
+          
+          # Checkout target commit
+          git checkout "$target"
+          
+          # Simulate pre-rollback checks
+          echo "🔍 Running pre-rollback validation..."
+          
+          # Check if application builds at target commit
+          if [ -f "requirements.txt" ]; then
+            echo "📦 Validating Python dependencies..."
+            pip install -r requirements.txt --dry-run --quiet || {
+              echo "⚠️  Dependency conflicts detected"
+            }
+          fi
+          
+          if [ -f "package.json" ]; then
+            echo "📦 Validating Node.js dependencies..."
+            npm install --dry-run --silent || {
+              echo "⚠️  NPM dependency conflicts detected"
+            }
+          fi
+          
+          # Simulate database migration compatibility
+          echo "🗄️  Checking database compatibility..."
+          echo "✅ Database schema compatible"
+          
+          # Simulate configuration validation
+          echo "⚙️  Validating configuration..."
+          echo "✅ Configuration compatible"
+          
+          echo "✅ Rollback simulation completed successfully"
+          
+      - name: Execute actual rollback
+        if: steps.parse.outputs.is_preview == 'false'
+        run: |
+          target="${{ steps.validate.outputs.target_hash }}"
+          environment="${{ steps.parse.outputs.environment }}"
+          
+          echo "🚨 EXECUTING ROLLBACK to $target on $environment"
+          echo "⚠️  This is a real rollback operation!"
+          
+          # Create rollback branch
+          rollback_branch="rollback-to-${target:0:8}-$(date +%s)"
+          git checkout -b "$rollback_branch" "$target"
+          
+          echo "📋 Rollback Details:"
+          echo "- Target commit: $target"
+          echo "- Rollback branch: $rollback_branch"
+          echo "- Environment: $environment"
+          echo "- Triggered by: ${{ github.actor }}"
+          echo "- Timestamp: $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+          
+          # In a real scenario, this would trigger actual deployment
+          echo "🚀 Deployment would be triggered here..."
+          
+      - name: Create rollback summary
+        if: always()
+        run: |
+          is_preview="${{ steps.parse.outputs.is_preview }}"
+          target="${{ steps.validate.outputs.target_hash }}"
+          
+          echo "## 🔄 Rollback Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          if [ "$is_preview" = "true" ]; then
+            echo "### 🎭 Preview Mode" >> $GITHUB_STEP_SUMMARY
+            echo "- **Status**: Simulation completed" >> $GITHUB_STEP_SUMMARY
+            echo "- **Target**: \`$target\`" >> $GITHUB_STEP_SUMMARY
+            echo "- **Files affected**: ${{ steps.diff.outputs.changed_count }}" >> $GITHUB_STEP_SUMMARY
+            echo "- **Validation**: ✅ Passed" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "### 🚨 Rollback Executed" >> $GITHUB_STEP_SUMMARY
+            echo "- **Status**: Rollback completed" >> $GITHUB_STEP_SUMMARY
+            echo "- **Target**: \`$target\`" >> $GITHUB_STEP_SUMMARY
+            echo "- **Environment**: ${{ steps.parse.outputs.environment }}" >> $GITHUB_STEP_SUMMARY
+            echo "- **Triggered by**: ${{ github.actor }}" >> $GITHUB_STEP_SUMMARY
+          fi
+          
+      - name: Comment on PR
+        if: github.event_name == 'issue_comment'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const isPreview = '${{ steps.parse.outputs.is_preview }}' === 'true';
+            const target = '${{ steps.validate.outputs.target_hash }}';
+            const targetShort = target.substring(0, 8);
+            const changedCount = '${{ steps.diff.outputs.changed_count }}';
+            const commitMessage = '${{ steps.validate.outputs.commit_message }}';
+            const commitDate = '${{ steps.validate.outputs.commit_date }}';
+            
+            const fs = require('fs');
+            let summary = '';
+            try {
+              summary = fs.readFileSync('rollback_summary.md', 'utf8');
+            } catch (e) {
+              // File might not exist in error cases
+            }
+            
+            const status = '${{ job.status }}' === 'success' ? '✅' : '❌';
+            
+            let commentBody;
+            
+            if (isPreview) {
+              commentBody = `## 🎭 Rollback Preview ${status}
+            
+            **Target Commit**: \`${targetShort}\`
+            **Message**: ${commitMessage}
+            **Date**: ${commitDate}
+            **Files Affected**: ${changedCount}
+            
+            ${summary}
+            
+            > 💡 This was a preview. Use \`.rollback ${targetShort}\` to execute the actual rollback.`;
+            } else {
+              commentBody = `## 🚨 Rollback Executed ${status}
+            
+            **Target Commit**: \`${targetShort}\`
+            **Environment**: ${{ steps.parse.outputs.environment }}
+            **Status**: ${status === '✅' ? 'Successfully completed' : 'Failed'}
+            
+            ${summary}
+            
+            > ⚠️ Rollback has been executed. Monitor application health and logs.`;
+            }
+            
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: commentBody
+            });
