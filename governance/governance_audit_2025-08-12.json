@@ -1,0 +1,55 @@
+[
+  {
+    "timestamp": "2025-08-12T03:52:35.190140Z",
+    "event": "evolve",
+    "data": {
+      "new_bundle_id": "BNDL-20250812-003",
+      "parent_bundle": "BNDL-20250812-001",
+      "author": "admin",
+      "upgrade_note": "Enhanced vendor tiering with ML cost prediction"
+    }
+  },
+  {
+    "timestamp": "2025-08-12T03:52:35.928128Z",
+    "event": "retire_vote_initiated",
+    "data": {
+      "vote_id": "retire_BNDL-20250812-002_20250812_035235",
+      "bundle_id": "BNDL-20250812-002",
+      "proposed_by": "admin",
+      "reason": "Superseded by ML-enhanced version"
+    }
+  },
+  {
+    "timestamp": "2025-08-12T03:52:42.045867Z",
+    "event": "vote_cast",
+    "data": {
+      "vote_id": "retire_BNDL-20250812-002_20250812_035235",
+      "agent": "agent_alpha",
+      "vote": "approve",
+      "reason": "Bundle obsolete, successor verified",
+      "status": "pending"
+    }
+  },
+  {
+    "timestamp": "2025-08-12T03:52:42.833690Z",
+    "event": "vote_cast",
+    "data": {
+      "vote_id": "retire_BNDL-20250812-002_20250812_035235",
+      "agent": "agent_beta",
+      "vote": "approve",
+      "reason": "Compliance verified, ready for retirement",
+      "status": "pending"
+    }
+  },
+  {
+    "timestamp": "2025-08-12T03:52:43.752891Z",
+    "event": "vote_cast",
+    "data": {
+      "vote_id": "retire_BNDL-20250812-002_20250812_035235",
+      "agent": "agent_gamma",
+      "vote": "approve",
+      "reason": "Successor bundle tested successfully",
+      "status": "approved"
+    }
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "bundles": {
+    "BNDL-20250812-001": {
+      "macro": "vendor_costing_sheet",
+      "status": "active",
+      "created_at": "2025-08-12T03:00:00Z",
+      "author": "admin",
+      "version": "1.0",
+      "description": "Automated vendor cost analysis workflow"
+    },
+    "BNDL-20250812-002": {
+      "macro": "compliance_checker",
+      "status": "active", 
+      "created_at": "2025-08-12T03:15:00Z",
+      "author": "compliance_admin",
+      "version": "1.0",
+      "description": "Regulatory compliance validation workflow"
+    },
+    "BNDL-20250812-003": {
+      "macro": "plm_automation",
+      "status": "pending_attestation",
+      "created_at": "2025-08-12T03:30:00Z",
+      "author": "plm_admin",
+      "version": "1.0",
+      "description": "PLM lifecycle automation with Teamcenter integration"
+    }
+  },
+  "lineage": {},
+  "votes": {}
+}

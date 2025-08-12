@@ -1,4 +1,82 @@
 {
+  "bundles": {
+    "BNDL-20250812-001": {
+      "macro": "vendor_costing_sheet",
+      "status": "active",
+      "created_at": "2025-08-12T03:00:00Z",
+      "author": "admin",
+      "version": "1.0",
+      "description": "Automated vendor cost analysis workflow"
+    },
+    "BNDL-20250812-002": {
+      "macro": "compliance_checker",
+      "status": "retired",
+      "created_at": "2025-08-12T03:15:00Z",
+      "author": "compliance_admin",
+      "version": "1.0",
+      "description": "Regulatory compliance validation workflow",
+      "retired_at": "2025-08-12T03:52:43.751837Z"
+    },
+    "BNDL-20250812-003": {
+      "macro": "vendor_costing_sheet_v2",
+      "status": "pending_attestation",
+      "created_at": "2025-08-12T03:52:35.189690Z",
+      "author": "admin",
+      "lineage": {
+        "forked_from": "vendor_costing_sheet",
+        "parent_bundle": "BNDL-20250812-001"
+      },
+      "upgrade_notes": [
+        "Enhanced vendor tiering with ML cost prediction"
+      ],
+      "source_data": {
+        "macro": "vendor_costing_sheet",
+        "status": "active",
+        "created_at": "2025-08-12T03:00:00Z",
+        "author": "admin",
+        "version": "1.0",
+        "description": "Automated vendor cost analysis workflow"
+      }
+    }
+  },
+  "lineage": {
+    "BNDL-20250812-003": {
+      "parent": "BNDL-20250812-001",
+      "children": [],
+      "created_at": "2025-08-12T03:52:35.189697Z"
+    }
+  },
+  "votes": {
+    "retire_BNDL-20250812-002_20250812_035235": {
+      "type": "retire_vote",
+      "bundle_id": "BNDL-20250812-002",
+      "reason": "Superseded by ML-enhanced version",
+      "proposed_by": "admin",
+      "quorum": 3,
+      "status": "approved",
+      "votes": [
+        {
+          "agent": "agent_alpha",
+          "vote": "approve",
+          "reason": "Bundle obsolete, successor verified",
+          "timestamp": "2025-08-12T03:52:42.045176Z"
+        },
+        {
+          "agent": "agent_beta",
+          "vote": "approve",
+          "reason": "Compliance verified, ready for retirement",
+          "timestamp": "2025-08-12T03:52:42.833038Z"
+        },
+        {
+          "agent": "agent_gamma",
+          "vote": "approve",
+          "reason": "Successor bundle tested successfully",
+          "timestamp": "2025-08-12T03:52:43.751825Z"
+        }
+      ],
+      "created_at": "2025-08-12T03:52:35.926989Z"
+    }
+  },
   "registry": {
     "watcher_stub": {
       "version": "0.1",
@@ -109,21 +187,21 @@
       "registry_id": "REG-CHAIN-ARCHIVER-001"
     },
     "sync_trigger": {
-      "version": "0.1", 
+      "version": "0.1",
       "status": "validated",
       "last_run": "2025-08-11T22:15Z",
       "registry_id": "REG-SYNC-TRIGGER-001"
     },
     "spec_mutator": {
       "version": "0.1",
-      "status": "validated", 
+      "status": "validated",
       "last_run": "2025-08-11T22:20Z",
       "registry_id": "REG-SPEC-MUTATOR-001"
     },
     "rollback_manager": {
       "version": "0.1",
       "status": "validated",
-      "last_run": "2025-08-11T22:24Z", 
+      "last_run": "2025-08-11T22:24Z",
       "registry_id": "REG-ROLLBACK-MANAGER-001"
     },
     "rollback_logger": {
@@ -139,21 +217,21 @@
       "registry_id": "REG-ROLLBACK-VIEWER-001"
     },
     "chain_diff_viewer": {
-      "version": "0.1", 
+      "version": "0.1",
       "status": "validated",
       "last_run": "2025-08-11T22:32Z",
       "registry_id": "REG-CHAIN-DIFF-VIEWER-001"
     },
     "policy_engine": {
       "version": "1.0",
-      "status": "validated", 
+      "status": "validated",
       "last_run": "2025-08-11T22:39Z",
       "registry_id": "REG-POLICY-ENGINE-001"
     },
     "execution_engine": {
       "version": "1.0",
       "status": "validated",
-      "last_run": "2025-08-11T22:39Z", 
+      "last_run": "2025-08-11T22:39Z",
       "registry_id": "REG-EXECUTION-ENGINE-001"
     },
     "canary_simulator": {
@@ -170,7 +248,7 @@
     },
     "health_checker": {
       "version": "1.0",
-      "status": "validated", 
+      "status": "validated",
       "last_run": "2025-08-11T22:49Z",
       "registry_id": "REG-HEALTH-CHECKER-001"
     }

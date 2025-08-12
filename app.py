@@ -23,11 +23,13 @@ try:
     from api_endpoints import api_bp
     app.register_blueprint(api_bp)
     
-    # Import enhanced audit and multisig modules
+    # Import enhanced audit, multisig, and governance modules
     from server.api_audit import audit_bp
     from server.api_multisig import multisig_bp
+    from server.api_governance import governance_bp
     app.register_blueprint(audit_bp)
     app.register_blueprint(multisig_bp)
+    app.register_blueprint(governance_bp)
 except ImportError:
     print("Warning: Enhanced API endpoints not available")
 
@@ -46,6 +48,15 @@ def audit_dashboard():
             return f.read()
     except FileNotFoundError:
         return jsonify({"error": "audit_dashboard_not_found"}), 404
+
+@app.route('/governance')
+def governance_dashboard():
+    """DAO governance dashboard with multi-agent voting."""
+    try:
+        with open('templates/governance_dashboard.html', 'r') as f:
+            return f.read()
+    except FileNotFoundError:
+        return jsonify({"error": "governance_dashboard_not_found"}), 404
 
 @app.route('/')
 def home():
@@ -144,16 +155,16 @@ def home():
                 <h3>🔒 Enhanced Audit & Compliance</h3>
                 <p>Enterprise-grade audit trail with cryptographic attestation and multi-signature governance</p>
                 <div class="links">
-                    <a href="/api/audit/statistics" class="link-button">Audit Statistics</a>
-                    <a href="/api/multisig/pending" class="link-button">Pending Signatures</a>
+                    <a href="/audit" class="link-button">Audit Dashboard</a>
+                    <a href="/governance" class="link-button">DAO Governance</a>
                     <a href="/api/audit/export" class="link-button">Export Compliance</a>
                 </div>
                 <ul style="text-align: left; display: inline-block; margin-top: 15px;">
                     <li>HMAC-SHA256 cryptographic signing of all audit records</li>
                     <li>Multi-signature workflow approval with M-of-N requirements</li>
-                    <li>Compliance-grade audit trail export with signed manifests</li>
-                    <li>Workflow diff tracking with automated change detection</li>
-                    <li>Real-time integrity verification of audit records</li>
+                    <li>DAO governance with multi-agent bundle lifecycle management</li>
+                    <li>Autonomous bundle evolution, retirement, and voting systems</li>
+                    <li>Real-time governance metrics and lineage tracking</li>
                 </ul>
             </div>
         </div>

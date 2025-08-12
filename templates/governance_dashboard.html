@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAO Governance Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card h3 {
+            margin-bottom: 15px;
+            color: #fbbf24;
+            border-bottom: 2px solid rgba(251, 191, 36, 0.3);
+            padding-bottom: 5px;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 14px;
+        }
+        
+        .input-group input::placeholder,
+        .input-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .btn {
+            background: rgba(251, 191, 36, 0.8);
+            color: #333;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background: rgba(251, 191, 36, 1);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .result-area {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fbbf24;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        .bundle-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid #fbbf24;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+        
+        .status-active { border-left-color: #10b981; }
+        .status-pending { border-left-color: #f59e0b; }
+        .status-retired { border-left-color: #ef4444; }
+        
+        .vote-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px;
+            margin: 3px 0;
+            border-radius: 5px;
+            font-size: 11px;
+        }
+        
+        .vote-approve { border-left: 3px solid #10b981; }
+        .vote-reject { border-left: 3px solid #ef4444; }
+        .vote-abstain { border-left: 3px solid #6b7280; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗳️ DAO Governance Dashboard</h1>
+            <p>Multi-Agent Bundle Lifecycle Management & Autonomous Governance</p>
+        </div>
+        
+        <div class="dashboard-grid">
+            <!-- Governance Status -->
+            <div class="card">
+                <h3>📊 Governance System Status</h3>
+                <div id="governanceStats" class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalBundles">-</div>
+                        <div class="stat-label">Total Bundles</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="activeBundles">-</div>
+                        <div class="stat-label">Active</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="pendingVotes">-</div>
+                        <div class="stat-label">Pending Votes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="lineageCount">-</div>
+                        <div class="stat-label">Lineage Links</div>
+                    </div>
+                </div>
+                <button class="btn" onclick="loadGovernanceStatus()">Refresh Status</button>
+                <div id="statusResult" class="result-area">Click "Refresh Status" to load governance metrics...</div>
+            </div>
+            
+            <!-- Bundle Evolution -->
+            <div class="card">
+                <h3>🔄 Bundle Evolution</h3>
+                <div class="input-group">
+                    <label>Source Bundle ID:</label>
+                    <input type="text" id="evolveBundleId" placeholder="BNDL-20250812-001">
+                </div>
+                <div class="input-group">
+                    <label>Source Macro:</label>
+                    <input type="text" id="evolveSourceMacro" placeholder="vendor_costing_sheet">
+                </div>
+                <div class="input-group">
+                    <label>Target Macro:</label>
+                    <input type="text" id="evolveTargetMacro" placeholder="vendor_costing_sheet_v2">
+                </div>
+                <div class="input-group">
+                    <label>Upgrade Note:</label>
+                    <input type="text" id="evolveUpgradeNote" placeholder="Enhanced ML predictions">
+                </div>
+                <div class="input-group">
+                    <label>Author:</label>
+                    <input type="text" id="evolveAuthor" placeholder="admin">
+                </div>
+                <button class="btn" onclick="evolveBundle()">Evolve Bundle</button>
+                <div id="evolveResult" class="result-area">Evolution results will appear here...</div>
+            </div>
+            
+            <!-- Bundle Retirement Voting -->
+            <div class="card">
+                <h3>🧓 Bundle Retirement Voting</h3>
+                <div class="input-group">
+                    <label>Bundle ID to Retire:</label>
+                    <input type="text" id="retireBundleId" placeholder="BNDL-20250812-002">
+                </div>
+                <div class="input-group">
+                    <label>Retirement Reason:</label>
+                    <input type="text" id="retireReason" placeholder="Superseded by enhanced version">
+                </div>
+                <div class="input-group">
+                    <label>Proposed By:</label>
+                    <input type="text" id="retireProposedBy" placeholder="admin">
+                </div>
+                <div class="input-group">
+                    <label>Quorum Required:</label>
+                    <input type="number" id="retireQuorum" value="3" min="1" max="10">
+                </div>
+                <button class="btn" onclick="initiateRetireVote()">Initiate Retirement Vote</button>
+                <div id="retireResult" class="result-area">Retirement voting results will appear here...</div>
+            </div>
+            
+            <!-- Vote Casting -->
+            <div class="card">
+                <h3>✍️ Cast Vote</h3>
+                <div class="input-group">
+                    <label>Vote ID:</label>
+                    <input type="text" id="voteId" placeholder="retire_BNDL-20250812-002_...">
+                </div>
+                <div class="input-group">
+                    <label>Agent Name:</label>
+                    <input type="text" id="voteAgent" placeholder="agent_alpha">
+                </div>
+                <div class="input-group">
+                    <label>Vote:</label>
+                    <select id="voteValue">
+                        <option value="approve">Approve</option>
+                        <option value="reject">Reject</option>
+                        <option value="abstain">Abstain</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Vote Reason:</label>
+                    <input type="text" id="voteReason" placeholder="Bundle validation successful">
+                </div>
+                <button class="btn" onclick="castVote()">Cast Vote</button>
+                <div id="voteResult" class="result-area">Voting results will appear here...</div>
+            </div>
+            
+            <!-- Bundle Registry -->
+            <div class="card">
+                <h3>📦 Bundle Registry</h3>
+                <button class="btn" onclick="loadBundles()">Load All Bundles</button>
+                <button class="btn btn-secondary" onclick="loadLineage()">View Lineage</button>
+                <div id="bundleResult" class="result-area">Bundle registry will appear here...</div>
+            </div>
+            
+            <!-- Active Votes -->
+            <div class="card">
+                <h3>🗳️ Active Voting</h3>
+                <button class="btn" onclick="loadActiveVotes()">Load Active Votes</button>
+                <div id="votingResult" class="result-area">Active votes will appear here...</div>
+            </div>
+        </div>
+        
+        <!-- Governance Events Log -->
+        <div class="card">
+            <h3>📜 Governance Event Log</h3>
+            <button class="btn" onclick="loadGovernanceEvents()">Load Recent Events</button>
+            <div id="eventsResult" class="result-area">Recent governance events will appear here...</div>
+        </div>
+    </div>
+
+    <script>
+        // Utility functions
+        function formatJson(obj) {
+            return JSON.stringify(obj, null, 2);
+        }
+        
+        function showResult(elementId, data, isError = false) {
+            const element = document.getElementById(elementId);
+            if (isError) {
+                element.innerHTML = `ERROR: ${typeof data === 'string' ? data : formatJson(data)}`;
+                element.style.color = '#ff6b6b';
+            } else {
+                element.innerHTML = typeof data === 'string' ? data : formatJson(data);
+                element.style.color = 'white';
+            }
+        }
+        
+        // Load governance status
+        async function loadGovernanceStatus() {
+            try {
+                const response = await fetch('/api/governance/status');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Update stat boxes
+                    document.getElementById('totalBundles').textContent = data.bundles.total;
+                    document.getElementById('activeBundles').textContent = data.bundles.status_breakdown.active || 0;
+                    document.getElementById('pendingVotes').textContent = data.votes.pending;
+                    document.getElementById('lineageCount').textContent = data.lineage.total_relationships;
+                    
+                    // Show detailed status
+                    let output = `Governance System Status:\\n\\n`;
+                    output += `Bundles:\\n`;
+                    output += `  Total: ${data.bundles.total}\\n`;
+                    Object.entries(data.bundles.status_breakdown).forEach(([status, count]) => {
+                        output += `  ${status}: ${count}\\n`;
+                    });
+                    
+                    output += `\\nVoting:\\n`;
+                    output += `  Total Votes: ${data.votes.total}\\n`;
+                    output += `  Pending: ${data.votes.pending}\\n`;
+                    if (data.votes.pending_votes.length > 0) {
+                        output += `  Pending Vote IDs: ${data.votes.pending_votes.join(', ')}\\n`;
+                    }
+                    
+                    output += `\\nRecent Events: ${data.recent_events.length}\\n`;
+                    data.recent_events.slice(-3).forEach(event => {
+                        output += `  ${event.timestamp}: ${event.event}\\n`;
+                    });
+                    
+                    showResult('statusResult', output);
+                } else {
+                    showResult('statusResult', data, true);
+                }
+            } catch (error) {
+                showResult('statusResult', `Network error: ${error.message}`, true);
+            }
+        }
+        
+        // Evolve bundle
+        async function evolveBundle() {
+            try {
+                const bundleId = document.getElementById('evolveBundleId').value;
+                const sourceMacro = document.getElementById('evolveSourceMacro').value;
+                const targetMacro = document.getElementById('evolveTargetMacro').value;
+                const upgradeNote = document.getElementById('evolveUpgradeNote').value;
+                const author = document.getElementById('evolveAuthor').value;
+                
+                if (!bundleId || !sourceMacro || !targetMacro || !upgradeNote || !author) {
+                    showResult('evolveResult', 'Please fill in all fields', true);
+                    return;
+                }
+                
+                const response = await fetch('/api/governance/evolve', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        bundle_id: bundleId,
+                        source_macro: sourceMacro,
+                        target_macro: targetMacro,
+                        upgrade_note: upgradeNote,
+                        author: author
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    let output = `Bundle Evolution Successful:\\n\\n`;
+                    output += `New Bundle ID: ${data.new_bundle_id}\\n`;
+                    output += `Parent: ${data.lineage.parent}\\n`;
+                    output += `Child: ${data.lineage.child}\\n`;
+                    output += `Timestamp: ${data.timestamp}\\n`;
+                    showResult('evolveResult', output);
+                    
+                    // Refresh status
+                    loadGovernanceStatus();
+                } else {
+                    showResult('evolveResult', data, true);
+                }
+            } catch (error) {
+                showResult('evolveResult', `Network error: ${error.message}`, true);
+            }
+        }
+        
+        // Initiate retirement vote
+        async function initiateRetireVote() {
+            try {
+                const bundleId = document.getElementById('retireBundleId').value;
+                const reason = document.getElementById('retireReason').value;
+                const proposedBy = document.getElementById('retireProposedBy').value;
+                const quorum = parseInt(document.getElementById('retireQuorum').value);
+                
+                if (!bundleId || !reason || !proposedBy) {
+                    showResult('retireResult', 'Please fill in all required fields', true);
+                    return;
+                }
+                
+                const response = await fetch('/api/governance/retire_vote', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        bundle_id: bundleId,
+                        reason: reason,
+                        proposed_by: proposedBy,
+                        quorum: quorum
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    let output = `Retirement Vote Initiated:\\n\\n`;
+                    output += `Vote ID: ${data.vote_id}\\n`;
+                    output += `Bundle: ${data.bundle_id}\\n`;
+                    output += `Quorum Required: ${data.quorum}\\n`;
+                    output += `Timestamp: ${data.timestamp}\\n\\n`;
+                    output += `Agents can now vote using the vote ID above.\\n`;
+                    
+                    // Auto-populate vote ID field
+                    document.getElementById('voteId').value = data.vote_id;
+                    
+                    showResult('retireResult', output);
+                    loadGovernanceStatus();
+                } else {
+                    showResult('retireResult', data, true);
+                }
+            } catch (error) {
+                showResult('retireResult', `Network error: ${error.message}`, true);
+            }
+        }
+        
+        // Cast vote
+        async function castVote() {
+            try {
+                const voteId = document.getElementById('voteId').value;
+                const agent = document.getElementById('voteAgent').value;
+                const vote = document.getElementById('voteValue').value;
+                const reason = document.getElementById('voteReason').value;
+                
+                if (!voteId || !agent || !reason) {
+                    showResult('voteResult', 'Please fill in all fields', true);
+                    return;
+                }
+                
+                const response = await fetch(`/api/governance/vote/${voteId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        agent: agent,
+                        vote: vote,
+                        reason: reason
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    let output = `Vote Cast Successfully:\\n\\n`;
+                    output += `Status: ${data.status}\\n`;
+                    output += `Vote Counts:\\n`;
+                    output += `  Approve: ${data.votes.approve}\\n`;
+                    output += `  Reject: ${data.votes.reject}\\n`;
+                    output += `  Abstain: ${data.votes.abstain}\\n`;
+                    output += `Quorum Met: ${data.quorum_met ? 'YES' : 'NO'}\\n`;
+                    output += `Timestamp: ${data.timestamp}\\n`;
+                    
+                    if (data.status === 'approved') {
+                        output += `\\n🎉 VOTE PASSED! Action approved.\\n`;
+                    }
+                    
+                    showResult('voteResult', output);
+                    loadGovernanceStatus();
+                } else {
+                    showResult('voteResult', data, true);
+                }
+            } catch (error) {
+                showResult('voteResult', `Network error: ${error.message}`, true);
+            }
+        }
+        
+        // Load all bundles
+        async function loadBundles() {
+            try {
+                const response = await fetch('/api/governance/bundles');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    let output = `Bundle Registry (${data.total} bundles):\\n\\n`;
+                    Object.entries(data.bundles).forEach(([id, bundle]) => {
+                        output += `📦 ${id}\\n`;
+                        output += `   Macro: ${bundle.macro}\\n`;
+                        output += `   Status: ${bundle.status}\\n`;
+                        output += `   Author: ${bundle.author}\\n`;
+                        output += `   Created: ${bundle.created_at}\\n`;
+                        if (bundle.lineage_info) {
+                            output += `   Lineage: ${bundle.lineage_info.parent ? 'Child of ' + bundle.lineage_info.parent : 'Root'}\\n`;
+                        }
+                        output += `\\n`;
+                    });
+                    showResult('bundleResult', output);
+                } else {
+                    showResult('bundleResult', data, true);
+                }
+            } catch (error) {
+                showResult('bundleResult', `Network error: ${error.message}`, true);
+            }
+        }
+        
+        // Auto-load status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadGovernanceStatus();
+        });
+    </script>
+</body>
+</html>
