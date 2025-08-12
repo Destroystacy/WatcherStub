@@ -22,6 +22,12 @@ CORS(app)
 try:
     from api_endpoints import api_bp
     app.register_blueprint(api_bp)
+    
+    # Import enhanced audit and multisig modules
+    from server.api_audit import audit_bp
+    from server.api_multisig import multisig_bp
+    app.register_blueprint(audit_bp)
+    app.register_blueprint(multisig_bp)
 except ImportError:
     print("Warning: Enhanced API endpoints not available")
 
@@ -31,6 +37,15 @@ try:
     app.register_blueprint(cua_api_bp)
 except ImportError:
     print("Warning: CUA API endpoints not available")
+
+@app.route('/audit')
+def audit_dashboard():
+    """Enhanced audit dashboard with compliance features."""
+    try:
+        with open('templates/audit_dashboard.html', 'r') as f:
+            return f.read()
+    except FileNotFoundError:
+        return jsonify({"error": "audit_dashboard_not_found"}), 404
 
 @app.route('/')
 def home():
@@ -122,6 +137,23 @@ def home():
                     <li>Enterprise-grade deployment framework with shadow execution</li>
                     <li>Advanced cryptographic integrity and mutation tracking</li>
                     <li>Modular architecture supporting complex workflow management</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>🔒 Enhanced Audit & Compliance</h3>
+                <p>Enterprise-grade audit trail with cryptographic attestation and multi-signature governance</p>
+                <div class="links">
+                    <a href="/api/audit/statistics" class="link-button">Audit Statistics</a>
+                    <a href="/api/multisig/pending" class="link-button">Pending Signatures</a>
+                    <a href="/api/audit/export" class="link-button">Export Compliance</a>
+                </div>
+                <ul style="text-align: left; display: inline-block; margin-top: 15px;">
+                    <li>HMAC-SHA256 cryptographic signing of all audit records</li>
+                    <li>Multi-signature workflow approval with M-of-N requirements</li>
+                    <li>Compliance-grade audit trail export with signed manifests</li>
+                    <li>Workflow diff tracking with automated change detection</li>
+                    <li>Real-time integrity verification of audit records</li>
                 </ul>
             </div>
         </div>

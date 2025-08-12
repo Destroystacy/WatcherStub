@@ -1,0 +1,14 @@
+{
+  "name": "sample_workflow",
+  "version": "1.0",
+  "steps": [
+    {
+      "action": "open_app",
+      "target": "notepad"
+    },
+    {
+      "action": "type_text", 
+      "text": "Hello World"
+    }
+  ]
+}
