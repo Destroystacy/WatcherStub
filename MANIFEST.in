@@ -1,0 +1,13 @@
+include README.md
+include replit.md
+include *.py
+include *.html
+recursive-include templates *.html
+recursive-include static *
+recursive-include abraham *
+recursive-include server *
+recursive-include agents *
+recursive-include cua *
+recursive-include attached_assets *.md *.txt
+global-exclude __pycache__
+global-exclude *.py[co]

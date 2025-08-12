@@ -40,6 +40,7 @@ Interface preference: Clean, user-friendly design with simplified navigation and
 
 **Required Python Packages**:
 - **Flask**: (`flask`, `flask-cors`) for web interface and API.
+- **Additional Dependencies**: `aiohttp`, `jsonschema`, `psutil`, `requests` for system monitoring and API functionality.
 - **Standard Library**: Built-in modules (json, threading, pathlib, logging, signal).
 
 **File System Requirements**:
@@ -87,3 +88,30 @@ Interface preference: Clean, user-friendly design with simplified navigation and
 - `/meta`: Agent metadata sync endpoint for multi-agent orchestration.
 - `/meta/update`: Update agent metadata signatures and status.
 - `/meta/dashboard`: Visual metadata dashboard for real-time agent coordination.
+
+## Deployment Configuration
+
+The system supports multiple deployment scenarios:
+
+**Entry Points**:
+- `main.py`: Primary WSGI-compatible entry point for deployment systems
+- `run.py`: Universal run script for various environments
+- `app.py`: Direct Flask application for development
+
+**Package Configuration**:
+- `pyproject.toml`: Modern Python packaging with complete dependency specification
+- `setup.py`: Fallback setup script for compatibility with older deployment systems
+- `MANIFEST.in`: Ensures all necessary files are included in distribution packages
+
+**Deployment Fixes Applied (August 12, 2025)**:
+- Created WSGI-compatible main.py entry point for Cloud Run deployment
+- Updated pyproject.toml with proper project metadata and build system configuration
+- Added setup.py for deployment system compatibility
+- Included MANIFEST.in to ensure template and static files are packaged correctly
+
+The system can be deployed using:
+- `python main.py` (WSGI-compatible)
+- `python run.py` (Universal launcher)  
+- `python app.py` (Direct Flask)
+
+All entry points bind to 0.0.0.0:5000 by default and respect the PORT environment variable for cloud deployment compatibility.
