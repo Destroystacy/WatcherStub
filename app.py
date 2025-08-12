@@ -23,15 +23,19 @@ try:
     from api_endpoints import api_bp
     app.register_blueprint(api_bp)
     
-    # Import enhanced audit, multisig, governance, and evolution modules
+    # Import enhanced audit, multisig, governance, evolution, peer review, and gates modules
     from server.api_audit import audit_bp
     from server.api_multisig import multisig_bp
     from server.api_governance import governance_bp
     from server.api_evolution import evolution_bp
+    from server.api_peer_review import peer_review_bp
+    from server.api_gates import gates_bp
     app.register_blueprint(audit_bp)
     app.register_blueprint(multisig_bp)
     app.register_blueprint(governance_bp)
     app.register_blueprint(evolution_bp)
+    app.register_blueprint(peer_review_bp)
+    app.register_blueprint(gates_bp)
 except ImportError:
     print("Warning: Enhanced API endpoints not available")
 

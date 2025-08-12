@@ -1,19 +1,44 @@
-# Abraham Spec Agent + CI Pack
+# Abraham Continuous Self‑Evolution Loop Pack (v0.2)
 
-This add-on gives you a simple **Spec Agent** that proposes/self-applies safe code mutations,
-a **CLI** to run it in dry-run or apply mode, and a tiny **CI** surface to gate merges.
+This pack adds a small control loop that:
+1) PROPOSES changes (via `/evolve?apply=false`)
+2) ATTESTS (calls your `/api/cua/attest` if present)
+3) WAITS FOR QUORUM (manual flag or optional HTTP)
+4) APPLIES changes (temporarily sets `CUA_SANDBOX=0`)
+5) RUNS CI (`/ci/trigger`) and PLM gates (fabric schema, ML merge score)
+6) PROMOTES when all gates pass
 
-## What’s inside
-- `app/core/spec_agent.py` — scans repo, proposes mutations (e.g., extend translator, add tests),
-  renders a proposal JSON, and can apply patches via the existing `/api/cua/edit` or direct writes.
-- `app/cli/spec_agent_cli.py` — run: dry-run (proposal only) or apply (executes patch, runs tests).
-- `app/routes/ci.py` — `/ci/trigger`, `/ci/metrics`, `/healthz` (pytest-backed gate; returns pass/fail).
-- `app/routes/evolve.py` — `/evolve` endpoint that applies a proposal **only** if `CUA_SANDBOX=0` (otherwise dry-run).
+It also adds:
+- `/api/peer_review/chain/status` (simple status + notes store)
+- `/gates/fabric_validate` and `/gates/merge_score` (stubs you can harden)
+- `Makefile` target: `make evolve-loop`
 
-## Quick start
-1. Upload these files into your Replit project (keep paths intact).
-2. Ensure deps from the previous pack are installed.
-3. Start server: `uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload`
-4. Dry-run proposal (CLI): `python app/cli/spec_agent_cli.py --dry-run`
-5. Apply proposal (CLI): `CUA_SANDBOX=0 python app/cli/spec_agent_cli.py --apply`
-6. CI run: `curl -X POST http://localhost:8000/ci/trigger`
+## Quick Start
+1. Add the routes to your FastAPI `app/main.py`:
+   ```python
+   from app.routes.peer_review import router as peer_router
+   from app.routes.gates import router as gates_router
+   app.include_router(peer_router)
+   app.include_router(gates_router)
+   ```
+2. Run your API server, then start the loop:
+   ```bash
+   uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+   make evolve-loop
+   # or: python app/loops/self_evolve_loop.py
+   ```
+
+## Governance & Quorum
+- Default quorum mode is **manual**: the loop waits for a file flag `governance/approved.flag`.
+- To approve: `mkdir -p governance && touch governance/approved.flag`
+- You can switch to HTTP quorum by setting `QUORUM_URL` (GET that returns {"approved": true}).
+
+## Env knobs
+- `CUA_SANDBOX` — guarded by you; loop flips to "0" just for APPLY, then back to "1".
+- `FABRIC_SCHEMA_FILE` + `FABRIC_BUNDLE_FILE` — optional local JSON file paths for schema validation.
+- `MERGE_SCORE_THRESHOLD` — risk threshold [0..1] (default 0.7) to block promotion.
+- `QUORUM_URL` — if set, loop polls this endpoint for approvals.
+
+## Metrics
+Loop writes JSON lines to `metrics/self_evolve.jsonl`:
+`{"proposal_id": "...", "ci_pass": true, "fabric_valid": true, "merge_risk": 0.2, ...}`
