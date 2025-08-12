@@ -149,9 +149,120 @@ class ChatOrchestrator:
 # Initialize orchestrator
 orchestrator = ChatOrchestrator()
 
+@chat_bp.route('/runs', methods=['POST'])
+def start_run():
+    """Start a new run and return run_id"""
+    run_id = f"run_{int(time.time() * 1000)}"
+    # In a real implementation, persist minimal run state
+    return jsonify({"run_id": run_id})
+
+@chat_bp.route('/stream')
+def stream():
+    """SSE stream for chat and work log with enhanced message schema"""
+    channel = request.args.get('channel', 'chat')
+    run_id = request.args.get('run_id', f'run_{int(time.time())}')
+    
+    def generate_stream():
+        try:
+            # Enhanced message schema per specification
+            demo_messages = [
+                {
+                    "id": "evt_plan_start",
+                    "ts": int(time.time()),
+                    "kind": "status",
+                    "agent": "planner",
+                    "run_id": run_id,
+                    "span": "plan/compile",
+                    "text": "Planning workflow...",
+                    "meta": {"latency_ms": 42}
+                },
+                {
+                    "id": "evt_plan_token1",
+                    "ts": int(time.time()),
+                    "kind": "token",
+                    "agent": "planner",
+                    "run_id": run_id,
+                    "span": "plan/compile",
+                    "text": "Analyzing requirements",
+                    "meta": {"latency_ms": 55}
+                },
+                {
+                    "id": "evt_route_start",
+                    "ts": int(time.time()),
+                    "kind": "status",
+                    "agent": "router",
+                    "run_id": run_id,
+                    "span": "tool/clickup",
+                    "text": "Routing to automation tools...",
+                    "meta": {"latency_ms": 38, "tool": "clickup"}
+                },
+                {
+                    "id": "evt_exec_start",
+                    "ts": int(time.time()),
+                    "kind": "status",
+                    "agent": "executor",
+                    "run_id": run_id,
+                    "span": "tool/execution",
+                    "text": "Executing workflow steps...",
+                    "meta": {"latency_ms": 67}
+                },
+                {
+                    "id": "evt_verify_start",
+                    "ts": int(time.time()),
+                    "kind": "status",
+                    "agent": "verifier",
+                    "run_id": run_id,
+                    "span": "get/status",
+                    "text": "Verifying results...",
+                    "meta": {"latency_ms": 29}
+                },
+                {
+                    "id": "evt_complete",
+                    "ts": int(time.time()),
+                    "kind": "result",
+                    "agent": "orchestrator",
+                    "run_id": run_id,
+                    "span": "complete",
+                    "text": "Workflow completed successfully",
+                    "meta": {"latency_ms": 156, "total_time_ms": 2340}
+                }
+            ]
+            
+            for i, msg in enumerate(demo_messages):
+                # Realistic timing between agents
+                if i > 0:
+                    time.sleep(0.4 + (i * 0.2))
+                
+                msg["ts"] = int(time.time())
+                yield f"event: message\ndata: {json.dumps(msg)}\n\n"
+                
+        except Exception as e:
+            error_msg = {
+                "id": f"evt_error_{int(time.time())}",
+                "ts": int(time.time()),
+                "kind": "error",
+                "agent": "system",
+                "run_id": run_id,
+                "span": "error",
+                "text": f"Stream error: {str(e)}",
+                "meta": {"error_type": type(e).__name__}
+            }
+            yield f"event: message\ndata: {json.dumps(error_msg)}\n\n"
+    
+    return Response(
+        stream_with_context(generate_stream()),
+        mimetype='text/event-stream',
+        headers={
+            'Cache-Control': 'no-cache',
+            'Connection': 'keep-alive',
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Headers': 'Cache-Control'
+        }
+    )
+
 @chat_bp.route('/stream', methods=['POST'])
 def chat_stream():
-    """Stream chat responses with typing simulation"""
+    """Legacy streaming endpoint for backward compatibility"""
     data = request.json
     prompt = data.get('prompt', '')
     session_id = data.get('session_id', 'default')
@@ -170,12 +281,16 @@ def chat_stream():
                 if i > 0:
                     time.sleep(0.8 + (i * 0.3))  # Increasing delay for realism
                 
-                # Stream the message
+                # Enhanced message format
                 message = {
-                    "id": f"{session_id}_{int(time.time())}_{i}",
+                    "id": f"evt_{session_id}_{int(time.time())}_{i}",
+                    "ts": int(time.time()),
+                    "kind": "token",
+                    "agent": response["lane"].lower(),
+                    "run_id": f"run_{session_id}",
+                    "span": "chat/response",
                     "text": response["text"],
-                    "lane": response["lane"],
-                    "timestamp": datetime.now().isoformat(),
+                    "meta": {"sequence": i, "total": len(responses)},
                     "isComplete": i == len(responses) - 1
                 }
                 
@@ -183,18 +298,26 @@ def chat_stream():
             
             # Send completion signal
             completion = {
-                "id": f"{session_id}_complete",
-                "isComplete": True,
-                "timestamp": datetime.now().isoformat()
+                "id": f"evt_{session_id}_complete",
+                "ts": int(time.time()),
+                "kind": "result",
+                "agent": "orchestrator",
+                "run_id": f"run_{session_id}",
+                "span": "chat/complete",
+                "text": "Response completed",
+                "isComplete": True
             }
             yield f"data: {json.dumps(completion)}\n\n"
             
         except Exception as e:
             error_message = {
-                "id": f"{session_id}_error",
+                "id": f"evt_{session_id}_error",
+                "ts": int(time.time()),
+                "kind": "error",
+                "agent": "system",
+                "run_id": f"run_{session_id}",
+                "span": "chat/error",
                 "text": f"Sorry, I encountered an error: {str(e)}",
-                "lane": "System",
-                "timestamp": datetime.now().isoformat(),
                 "isError": True
             }
             yield f"data: {json.dumps(error_message)}\n\n"

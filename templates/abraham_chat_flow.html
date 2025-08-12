@@ -10,20 +10,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
-        /* Stacy House Theme: Dark Maroon + Soft Yellow */
+        /* Enhanced Stacy House Theme: Deep Maroon + Soft Yellow */
         :root {
-          --bg: #14090e;          /* deep, almost-black maroon */
-          --bg-2: #1c0f15;        /* card/secondary */
-          --bg-glass: rgba(28, 15, 21, 0.85);
-          --ink: #f3e7b6;         /* soft tooth-yellow */
-          --ink-dimmer: #c8bd8e;
+          --bg: #12090e;          /* near-black maroon (enhanced) */
+          --bg-2: #1a0e14;        /* card surface (enhanced) */
+          --bg-glass: rgba(18, 9, 14, 0.8);
+          --ink: #f3e7b6;         /* soft yellow (tooth) */
+          --ink-dimmer: #cfc397;  /* enhanced dimmer */
           --accent: #6e2833;      /* maroon highlight */
           --accent-hover: #82303e;
           --ring: #f3e7b61a;      /* focus halo */
           --radius: 14px;
           --radius-sm: 8px;
-          --shadow: 0 8px 24px rgba(0,0,0,.35);
-          --border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+          --shadow: 0 8px 24px rgba(0,0,0,.35);  /* enhanced shadow */
+          --border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
           --space-xs: 4px;
           --space-sm: 8px;
           --space-md: 16px;
@@ -38,13 +38,14 @@
         }
 
         html, body {
-          background: radial-gradient(1200px 1200px at 70% -20%, #221017 0%, var(--bg) 40%);
+          background: radial-gradient(1200px 900px at 70% -20%, #221017 0%, var(--bg) 40%);
           color: var(--ink);
           font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
           font-feature-settings: "ss01" on, "liga" on;
           line-height: 1.6;
           overflow-x: hidden;
           height: 100vh;
+          -webkit-font-smoothing: antialiased;
         }
 
         /* Layout Structure */
@@ -143,7 +144,11 @@
 
         .action-toggle:hover {
           border-color: var(--accent);
-          transform: translateY(-1px);
+          transform: translateY(-2px) scale(1.01);
+        }
+
+        .action-toggle:active {
+          transform: translateY(0) scale(0.995);
         }
 
         .action-toggle.open {
@@ -198,6 +203,11 @@
 
         .action-item:hover {
           background: color-mix(in oklab, var(--accent) 10%, transparent);
+          transform: translateY(-1px);
+        }
+
+        .action-item:active {
+          transform: translateY(0);
         }
 
         .action-item-title {
@@ -523,6 +533,8 @@
           const [isTyping, setIsTyping] = useState(false);
           const [isHealthy, setIsHealthy] = useState(true);
           const [dropdownOpen, setDropdownOpen] = useState(false);
+          const [activeFilter, setActiveFilter] = useState('all');
+          const [currentRunId, setCurrentRunId] = useState(null);
           const messagesRef = useRef(null);
           const inputRef = useRef(null);
           const dropdownRef = useRef(null);

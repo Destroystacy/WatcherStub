@@ -1,0 +1,210 @@
+Got it — here’s a clean, copy‑pasteable sign‑off to Replit with concrete asks, specs, and code nibbles so they can move fast on Zack’s build.
+
+⸻
+
+To: Replit team — Abraham mobile agent interface (live app review + upgrade brief)
+
+Context: This is a minimal mobile UI for “Abraham,” a self‑driving ops assistant. It has a persistent chat panel, a virtualized work log, and modular action cards. We want to keep it simple but add a distinct visual identity (deep maroon + soft yellow), smooth micro‑interactions, and better wiring for multi‑agent streaming.
+
+1) UI polish (low risk, quick wins)
+
+Theme tokens (drop‑in)
+
+:root{
+  --bg:#12090e;            /* near‑black maroon */
+  --bg-2:#1a0e14;          /* card surface */
+  --ink:#f3e7b6;           /* soft yellow (tooth) */
+  --ink-dim:#cfc397;
+  --accent:#6e2833;        /* maroon highlight */
+  --ring:#f3e7b61a;        /* focus halo */
+  --radius:14px;
+  --border:1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+  --shadow:0 8px 24px rgba(0,0,0,.35);
+}
+html,body{
+  background: radial-gradient(1200px 900px at 70% -20%, #221017 0%, var(--bg) 40%);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.card{
+  background: linear-gradient(180deg, color-mix(in oklab, var(--bg-2) 70%, black), var(--bg-2));
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+}
+input,textarea{
+  background:#0e070b; color:var(--ink); border:var(--border);
+  border-radius: calc(var(--radius) - 6px); outline:none;
+}
+input:focus,textarea:focus{ box-shadow:0 0 0 6px var(--ring); }
+.hr-hairline{
+  border:0; height:1px;
+  background: linear-gradient(90deg, transparent, var(--ink-dim), transparent);
+  opacity:.4;
+}
+
+Micro‑interactions
+
+.card.btn{ transition: transform .12s ease, box-shadow .12s ease; }
+.card.btn:where(:hover,:focus){ transform: translateY(-2px) scale(1.01); }
+.card.btn:active{ transform: translateY(0) scale(.995); }
+
+.badge{
+  font-size:.72rem; padding:.22rem .55rem; border-radius:999px;
+  background: color-mix(in oklab, var(--accent) 60%, black);
+  color:var(--ink); border:var(--border);
+}
+
+Action Dock (mobile, horizontal snap)
+
+.dock{ display:flex; gap:10px; overflow:auto; scroll-snap-type:x mandatory; padding:8px 12px; }
+.dock .card{ min-width:160px; scroll-snap-align:center; }
+.dock::-webkit-scrollbar{ display:none; }
+
+UX notes
+	•	Keep header ultra‑minimal with a 6px status dot (green=ready, amber=queue, red=error).
+	•	Persist chat input; float a compact “+” Speed Drawer button at bottom‑right (recent files, last endpoints).
+	•	Respect prefers-reduced-motion; keep lift/scroll effects off in that mode.
+
+2) Endpoint wiring (streaming + optimistic UI)
+
+Goal: Stream tokens for both chat and work‑log. Provide optimistic rows immediately, then hydrate with server data.
+
+Message schema (compact, future‑proof)
+
+{
+  "id":"evt_9f2",
+  "ts": 1723501213,
+  "kind":"token|status|result|error",
+  "agent":"planner|router|executor|verifier|grok|chatgpt",
+  "run_id":"run_83a",
+  "span":"plan/compile|tool/clickup|get/status",
+  "text":"partial token…",
+  "meta":{"latency_ms":42,"tool":"clickup"}
+}
+
+SSE routes (preferred quick win)
+	•	GET /api/stream?channel=chat|log&run_id=… — server‑sent events
+	•	POST /api/runs — start a run, returns {run_id}
+	•	POST /api/chat — enqueue a user message (returns {run_id})
+
+Flask SSE example (drop‑in)
+
+# server.py
+from flask import Flask, Response, request, jsonify
+import json, time
+
+app = Flask(__name__)
+
+@app.post("/api/runs")
+def start_run():
+    # create run_id, persist minimal run state
+    return jsonify({"run_id":"run_"+str(int(time.time()*1000))})
+
+@app.get("/api/stream")
+def stream():
+    channel = request.args.get("channel","chat")
+    def gen():
+        # demo stream; replace with queue/agent streams
+        yield "event: message\ndata: " + json.dumps({
+            "id":"evt_demo",
+            "ts":int(time.time()),
+            "kind":"status",
+            "agent":"planner",
+            "run_id":"run_demo",
+            "span":"plan/compile",
+            "text":"Planning…"
+        }) + "\n\n"
+        for i in range(5):
+            time.sleep(.25)
+            yield "event: message\ndata: " + json.dumps({
+              "id":f"evt_tok_{i}","ts":int(time.time()),
+              "kind":"token","agent":"planner","run_id":"run_demo",
+              "span":"plan/compile","text":"…token"+str(i)
+            }) + "\n\n"
+        yield "event: message\ndata: " + json.dumps({
+            "id":"evt_done","ts":int(time.time()),
+            "kind":"result","agent":"planner","run_id":"run_demo",
+            "span":"plan/compile","text":"Plan complete"
+        }) + "\n\n"
+    return Response(gen(), mimetype="text/event-stream")
+
+Client (vanilla)
+
+const es = new EventSource(`/api/stream?channel=chat`);
+es.addEventListener('message', (ev) => {
+  const msg = JSON.parse(ev.data);
+  renderStream(msg); // hydrate optimistic rows by run_id + span
+});
+
+// optimistic ghost row
+function queueGhost(run_id, label){
+  addLogRow({run_id, span:'queued', text: label, ghost:true});
+}
+
+Error ribbons
+	•	On 4xx/5xx, show a slim red ribbon over input: “Endpoint error 502 • Retry”.
+	•	Add “Retry last” button that resubmits last payload.
+
+3) Multi‑agent orchestration (clear lanes + guardrails)
+
+Visual lanes
+	•	Each message/log row carries a small lane badge: Planner ▸ Router ▸ Executor ▸ Verifier.
+	•	Tap a badge to filter the virtualized log to that lane.
+
+Run timeline
+	•	A thin progress rail at the top of the chat: Plan → Tools → Results → Checks.
+	•	Dots clickable to jump the log to that span.
+
+Concurrency guardrails
+	•	Orchestrator enforces max N active tool calls per agent (start with N=2).
+	•	Header shows “Active: 0/8” (global inflight). Queue displays “• queued” next to the card title.
+
+Cancel / Rerun
+	•	Long‑press a log group → POST /api/runs/{id}/cancel or “Rerun with fix” which resubmits last plan + delta.
+
+Minimal orchestrator sketch (Python)
+
+# orchestrator.py
+from collections import defaultdict, deque
+
+MAX_ACTIVE = {"planner":1,"router":1,"executor":2,"verifier":1}
+inflight = defaultdict(int)
+queues = defaultdict(deque)
+
+def enqueue(task):
+    role = task["agent"]
+    if inflight[role] < MAX_ACTIVE.get(role,1):
+        inflight[role]+=1
+        run(task)  # async
+    else:
+        queues[role].append(task)
+
+def on_task_done(task):
+    role = task["agent"]
+    inflight[role]-=1
+    if queues[role]:
+        enqueue(queues[role].popleft())
+
+4) Performance & a11y
+	•	Use a virtual list (~30 rows window) for the work log.
+	•	Lazy‑load icons; avoid layout thrash (reserve heights).
+	•	Touch targets ≥44px; color contrast ≥ 4.5:1 (soft yellow text + maroon bg passes with medium weight).
+	•	Respect prefers-reduced-motion.
+
+5) Acceptance criteria (what “done” looks like)
+	1.	Visual: Theme tokens live; hairline gradient rules; action cards lift on hover/tap; header status dot reflects backend health.
+	2.	Streaming: Chat + log render partial tokens via SSE; optimistic ghost rows replaced on first token.
+	3.	Lanes: Messages show lane badges; filter toggles the log by lane; timeline rail jumps to spans.
+	4.	Control: Cancel/Rerun available from a log group; errors produce a ribbon with a working “Retry last”.
+	5.	Perf: Log virtualization in place; 60fps interactions on a mid‑tier mobile device.
+
+⸻
+
+If you need us to match this to the current code structure, we can provide:
+	•	a theme.css drop‑in,
+	•	a tiny /api/stream Flask (or FastAPI) adapter,
+	•	and LogVirtualized / ActionDock / ChatInput components (React or Vanilla) wired to these endpoints.
+
+Thanks!
