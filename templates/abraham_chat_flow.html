@@ -318,7 +318,7 @@
         }
 
         .send-button {
-          background: var(--accent);
+          background: #1e3a8a;
           color: var(--ink);
           border: none;
           border-radius: calc(var(--radius) - 6px);
@@ -326,11 +326,14 @@
           cursor: pointer;
           transition: all 120ms ease;
           font-weight: 500;
-          min-width: 80px;
+          min-width: 56px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
 
         .send-button:hover {
-          background: var(--accent-hover);
+          background: #1e40af;
           transform: translateY(-1px);
         }
 
@@ -676,8 +679,9 @@
                 React.createElement('button', {
                   className: 'send-button',
                   onClick: handleSend,
-                  disabled: !input.trim() || isTyping
-                }, isTyping ? '...' : 'Send')
+                  disabled: !input.trim() || isTyping,
+                  title: 'Send message'
+                }, isTyping ? '⋯' : '→')
               )
             ),
 
