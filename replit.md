@@ -9,6 +9,7 @@ The system features an enterprise execution engine with circuit breakers, retrie
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Interface preference: Clean, user-friendly design with simplified navigation and mobile-responsive layout.
 
 ## System Architecture
 

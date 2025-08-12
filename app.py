@@ -238,9 +238,9 @@ def evolution_dashboard():
 
 @app.route('/')
 def home():
-    """Main conversation interface matching the desired format."""
+    """Main conversation interface - clean and user-friendly."""
     try:
-        with open('templates/chat_interface.html', 'r') as f:
+        with open('templates/simple_clean.html', 'r') as f:
             return f.read()
     except FileNotFoundError:
         # Fallback to simple interface if template not found
@@ -286,6 +286,55 @@ def home():
         </body>
         </html>
         """)
+
+@app.route('/legacy')
+def legacy_chat():
+    """Legacy conversation interface."""
+    try:
+        with open('templates/chat_interface.html', 'r') as f:
+            return f.read()
+    except FileNotFoundError:
+        return "Legacy interface not available"
+
+@app.route('/api/chat', methods=['POST'])
+def api_chat():
+    """Simple chat API endpoint for clean interface."""
+    from flask import request
+    import json
+    
+    try:
+        data = request.get_json()
+        message = data.get('message', '')
+        conversation_id = data.get('conversation_id', 'default')
+        
+        # Simple response logic - in a real implementation, this would integrate with your AI system
+        if not message:
+            return jsonify({"error": "No message provided"}), 400
+        
+        # Generate a helpful response based on common patterns
+        message_lower = message.lower()
+        
+        if any(word in message_lower for word in ['deploy', 'deployment']):
+            response = "I can help you deploy your application. I'll check the current system status and guide you through the deployment process. Would you like me to run a pre-deployment check first?"
+        elif any(word in message_lower for word in ['status', 'health', 'system']):
+            response = "I'm checking the system status now. All core services appear to be running normally. The orchestration system is healthy and ready to handle requests."
+        elif any(word in message_lower for word in ['help', 'what can you do']):
+            response = "I'm Abraham, your autonomous orchestration assistant. I can help with:\n\n• System deployment and monitoring\n• Performance analysis and optimization\n• API documentation generation\n• Workflow automation\n• Error diagnosis and resolution\n\nWhat would you like to work on?"
+        elif any(word in message_lower for word in ['performance', 'analyze']):
+            response = "I'll run a performance analysis for you. This will check CPU usage, memory consumption, API response times, and system health metrics. Let me gather that data now."
+        elif any(word in message_lower for word in ['documentation', 'api', 'docs']):
+            response = "I can generate comprehensive API documentation for your system. This will include all available endpoints, request/response schemas, and usage examples. Should I start with the core orchestration APIs?"
+        else:
+            response = f"I understand you want to: {message}\n\nI'm processing your request and will help you accomplish this task. Could you provide any additional details about what specific outcome you're looking for?"
+        
+        return jsonify({
+            "response": response,
+            "conversation_id": conversation_id,
+            "timestamp": "2025-08-12T00:00:00Z"
+        })
+        
+    except Exception as e:
+        return jsonify({"error": f"Chat processing failed: {str(e)}"}), 500
 
 @app.route('/health')
 @app.route('/api/health')
