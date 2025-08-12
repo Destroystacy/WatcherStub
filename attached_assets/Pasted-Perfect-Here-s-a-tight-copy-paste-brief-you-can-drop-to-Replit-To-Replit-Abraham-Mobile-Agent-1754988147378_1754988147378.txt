@@ -1,0 +1,141 @@
+Perfect. Here’s a tight, copy‑paste brief you can drop to Replit.
+
+To: Replit — Abraham Mobile Agent Interface
+
+Goal: Ship the next increment that makes the app feel operational: real API wiring, run details, skeleton states, and safe error handling.
+
+Scope (this milestone)
+	1.	Skeleton + Empty States
+
+	•	Replace all “Loading…” with skeleton rows (Executions, Logs, Agents).
+	•	Show friendly empty states with a CTA (“Trigger Execution to create your first run.”).
+
+	2.	Health & Data Wiring
+
+	•	Poll GET /healthz every 3s (exponential backoff on errors up to 30s).
+	•	Fetch:
+	•	GET /agents
+	•	GET /runs?limit=20
+	•	GET /logs?run_id=<id> (lazy-load when a run row is opened)
+
+	3.	Trigger Execution (Optimistic UI)
+
+	•	POST /runs (body: {prompt?: string, agent_id?: string}).
+	•	Immediately inject a “pending” row (status = QUEUED) with a spinner; reconcile when server responds with run_id.
+
+	4.	Run Details Drawer
+
+	•	Slide-over drawer per run with:
+	•	step timeline (plan/tool/call with timestamps + latency)
+	•	inputs/outputs (truncated with “View full”)
+	•	memory/context (doc ids, spec hash)
+	•	links: Checkpoint, Report
+	•	Endpoints:
+	•	GET /runs/<run_id>
+	•	GET /runs/<run_id>/steps
+	•	POST /runs/<run_id>/checkpoint
+	•	GET /reports/<run_id>
+
+	5.	Theme Tokens + Cards
+
+	•	Introduce design tokens and rounded cards:
+	•	--bg:#2a0f14; --card:#321219; --text:#f3e7c5; --accent:#a24a5a; --radius:14px
+	•	Apply to container, headers, buttons, and card components.
+
+	6.	Error Surfaces
+
+	•	Toasts for network/API errors + inline row banners (e.g., “/agents 502—retrying…” + [Retry]).
+	•	Automatic retry with backoff; manual retry button always available.
+
+	7.	Mobile/Desktop Toggle
+
+	•	Persist in localStorage (ui.mode = 'mobile'|'desktop'); default by viewport.
+
+	8.	Accessibility/Contrast
+
+	•	Ensure ≥ 4.5:1 contrast. If needed, use #efe6c9 for text on deepest maroon.
+
+⸻
+
+Minimal Contracts (frontend can build against these today)
+
+Health
+
+GET /healthz
+→ 200 { "ok": true, "version": "0.2.1", "uptime_s": 1234 }
+
+Agents + Capabilities
+
+GET /agents
+→ 200 [{ "id":"kernel_a","name":"Kernel A","caps":["RAG","Slack","PO-Parse"] }]
+
+Runs (list/create/read)
+
+GET /runs?limit=20
+→ 200 [{ "run_id":"r_1742","agent_id":"kernel_a","status":"SUCCESS","ts":"2025-08-12T08:07:02Z" }]
+
+POST /runs
+{ "prompt":"Index POs", "agent_id":"kernel_a" }
+→ 202 { "run_id":"r_1743","status":"QUEUED" }
+
+GET /runs/r_1743
+→ 200 { "run_id":"r_1743","status":"STEP","progress":0.3,"checkpoint_id":null }
+
+Steps + Logs
+
+GET /runs/r_1743/steps
+→ 200 [{ "idx":1,"kind":"plan","name":"outline","ok":true,"latency_ms":120 }]
+
+GET /logs?run_id=r_1743&offset=0
+→ 200 { "lines":["[08:07:01] Planning…","[08:07:02] Fetching POs…"], "next_offset":2 }
+
+Checkpoint + Report
+
+POST /runs/r_1743/checkpoint → 201 { "checkpoint_id":"c_0093" }
+GET  /reports/r_1743         → 200 { "url":"/reports/r_1743.html" }
+
+
+⸻
+
+File/Component Targets
+	•	src/theme/tokens.css — CSS vars above
+	•	src/components/Card.tsx — shared rounded card wrapper
+	•	src/components/SkeletonRow.tsx — table/list skeleton row
+	•	src/components/Toast.tsx — lightweight toast queue
+	•	src/modules/api.ts — typed fetch with retry/backoff
+	•	src/features/runs/RunList.tsx — list + optimistic insert
+	•	src/features/runs/RunDrawer.tsx — details/steps/logs/links
+	•	src/features/agents/AgentList.tsx — chips for capabilities
+	•	src/state/ui.ts — mobile/desktop toggle, persisted
+
+⸻
+
+Acceptance Criteria (demoable in 5 minutes)
+	•	On load: skeletons show, then real data populates; if API down, toasts + inline retry.
+	•	Press Trigger Execution: a new row appears instantly as QUEUED; updates live.
+	•	Clicking a run opens the Run Details drawer with steps timeline and logs (lazy-fetched).
+	•	Checkpoint button returns an id and updates the run row with the snapshot id.
+	•	UI uses maroon/soft‑yellow tokens; rounded cards; readable contrast on mobile.
+
+⸻
+
+Test Commands (for mock server)
+
+# optional: start mock API for local dev
+npm run mock:api
+# start app
+npm run dev
+# open e2e smoke (Playwright)
+npm run test:e2e
+
+
+⸻
+
+Stretch (if time allows)
+	•	SSE/WebSocket stream for /logs with fallback to polling.
+	•	“Export Run” (JSON) button in drawer.
+	•	Basic IssueOps hook: POST /ops/rollback?r=<run_id> → toast + banner.
+
+⸻
+
+If anything in the contracts differs from your backend, Replit can shim with a small mock in mock/server.ts so the UI ships now and backend can catch up later.

@@ -1,0 +1,99 @@
+/* Abraham Mobile Agent Theme Tokens */
+:root {
+  /* Core Colors */
+  --bg: #2a0f14;
+  --card: #321219;
+  --text: #f3e7c5;
+  --text-secondary: #d4c2a1;
+  --text-muted: #a08875;
+  --accent: #a24a5a;
+  --accent-hover: #8d3e4a;
+  --accent-light: rgba(162, 74, 90, 0.1);
+  
+  /* Status Colors */
+  --success: #4a8860;
+  --warning: #d4a052;
+  --error: #c65d5d;
+  --pending: #7e6b8f;
+  
+  /* UI Elements */
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --border: rgba(243, 231, 197, 0.1);
+  --border-strong: rgba(243, 231, 197, 0.2);
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+  
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  
+  /* Typography */
+  --font-mono: 'JetBrains Mono', 'SF Mono', Monaco, monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  
+  /* Z-Index Scale */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-toast: 1080;
+}
+
+/* Dark mode optimizations */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #efe6c9; /* Higher contrast for accessibility */
+  }
+}
+
+/* Mobile overrides */
+@media (max-width: 768px) {
+  :root {
+    --space-md: 12px;
+    --space-lg: 20px;
+    --space-xl: 28px;
+    --radius: 12px;
+  }
+}
+
+/* Accessibility contrast check */
+@media (prefers-contrast: high) {
+  :root {
+    --text: #efe6c9;
+    --border: rgba(243, 231, 197, 0.3);
+    --border-strong: rgba(243, 231, 197, 0.5);
+  }
+}
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}

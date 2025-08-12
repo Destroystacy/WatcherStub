@@ -1,0 +1,99 @@
+Got it — I’ll restate the full review so you can send it to Replit as clear build instructions.
+
+⸻
+
+To: Replit — Abraham Mobile Agent Interface Next Build
+
+Goal: Upgrade from static preview to a functional, API-wired mobile agent workspace with clean UI polish, live run data, and basic multi-agent orchestration.
+
+⸻
+
+1. UI Polish
+	•	Card layout → Wrap the four primary actions into rounded “cards” with header + description. Add ~16–20px vertical spacing between sections.
+	•	Theme tokens → Use CSS variables for palette:
+
+--bg:#2a0f14;
+--card:#321219;
+--text:#efe6c9; /* softer than pure yellow for contrast */
+--accent:#a24a5a;
+--radius:14px;
+
+
+	•	Buttons → On mobile, primary action = full width. Secondary actions = outline style.
+	•	Skeletons/Empty states → Replace “Loading…” with skeleton rows for logs/executions. If empty, show CTA: “No runs yet — try Deploy.”
+	•	Accessibility → Ensure ≥ 4.5:1 contrast. Add aria-live="polite" to assistant responses.
+
+⸻
+
+2. API Endpoint Wiring
+
+Implement optimistic UI for all actions and lazy-load details.
+
+Health
+
+GET /healthz
+→ 200 { "ok": true, "version": "0.2.1", "uptime_s": 1234 }
+
+Agents
+
+GET /agents
+→ 200 [{ "id":"kernel_a","name":"Kernel A","caps":["RAG","Slack","PO-Parse"] }]
+
+Runs
+
+GET /runs?limit=20
+→ 200 [{ "run_id":"r_1001","agent_id":"ui_agent","status":"SUCCESS","ts":"2025-08-12T08:07:02Z" }]
+
+POST /runs
+{ "action":"deploy","agent_id":"ui_agent" }
+→ 202 { "run_id":"r_1002","status":"QUEUED" }
+
+Steps + Logs
+
+GET /runs/r_1002/steps
+→ 200 [{ "idx":1,"kind":"plan","name":"outline","ok":true,"latency_ms":118 }]
+
+GET /logs?run_id=r_1002&offset=0
+→ 200 { "lines":["[08:07] Planning…"], "next_offset":1 }
+
+Checkpoint + Report
+
+POST /runs/r_1002/checkpoint → 201 { "checkpoint_id":"c_0093" }
+GET  /reports/r_1002         → 200 { "url":"/reports/r_1002.html" }
+
+Front-end wiring tasks
+	•	Poll /healthz every 3–5s (exponential backoff).
+	•	POST /runs on button press; insert pending row instantly with QUEUED status.
+	•	Lazy-fetch /steps + /logs when opening a run detail view.
+
+⸻
+
+3. Multi-Agent Orchestration UI
+	•	Event model → Use standardized run events:
+
+{
+  "run_id":"r_1002",
+  "agent_id":"kernel_a",
+  "status":"STEP",
+  "step":{"kind":"tool","name":"po_index","ok":true},
+  "latency_ms":412,
+  "ts":"2025-08-12T08:09:32Z",
+  "links":{"report":"/reports/r_1002","checkpoint":"/chk/c_0093"}
+}
+
+
+	•	Agent registry → Render /agents as chips with capability tags; grey-out unavailable caps. Clicking a cap pre-fills the chat input.
+	•	Handoff visualization → If agent_id changes between events, show a slim connector (“Kernel A → UI Agent”).
+
+⸻
+
+4. Acceptance Criteria
+	1.	On load: skeletons → data; API errors = toast + inline retry banner.
+	2.	Pressing a primary action triggers POST /runs → new QUEUED run instantly.
+	3.	Clicking a run opens a Run Details Drawer with steps timeline, logs, context, and checkpoint/report buttons.
+	4.	Theme matches maroon/soft-yellow tokens with rounded cards, mobile-first spacing.
+
+⸻
+
+If you want, I can also turn this into a Replit project ticket checklist so they can track progress item-by-item.
+Do you want me to make that next?

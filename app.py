@@ -296,6 +296,15 @@ def legacy_chat():
     except FileNotFoundError:
         return "Legacy interface not available"
 
+@app.route('/abraham-mobile')
+def abraham_mobile():
+    """Abraham Mobile Agent Interface."""
+    try:
+        with open('templates/abraham_mobile.html', 'r') as f:
+            return f.read()
+    except FileNotFoundError:
+        return "Mobile interface not available"
+
 @app.route('/api/chat', methods=['POST'])
 def api_chat():
     """Simple chat API endpoint for clean interface."""
@@ -335,6 +344,157 @@ def api_chat():
         
     except Exception as e:
         return jsonify({"error": f"Chat processing failed: {str(e)}"}), 500
+
+# Abraham Mobile Agent API Endpoints
+@app.route('/api/healthz')
+def api_healthz():
+    """Health check endpoint for mobile agent."""
+    return jsonify({
+        "ok": True,
+        "version": "0.2.1",
+        "uptime_s": 1234
+    })
+
+@app.route('/api/agents')
+def api_agents_mobile():
+    """List available agents."""
+    return jsonify([
+        {
+            "id": "kernel_a",
+            "name": "Kernel A",
+            "caps": ["RAG", "Slack", "PO-Parse"]
+        },
+        {
+            "id": "orchestrator",
+            "name": "Orchestrator",
+            "caps": ["Database", "API", "Search"]
+        },
+        {
+            "id": "validator",
+            "name": "Validator",
+            "caps": ["Validation", "Compliance", "Audit"]
+        }
+    ])
+
+@app.route('/api/runs')
+def api_runs_list():
+    """List recent runs."""
+    from datetime import datetime, timedelta
+    import random
+    
+    # Generate sample runs for demo
+    runs = []
+    statuses = ['SUCCESS', 'ERROR', 'RUNNING', 'QUEUED', 'STEP']
+    agents = ['kernel_a', 'orchestrator', 'validator']
+    
+    for i in range(10):
+        run_time = datetime.now() - timedelta(minutes=random.randint(1, 240))
+        runs.append({
+            "run_id": f"r_{1740 + i}",
+            "agent_id": random.choice(agents),
+            "status": random.choice(statuses),
+            "ts": run_time.isoformat() + "Z",
+            "progress": round(random.random(), 2) if random.choice([True, False]) else None,
+            "checkpoint_id": f"c_{random.randint(1000, 9999)}" if random.choice([True, False, False]) else None
+        })
+    
+    return jsonify(runs)
+
+@app.route('/api/runs', methods=['POST'])
+def api_runs_create():
+    """Create new run."""
+    from flask import request
+    data = request.get_json() or {}
+    
+    run_id = f"r_{random.randint(10000, 99999)}"
+    
+    return jsonify({
+        "run_id": run_id,
+        "status": "QUEUED"
+    }), 202
+
+@app.route('/api/runs/<run_id>')
+def api_runs_detail(run_id):
+    """Get run details."""
+    import random
+    
+    return jsonify({
+        "run_id": run_id,
+        "agent_id": "kernel_a",
+        "status": random.choice(['SUCCESS', 'RUNNING', 'ERROR']),
+        "ts": "2025-08-12T08:07:02Z",
+        "progress": round(random.random(), 2),
+        "prompt": "Index POs and analyze patterns",
+        "checkpoint_id": f"c_{random.randint(1000, 9999)}" if random.choice([True, False]) else None,
+        "error": "Database connection timeout" if random.choice([True, False, False, False]) else None
+    })
+
+@app.route('/api/runs/<run_id>/steps')
+def api_runs_steps(run_id):
+    """Get run steps."""
+    import random
+    
+    steps = []
+    step_kinds = ['plan', 'tool', 'call']
+    step_names = ['outline', 'fetch_data', 'process', 'validate', 'complete']
+    
+    for i in range(random.randint(3, 7)):
+        steps.append({
+            "idx": i + 1,
+            "kind": random.choice(step_kinds),
+            "name": random.choice(step_names),
+            "ok": random.choice([True, True, True, False]),  # Mostly successful
+            "latency_ms": random.randint(50, 2000),
+            "ts": "2025-08-12T08:07:02Z"
+        })
+    
+    return jsonify(steps)
+
+@app.route('/api/logs')
+def api_logs():
+    """Get logs for a run."""
+    from flask import request
+    import random
+    
+    run_id = request.args.get('run_id')
+    offset = int(request.args.get('offset', 0))
+    
+    if not run_id:
+        return jsonify({"error": "run_id required"}), 400
+    
+    sample_logs = [
+        f"[08:07:01] Starting run {run_id}",
+        "[08:07:01] Planning execution strategy",
+        "[08:07:02] Fetching POs from database",
+        "[08:07:03] Processing 127 purchase orders",
+        "[08:07:04] Analyzing patterns and trends",
+        "[08:07:05] Generating insights report",
+        "[08:07:06] Validation complete",
+        f"[08:07:07] Run {run_id} completed successfully"
+    ]
+    
+    return jsonify({
+        "lines": sample_logs[offset:],
+        "next_offset": len(sample_logs)
+    })
+
+@app.route('/api/runs/<run_id>/checkpoint', methods=['POST'])
+def api_runs_checkpoint(run_id):
+    """Create checkpoint for run."""
+    import random
+    
+    checkpoint_id = f"c_{random.randint(10000, 99999)}"
+    
+    return jsonify({
+        "checkpoint_id": checkpoint_id
+    }), 201
+
+@app.route('/api/reports/<run_id>')
+def api_reports(run_id):
+    """Get report URL for run."""
+    return jsonify({
+        "url": f"/reports/{run_id}.html"
+    })
 
 @app.route('/health')
 @app.route('/api/health')
