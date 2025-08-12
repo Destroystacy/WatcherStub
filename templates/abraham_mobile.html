@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Abraham Mobile Agent</title>
     <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
@@ -93,6 +93,51 @@
         @keyframes quantumFloat {
           0%, 100% { transform: translateY(0px); }
           50% { transform: translateY(-2px); }
+        }
+
+        @keyframes shimmer {
+          0% { background-position: 200% 0; }
+          100% { background-position: -200% 0; }
+        }
+
+        /* iPhone Keyboard Optimization */
+        .keyboard-aware {
+          transition: height 0.3s ease, padding 0.3s ease;
+        }
+
+        .chat-input-container {
+          position: sticky;
+          bottom: 0;
+          background: var(--bg-glass);
+          backdrop-filter: blur(20px);
+          border-top: 1px solid var(--accent);
+          padding: var(--space-md);
+          padding-bottom: max(var(--space-md), env(safe-area-inset-bottom));
+          z-index: 1000;
+        }
+
+        .chat-input {
+          width: 100%;
+          background: rgba(26, 26, 26, 0.9);
+          border: 1px solid var(--accent);
+          border-radius: var(--radius);
+          padding: 12px 16px;
+          color: var(--text);
+          font-family: 'Fira Code', monospace;
+          font-size: 14px;
+          outline: none;
+          transition: all 0.3s ease;
+          will-change: transform;
+        }
+
+        .chat-input:focus {
+          border-color: var(--accent-hover);
+          box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        /* Safe Area Support for iPhone */
+        .safe-area-padding {
+          padding-bottom: env(safe-area-inset-bottom, 0);
         }
 
         /* Component styles with holographic effects */
@@ -877,6 +922,29 @@
               return window.innerWidth < 768 ? 'mobile' : 'desktop';
             }
           });
+          
+          // iPhone keyboard optimization
+          useEffect(() => {
+            if (window.visualViewport) {
+              const handleKeyboard = () => {
+                const chatContainer = document.querySelector('.chat-container');
+                const mainContent = document.querySelector('.main-content');
+                if (chatContainer && mainContent) {
+                  const keyboardHeight = window.innerHeight - window.visualViewport.height;
+                  if (keyboardHeight > 100) { // Keyboard is visible
+                    chatContainer.style.height = `${window.visualViewport.height - 200}px`;
+                    mainContent.style.paddingBottom = '0px';
+                  } else { // Keyboard is hidden
+                    chatContainer.style.height = '400px';
+                    mainContent.style.paddingBottom = 'env(safe-area-inset-bottom, 20px)';
+                  }
+                }
+              };
+              
+              window.visualViewport.addEventListener('resize', handleKeyboard);
+              return () => window.visualViewport.removeEventListener('resize', handleKeyboard);
+            }
+          }, []);
 
           useEffect(() => {
             try {
@@ -901,6 +969,11 @@
 
           const handleQuickAction = async (action) => {
             try {
+              // Add haptic feedback for mobile
+              if (navigator.vibrate) {
+                navigator.vibrate(50);
+              }
+              
               const response = await api.post('/api/runs', {
                 action: action,
                 agent_id: 'ui_agent'
