@@ -589,6 +589,58 @@
             background: var(--accent-hover);
           }
         }
+
+        /* Work Log Panel Styles */
+        .work-log-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(14, 7, 10, 0.95); backdrop-filter: blur(10px); z-index: 1000;
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        .work-log-container {
+            background: var(--card-bg); border-radius: 14px; max-width: 800px; max-height: 80vh;
+            width: 100%; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px);
+        }
+        .work-log-header {
+            display: flex; align-items: center; justify-content: space-between; padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.05);
+        }
+        .work-log-header h3 { margin: 0; color: var(--text); font-size: 18px; font-weight: 600; }
+        .close-log {
+            background: rgba(255, 255, 255, 0.1); border: none; color: var(--text); width: 32px; height: 32px;
+            border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .close-log:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.1); }
+        .work-log-content { max-height: 60vh; overflow-y: auto; padding: 16px 24px; }
+        .log-entry {
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.05); transition: all 0.2s ease;
+        }
+        .log-entry:hover { border-color: var(--accent); transform: translateY(-1px); }
+        .log-entry.success { border-left: 4px solid #4ade80; }
+        .log-entry.warning { border-left: 4px solid #facc15; }
+        .log-entry.error { border-left: 4px solid #ef4444; }
+        .entry-header { display: flex; align-items: flex-start; gap: 12px; padding: 16px; }
+        .entry-icon { font-size: 18px; width: 24px; text-align: center; flex-shrink: 0; margin-top: 2px; }
+        .entry-main { flex: 1; min-width: 0; }
+        .entry-title { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .action-type { font-weight: 600; color: var(--text); text-transform: capitalize; }
+        .status-badge {
+            padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; text-transform: uppercase;
+        }
+        .status-badge.status-success { background: rgba(74, 222, 128, 0.2); color: #4ade80; }
+        .status-badge.status-warning { background: rgba(250, 204, 21, 0.2); color: #facc15; }
+        .status-badge.status-error { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .entry-meta {
+            display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+            font-size: 13px; color: var(--text-secondary);
+        }
+        .agent-tag {
+            background: rgba(255, 255, 255, 0.1); padding: 2px 6px; border-radius: 6px; font-weight: 500;
+        }
+        .timestamp { color: var(--text-muted); }
+        .payload-summary { color: var(--text-secondary); font-size: 14px; line-height: 1.4; }
+        .empty-log { text-align: center; color: var(--text-muted); padding: 40px 20px; font-style: italic; }
     </style>
 </head>
 <body>
@@ -958,13 +1010,85 @@
               )
             ),
 
-            // Sidebar Toggle
+            // Sidebar Toggle - Work Log Panel
             React.createElement('button', {
               className: 'sidebar-toggle',
-              onClick: () => console.log('Toggle sidebar'), // TODO: Implement sidebar
-              title: 'Open Dashboard'
-            }, '☰')
+              onClick: () => {
+                // Simple toggle for work log visibility
+                const logPanel = document.querySelector('.work-log-overlay');
+                if (logPanel) {
+                  logPanel.remove();
+                } else {
+                  showWorkLog();
+                }
+              },
+              title: 'Toggle Work Log'
+            }, '📋')
           );
+        };
+
+        // Work Log Panel functionality
+        window.showWorkLog = async function() {
+          try {
+            const response = await fetch('/api/log');
+            const logData = await response.json();
+            
+            const overlay = document.createElement('div');
+            overlay.className = 'work-log-overlay';
+            overlay.innerHTML = `
+              <div class="work-log-container">
+                <div class="work-log-header">
+                  <h3>📋 Virtualized Work Log</h3>
+                  <button class="close-log" onclick="this.closest('.work-log-overlay').remove()">✕</button>
+                </div>
+                <div class="work-log-content" id="work-log-entries">Loading...</div>
+              </div>
+            `;
+            
+            document.body.appendChild(overlay);
+            
+            const entriesContainer = document.getElementById('work-log-entries');
+            if (logData.entries && logData.entries.length > 0) {
+              entriesContainer.innerHTML = logData.entries.map(entry => `
+                <div class="log-entry ${entry.status}">
+                  <div class="entry-header">
+                    <span class="entry-icon">${getActionIcon(entry.action_type)}</span>
+                    <div class="entry-main">
+                      <div class="entry-title">
+                        <span class="action-type">${entry.action_type}</span>
+                        <span class="status-badge status-${entry.status}">${entry.status}</span>
+                      </div>
+                      <div class="entry-meta">
+                        <span class="agent-tag">${entry.agent_id}</span>
+                        <span class="timestamp">${formatTimestamp(entry.timestamp)}</span>
+                      </div>
+                      <div class="payload-summary">${entry.payload_summary || ''}</div>
+                    </div>
+                  </div>
+                </div>
+              `).join('');
+            } else {
+              entriesContainer.innerHTML = '<div class="empty-log">No log entries available</div>';
+            }
+          } catch (error) {
+            console.error('Failed to load work log:', error);
+          }
+        };
+
+        window.getActionIcon = function(actionType) {
+          const icons = {
+            rollback: '↶', deploy: '🚀', validate: '✓',
+            patch: '🔧', handoff: '🤝', sync: '🔄'
+          };
+          return icons[actionType] || '▸';
+        };
+
+        window.formatTimestamp = function(timestamp) {
+          const date = new Date(timestamp);
+          const diffMins = Math.floor((new Date() - date) / 60000);
+          if (diffMins < 1) return 'now';
+          if (diffMins < 60) return `${diffMins}m ago`;
+          return date.toLocaleDateString();
         };
 
         // Render the application
