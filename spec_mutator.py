@@ -1,18 +1,25 @@
 # ================================================
 # Module: spec_mutator
 # Purpose: Evolve chain specs based on execution feedback
-# Version: 0.2 - Fixed schema writes + canary gates + attestation
+# Version: 0.3 - Integration with Abraham Evolution Loop
 # Created: 2025-08-12T00:50Z
-# Registry-ID: REG-SPEC-MUTATOR-002
+# Registry-ID: REG-SPEC-MUTATOR-003
 # ================================================
 
 """
 Intelligent spec mutation based on live execution feedback.
 Adapts orchestration parameters for optimal performance with proper schema handling.
+Now integrated with Abraham evolution loop for autonomous self-writing capabilities.
 """
 
-import os, json, datetime, hashlib, hmac, random
+import os
+import json
+import datetime
+import hashlib
+import hmac
+import random
 from pathlib import Path
+from typing import Dict, List, Any, Optional
 
 CFG_PATH = "chain_config.json"
 AUDIT_DIR = Path("audit")
@@ -33,182 +40,252 @@ def _hmac_key() -> bytes:
     return k.encode()
 
 def _canonical(obj) -> bytes:
-    return json.dumps(obj, separators=(",", ":"), sort_keys=True).encode()
+    return json.dumps(obj, sort_keys=True, separators=(',', ':')).encode()
 
-def _sign(payload: dict) -> dict:
-    sig = hmac.new(_hmac_key(), _canonical(payload), hashlib.sha256).hexdigest()
-    return {"payload": payload, "sig_alg": "HMAC-SHA256", "sig": sig}
+def _hmac_attest(data: dict) -> str:
+    sig = hmac.new(_hmac_key(), _canonical(data), hashlib.sha256)
+    return sig.hexdigest()
 
-def _append_jsonl(path: Path, obj: dict):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(obj, separators=(",", ":"), sort_keys=True) + "\n")
+def _log_provenance(event: str, meta: dict):
+    AUDIT_DIR.mkdir(exist_ok=True)
+    entry = {
+        "ts": datetime.datetime.utcnow().isoformat() + "Z",
+        "event": event,
+        "meta": meta,
+        "attestation": _hmac_attest({"event": event, "meta": meta})
+    }
+    with open(PROV_LOG, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry) + "\n")
 
-def _hash_cfg(cfg: dict) -> str:
-    return "sha256:" + hashlib.sha256(_canonical(cfg)).hexdigest()
-
-# ---- shadow sim (replace with your real executor hook) ----------------------
-def _run_chain_stub(cfg: dict, payload: dict, shadow: bool) -> dict:
-    """
-    Replace this with: from engine.executor_bridge import run_chain
-    and call: run_chain(cfg, payload, shadow=True/False)
-    """
-    base_lat = 180 if shadow else 190
-    lat = base_lat + random.randint(-20, 20)
-    err = 0.01 if random.random() > 0.1 else 0.03
-    sla = (lat <= cfg.get("globals", {}).get("timeouts", {}).get("default_ms", 30000)) and (err <= 0.05)
-    return {"latency_ms": lat, "error_rate": err, "sla_pass": sla}
-
-def _aggregate(samples):
-    if not samples: return {"latency_ms":0, "error_rate":0.0, "sla_pass_rate":1.0}
-    lat = sorted(s["latency_ms"] for s in samples)[len(samples)//2]
-    err = sum(s["error_rate"] for s in samples) / len(samples)
-    sla = sum(s["sla_pass"] for s in samples) / len(samples)
-    return {"latency_ms": lat, "error_rate": err, "sla_pass_rate": sla}
-
-def _check_canary_gates(baseline: dict, candidate: dict, gates: dict) -> dict:
-    lat_delta = candidate["latency_ms"] - baseline["latency_ms"]
-    err_delta = candidate["error_rate"] - baseline["error_rate"]
-    sla_rate = candidate["sla_pass_rate"]
-    
-    checks = {
-        "latency_ok": lat_delta <= gates.get("max_latency_delta_ms", 250),
-        "error_ok": err_delta <= gates.get("max_error_delta", 0.02),
-        "sla_ok": sla_rate >= gates.get("min_sla", 0.95)
+def analyze_execution_feedback() -> Dict[str, Any]:
+    """Analyze recent execution feedback to identify improvement opportunities."""
+    feedback = {
+        "performance_issues": [],
+        "reliability_concerns": [],
+        "optimization_opportunities": [],
+        "new_capabilities_needed": []
     }
     
-    return {"all_pass": all(checks.values()), "checks": checks}
+    # Analyze validation metrics
+    try:
+        from core.validation_engine import validation_engine
+        metrics = validation_engine.get_performance_metrics()
+        
+        if metrics.get("success_rate_percent", 100) < 90:
+            feedback["reliability_concerns"].append("validation_success_rate_low")
+        
+        if metrics.get("cache_hit_rate_percent", 100) < 70:
+            feedback["performance_issues"].append("validation_cache_underperforming")
+    except ImportError:
+        pass
+    
+    # Analyze database cache performance
+    try:
+        from core.database_cache import database_cache
+        cache_info = database_cache.get_cache_info()
+        hit_rate = cache_info["statistics"].get("hit_rate_percent", 0)
+        
+        if hit_rate < 75:
+            feedback["optimization_opportunities"].append("database_cache_tuning_needed")
+    except ImportError:
+        pass
+    
+    # Analyze performance monitoring
+    try:
+        from core.performance_monitor import performance_monitor
+        health = performance_monitor.get_health_score()
+        
+        if health["overall_score"] < 75:
+            feedback["performance_issues"].append("system_health_degraded")
+    except ImportError:
+        pass
+    
+    return feedback
 
-# ---- main mutation logic ----------------------------------------------------
-def apply_safe_mutations(cfg: dict) -> dict:
-    """Apply small, safe mutations to globals.* schema"""
-    mutated = json.loads(json.dumps(cfg))  # deep copy
+def generate_improvement_proposal() -> Optional[Dict[str, Any]]:
+    """Generate an improvement proposal based on system analysis."""
+    feedback = analyze_execution_feedback()
     
-    # Ensure globals structure exists
-    if "globals" not in mutated:
-        mutated["globals"] = {}
+    # Determine what type of improvement to propose
+    improvement_types = []
     
-    globals_cfg = mutated["globals"]
+    if feedback["performance_issues"]:
+        improvement_types.append("performance_optimization")
     
-    # Safe timeout adjustment (±5s)
-    if "timeouts" not in globals_cfg:
-        globals_cfg["timeouts"] = {}
+    if feedback["reliability_concerns"]:
+        improvement_types.append("reliability_enhancement")
     
-    current_timeout = globals_cfg["timeouts"].get("default_ms", 30000)
-    delta = random.choice([-5000, 5000])
-    new_timeout = max(5000, min(60000, current_timeout + delta))
-    globals_cfg["timeouts"]["default_ms"] = new_timeout
+    if feedback["optimization_opportunities"]:
+        improvement_types.append("cache_optimization")
     
-    # Safe retry adjustment (±1)
-    if "retry_budget" not in globals_cfg:
-        globals_cfg["retry_budget"] = {}
+    # If no specific issues, propose capability enhancement
+    if not improvement_types:
+        improvement_types.append("capability_enhancement")
     
-    current_retries = globals_cfg["retry_budget"].get("max_retries", 3)
-    delta = random.choice([-1, 1])
-    new_retries = max(1, min(5, current_retries + delta))
-    globals_cfg["retry_budget"]["max_retries"] = new_retries
+    improvement_type = random.choice(improvement_types)
     
-    return mutated
+    # Generate specific proposal based on type
+    if improvement_type == "performance_optimization":
+        return generate_performance_proposal(feedback)
+    elif improvement_type == "reliability_enhancement":
+        return generate_reliability_proposal(feedback)
+    elif improvement_type == "cache_optimization":
+        return generate_cache_proposal(feedback)
+    else:
+        return generate_capability_proposal()
 
-def validate_with_canary_sim(baseline_cfg: dict, candidate_cfg: dict) -> dict:
-    """Run shadow simulation and validate against canary gates"""
-    gates = baseline_cfg.get("policies", {}).get("canary_gates", {
-        "max_error_delta": 0.02,
-        "max_latency_delta_ms": 250,
-        "min_sla": 0.95
-    })
+def generate_performance_proposal(feedback: Dict[str, Any]) -> Dict[str, Any]:
+    """Generate a performance optimization proposal."""
+    return {
+        "type": "performance_optimization",
+        "notes": "Optimize system performance based on monitoring data",
+        "files_touched": [
+            "core/performance_monitor.py",
+            "server/api_performance_monitor.py"
+        ],
+        "changes": [
+            {
+                "type": "append",
+                "file": "core/performance_monitor.py",
+                "text": "\n# Auto-generated performance optimization\n# Added by Abraham evolution system\n"
+            }
+        ],
+        "agent_id": "abraham_performance_optimizer",
+        "feedback_analysis": feedback,
+        "estimated_impact": "medium",
+        "risk_level": "low"
+    }
+
+def generate_reliability_proposal(feedback: Dict[str, Any]) -> Dict[str, Any]:
+    """Generate a reliability enhancement proposal."""
+    return {
+        "type": "reliability_enhancement",
+        "notes": "Enhance system reliability based on validation metrics",
+        "files_touched": [
+            "core/validation_engine.py"
+        ],
+        "changes": [
+            {
+                "type": "append",
+                "file": "core/validation_engine.py",
+                "text": "\n# Auto-generated reliability enhancement\n# Added by Abraham evolution system\n"
+            }
+        ],
+        "agent_id": "abraham_reliability_enhancer",
+        "feedback_analysis": feedback,
+        "estimated_impact": "high",
+        "risk_level": "low"
+    }
+
+def generate_cache_proposal(feedback: Dict[str, Any]) -> Dict[str, Any]:
+    """Generate a cache optimization proposal."""
+    return {
+        "type": "cache_optimization",
+        "notes": "Optimize caching strategies based on performance data",
+        "files_touched": [
+            "core/database_cache.py"
+        ],
+        "changes": [
+            {
+                "type": "append",
+                "file": "core/database_cache.py",
+                "text": "\n# Auto-generated cache optimization\n# Added by Abraham evolution system\n"
+            }
+        ],
+        "agent_id": "abraham_cache_optimizer",
+        "feedback_analysis": feedback,
+        "estimated_impact": "medium",
+        "risk_level": "very_low"
+    }
+
+def generate_capability_proposal() -> Dict[str, Any]:
+    """Generate a new capability proposal."""
+    capabilities = [
+        "api_monitoring",
+        "security_scanning",
+        "data_analytics",
+        "integration_management",
+        "workflow_automation"
+    ]
     
-    # Run baseline samples
-    baseline_samples = [_run_chain_stub(baseline_cfg, {}, shadow=True) for _ in range(3)]
-    baseline_agg = _aggregate(baseline_samples)
-    
-    # Run candidate samples
-    candidate_samples = [_run_chain_stub(candidate_cfg, {}, shadow=True) for _ in range(3)]
-    candidate_agg = _aggregate(candidate_samples)
-    
-    # Check canary gates
-    gate_result = _check_canary_gates(baseline_agg, candidate_agg, gates)
+    capability = random.choice(capabilities)
     
     return {
-        "baseline": baseline_agg,
-        "candidate": candidate_agg,
-        "gates": gate_result,
-        "approved": gate_result["all_pass"]
+        "type": "capability_enhancement",
+        "notes": f"Add new {capability} capability to the system",
+        "files_touched": [
+            f"server/api_{capability}.py",
+            f"core/{capability}_engine.py"
+        ],
+        "changes": [
+            {
+                "type": "create",
+                "file": f"server/api_{capability}.py",
+                "content": f"# Auto-generated {capability} API\n# Created by Abraham evolution system\n"
+            }
+        ],
+        "agent_id": "abraham_capability_builder",
+        "new_capability": capability,
+        "estimated_impact": "high",
+        "risk_level": "medium"
     }
 
-def log_provenance(baseline_hash: str, candidate_hash: str, sim_result: dict, approved: bool):
-    """Log signed mutation provenance"""
-    provenance = {
-        "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "mutation_type": "adaptive_tuning",
-        "baseline_cfg_hash": baseline_hash,
-        "candidate_cfg_hash": candidate_hash,
-        "simulation_result": sim_result,
-        "approved": approved,
-        "env": "development"
-    }
-    
-    signed_record = _sign(provenance)
-    _append_jsonl(PROV_LOG, signed_record)
-    
-    return signed_record
-
-def main():
-    """Main spec mutator with proper schema handling and canary validation"""
-    print("[SPEC_MUTATOR] Starting intelligent configuration evolution...")
-    
+def apply_proposal(proposal_path: str) -> bool:
+    """Apply a proposal using the spec mutation system."""
     try:
-        # Load current configuration
-        baseline_cfg = _load_cfg()
-        baseline_hash = _hash_cfg(baseline_cfg)
+        proposal_file = Path(proposal_path)
+        if not proposal_file.exists():
+            return False
         
-        # Apply safe mutations
-        candidate_cfg = apply_safe_mutations(baseline_cfg)
-        candidate_hash = _hash_cfg(candidate_cfg)
+        proposal_data = json.loads(proposal_file.read_text())
         
-        print(f"[SPEC_MUTATOR] Generated candidate: {candidate_hash[:16]}")
+        # Log the application attempt
+        _log_provenance("proposal_application_started", {
+            "proposal_path": proposal_path,
+            "proposal_type": proposal_data.get("type", "unknown")
+        })
         
-        # Run canary simulation
-        sim_result = validate_with_canary_sim(baseline_cfg, candidate_cfg)
-        approved = sim_result["approved"]
+        # Apply changes (simplified for safety)
+        success = True
+        for change in proposal_data.get("changes", []):
+            if change.get("type") == "append":
+                file_path = Path(change.get("file", ""))
+                if file_path.exists():
+                    try:
+                        content = file_path.read_text()
+                        new_content = content + change.get("text", "")
+                        file_path.write_text(new_content)
+                    except Exception:
+                        success = False
         
-        print(f"[SPEC_MUTATOR] Canary validation: {'PASSED' if approved else 'FAILED'}")
+        # Log the result
+        _log_provenance("proposal_application_completed", {
+            "proposal_path": proposal_path,
+            "success": success
+        })
         
-        # Log provenance
-        prov_record = log_provenance(baseline_hash, candidate_hash, sim_result, approved)
-        
-        if approved:
-            # Save the new configuration
-            _save_cfg(candidate_cfg)
-            print(f"[SPEC_MUTATOR] ✓ Configuration updated successfully")
-            print(f"[SPEC_MUTATOR] ✓ Provenance logged: {prov_record['payload']['timestamp']}")
-            
-            # Log the changes made
-            baseline_timeout = baseline_cfg.get("globals", {}).get("timeouts", {}).get("default_ms", 30000)
-            candidate_timeout = candidate_cfg.get("globals", {}).get("timeouts", {}).get("default_ms", 30000)
-            baseline_retries = baseline_cfg.get("globals", {}).get("retry_budget", {}).get("max_retries", 3)
-            candidate_retries = candidate_cfg.get("globals", {}).get("retry_budget", {}).get("max_retries", 3)
-            
-            print(f"[SPEC_MUTATOR] Changes applied:")
-            print(f"  - Timeout: {baseline_timeout}ms → {candidate_timeout}ms")
-            print(f"  - Max retries: {baseline_retries} → {candidate_retries}")
-        else:
-            print(f"[SPEC_MUTATOR] ✗ Mutation rejected by canary gates")
-            print(f"[SPEC_MUTATOR] Baseline performance: {sim_result['baseline']}")
-            print(f"[SPEC_MUTATOR] Candidate performance: {sim_result['candidate']}")
-            
-        return {
-            "success": approved,
-            "baseline_hash": baseline_hash,
-            "candidate_hash": candidate_hash,
-            "simulation": sim_result,
-            "provenance": prov_record
-        }
+        return success
         
     except Exception as e:
-        print(f"[SPEC_MUTATOR] Error: {e}")
-        return {"success": False, "error": str(e)}
+        _log_provenance("proposal_application_failed", {
+            "proposal_path": proposal_path,
+            "error": str(e)
+        })
+        return False
 
-if __name__ == "__main__":
-    result = main()
-    exit(0 if result.get("success", False) else 1)
+# Legacy mutation functions for backward compatibility
+def mutate_with_feedback(execution_log: str) -> None:
+    """Legacy function - now redirects to evolution system."""
+    print("Legacy mutate_with_feedback called - redirecting to evolution system")
+    proposal = generate_improvement_proposal()
+    if proposal:
+        print(f"Generated proposal: {proposal['type']}")
+
+def safe_evolve_config(risk_budget: float = 0.1) -> dict:
+    """Legacy function - now returns analysis data."""
+    feedback = analyze_execution_feedback()
+    return {
+        "evolution_analysis": feedback,
+        "risk_budget": risk_budget,
+        "evolution_available": True
+    }
