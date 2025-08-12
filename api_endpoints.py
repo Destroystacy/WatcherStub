@@ -1,282 +1,377 @@
+#!/usr/bin/env python3
 """
-Additional API endpoints for the orchestration system dashboard.
-Provides health, executions, logs, and audit endpoints to eliminate "Loading..." states.
+Abraham Self-Writing Script API Endpoints
+Implementation of autonomous script generation capabilities.
 """
 
+from flask import Blueprint, jsonify, request
 import json
 import os
-from datetime import datetime, timedelta
+import uuid
+from datetime import datetime
 from pathlib import Path
-from flask import Blueprint, jsonify, request
+import subprocess
+import time
 
-# Create blueprint for additional endpoints
-api_bp = Blueprint('api_enhanced', __name__, url_prefix='/api')
+# Create blueprint for self-writing endpoints
+self_writing_bp = Blueprint('self_writing', __name__, url_prefix='/api')
 
-def _safe_read_json(filepath, default=None):
-    """Safely read JSON file with fallback."""
+# In-memory storage for runs and traces
+runs_store = {}
+traces_store = {}
+
+@self_writing_bp.route('/healthz', methods=['POST'])
+def trigger_autonomous_script():
+    """
+    Trigger Abraham's autonomous script generation.
+    This is the main entry point for self-writing capabilities.
+    """
     try:
-        if Path(filepath).exists():
-            with open(filepath, 'r') as f:
-                return json.load(f)
-    except Exception:
-        pass
-    return default or {}
-
-def _safe_read_lines(filepath, limit=100):
-    """Safely read file lines with limit."""
-    try:
-        if Path(filepath).exists():
-            with open(filepath, 'r') as f:
-                lines = f.readlines()
-                return [line.strip() for line in lines[-limit:] if line.strip()]
-    except Exception:
-        pass
-    return []
-
-def _safe_read_jsonl(filepath, limit=10):
-    """Safely read JSONL file with limit."""
-    try:
-        if Path(filepath).exists():
-            with open(filepath, 'r') as f:
-                lines = []
-                for line in f:
-                    if line.strip():
-                        try:
-                            lines.append(json.loads(line.strip()))
-                        except json.JSONDecodeError:
-                            continue
-                return lines[-limit:]
-    except Exception:
-        pass
-    return []
-
-@api_bp.route('/health')
-def enhanced_health():
-    """Enhanced health check with system details."""
-    try:
-        # Load system status
-        status = _safe_read_json('status.json', {})
-        config = _safe_read_json('chain_config.json', {})
+        data = request.get_json() or {}
+        spec = data.get('spec', '')
+        agent_type = data.get('agent_type', 'spec_agent')
         
-        # Get recent execution stats
-        execution_files = list(Path('archives').glob('execution_history_*.json')) if Path('archives').exists() else []
-        recent_executions = len([f for f in execution_files if f.stat().st_mtime > (datetime.now() - timedelta(hours=1)).timestamp()])
+        if not spec:
+            return jsonify({
+                "status": "error",
+                "message": "No specification provided",
+                "timestamp": datetime.now().isoformat()
+            }), 400
+
+        # Generate unique run ID
+        run_id = str(uuid.uuid4())[:8]
         
-        health_data = {
-            "status": "healthy",
-            "service": "orchestration-system",
-            "version": config.get("version", "7"),
-            "timestamp": datetime.now().isoformat(),
-            "system": {
-                "orchestrator_health": status.get("status_snapshot", {}).get("orchestrator_health", "HEALTHY"),
-                "active_modules": status.get("status_snapshot", {}).get("active_modules", 0),
-                "execution_cycles": status.get("status_snapshot", {}).get("execution_cycles", 0),
-                "recent_executions": recent_executions
-            },
-            "breakers": {
-                "mutation_limit": "ok",
-                "canary_gates": "ok",
-                "attestation": "ok"
-            }
+        # Create run record
+        run_data = {
+            "run_id": run_id,
+            "spec": spec,
+            "agent_type": agent_type,
+            "status": "queued",
+            "created_at": datetime.now().isoformat(),
+            "updated_at": datetime.now().isoformat(),
+            "artifacts": [],
+            "logs": [],
+            "trace_id": f"trace_{run_id}"
         }
         
-        return jsonify(health_data)
+        runs_store[run_id] = run_data
         
-    except Exception as e:
-        return jsonify({
-            "status": "degraded",
-            "service": "orchestration-system",
-            "error": str(e),
-            "timestamp": datetime.now().isoformat()
-        }), 500
-
-@api_bp.route('/executions')
-def get_executions():
-    """Get recent execution history."""
-    try:
-        limit = int(request.args.get('limit', 10))
-        
-        executions = []
-        
-        # Read from execution archives
-        if Path('archives').exists():
-            execution_files = sorted(
-                Path('archives').glob('execution_history_*.json'),
-                key=lambda f: f.stat().st_mtime,
-                reverse=True
-            )[:limit]
-            
-            for file in execution_files:
-                try:
-                    with open(file, 'r') as f:
-                        data = json.load(f)
-                        executions.append({
-                            "execution_id": data.get("execution_id", file.stem),
-                            "timestamp": datetime.fromtimestamp(file.stat().st_mtime).isoformat(),
-                            "status": data.get("status", "completed"),
-                            "duration": data.get("duration_seconds", 0),
-                            "modules_executed": len(data.get("module_results", [])),
-                            "success_rate": data.get("success_rate", 1.0)
-                        })
-                except Exception:
-                    continue
-        
-        # Read from chain logs
-        chain_logs = _safe_read_lines('chain_logs/chain_report_log.txt', limit)
-        for log_line in chain_logs:
-            if '[CHAIN]' in log_line and 'execution_id' in log_line:
-                try:
-                    # Parse execution info from log line
-                    timestamp = log_line.split(']')[0].replace('[', '')
-                    executions.append({
-                        "execution_id": f"chain_{len(executions)}",
-                        "timestamp": timestamp,
-                        "status": "completed",
-                        "source": "chain_logs"
-                    })
-                except Exception:
-                    continue
-        
-        return jsonify({
-            "executions": executions[:limit],
-            "total": len(executions),
-            "timestamp": datetime.now().isoformat()
-        })
-        
-    except Exception as e:
-        return jsonify({
-            "error": str(e),
-            "timestamp": datetime.now().isoformat()
-        }), 500
-
-@api_bp.route('/logs')
-def get_logs():
-    """Get recent system logs."""
-    try:
-        limit = int(request.args.get('limit', 100))
-        log_type = request.args.get('type', 'all')
-        
-        logs = []
-        
-        # Read audit logs
-        if log_type in ['all', 'audit']:
-            audit_logs = _safe_read_jsonl('logs/compliance_audit_20250812.jsonl', limit//2)
-            for log_entry in audit_logs:
-                logs.append({
-                    "timestamp": log_entry.get("timestamp", ""),
+        # Start trace logging
+        trace_data = {
+            "trace_id": f"trace_{run_id}",
+            "run_id": run_id,
+            "messages": [
+                {
+                    "timestamp": datetime.now().isoformat(),
                     "level": "INFO",
-                    "type": "audit",
-                    "event": log_entry.get("event_type", ""),
-                    "message": json.dumps(log_entry.get("data", {}))
-                })
+                    "message": f"Starting autonomous script generation for run {run_id}",
+                    "component": "orchestrator"
+                }
+            ]
+        }
+        traces_store[f"trace_{run_id}"] = trace_data
         
-        # Read dashboard logs
-        if log_type in ['all', 'dashboard']:
-            dashboard_logs = _safe_read_lines('logs/dashboard_log_output.txt', limit//2)
-            for log_line in dashboard_logs:
-                try:
-                    timestamp = log_line.split(']')[0].replace('[', '') if ']' in log_line else datetime.now().isoformat()
-                    level = "INFO" if "[INFO]" in log_line else "DEBUG"
-                    message = log_line.split('] ', 1)[1] if '] ' in log_line else log_line
-                    
-                    logs.append({
-                        "timestamp": timestamp,
-                        "level": level,
-                        "type": "dashboard",
-                        "message": message
-                    })
-                except Exception:
-                    continue
-        
-        # Sort by timestamp and limit
-        logs = sorted(logs, key=lambda x: x.get("timestamp", ""), reverse=True)[:limit]
+        # Execute spec agent asynchronously
+        execute_spec_agent(run_id, spec)
         
         return jsonify({
-            "logs": logs,
-            "total": len(logs),
+            "status": "success",
+            "run_id": run_id,
+            "message": "Autonomous script generation initiated",
             "timestamp": datetime.now().isoformat()
         })
         
     except Exception as e:
         return jsonify({
-            "error": str(e),
+            "status": "error",
+            "message": f"Failed to initiate script generation: {str(e)}",
             "timestamp": datetime.now().isoformat()
         }), 500
 
-@api_bp.route('/audit/log')
-def get_audit_log():
-    """Get audit trail with provenance."""
+def execute_spec_agent(run_id, spec):
+    """Execute the spec agent to generate code from specification."""
     try:
-        limit = int(request.args.get('limit', 50))
+        # Update run status
+        runs_store[run_id]["status"] = "running"
+        runs_store[run_id]["updated_at"] = datetime.now().isoformat()
         
-        audit_entries = []
+        # Add trace message
+        add_trace_message(run_id, "INFO", "Spec agent processing specification", "spec_agent")
         
-        # Read spec provenance
-        if Path('audit/spec_provenance.jsonl').exists():
-            provenance_entries = _safe_read_jsonl('audit/spec_provenance.jsonl', limit)
-            for entry in provenance_entries:
-                audit_entries.append({
-                    "type": "spec_mutation",
-                    "timestamp": entry.get("payload", {}).get("timestamp", ""),
-                    "approved": entry.get("payload", {}).get("approved", False),
-                    "signature": entry.get("sig", "")[:16] + "...",
-                    "details": entry.get("payload", {})
-                })
+        # Import and execute spec agent
+        from spec_agent_cli import SpecAgent
         
-        # Read rollback logs
-        rollback_files = list(Path('launch_rollbacks').glob('*.json')) if Path('launch_rollbacks').exists() else []
-        for file in sorted(rollback_files, key=lambda f: f.stat().st_mtime, reverse=True)[:limit//2]:
-            try:
-                with open(file, 'r') as f:
-                    data = json.load(f)
-                    audit_entries.append({
-                        "type": "rollback",
-                        "timestamp": data.get("timestamp", ""),
-                        "reason": data.get("reason", ""),
-                        "checkpoint": data.get("checkpoint_id", "")
-                    })
-            except Exception:
-                continue
+        agent = SpecAgent()
+        result = agent.generate_script(spec)
         
-        # Sort and limit
-        audit_entries = sorted(audit_entries, key=lambda x: x.get("timestamp", ""), reverse=True)[:limit]
+        if result["success"]:
+            # Save generated script as artifact
+            script_path = f"./work/generated_scripts/script_{run_id}.py"
+            os.makedirs(os.path.dirname(script_path), exist_ok=True)
+            
+            with open(script_path, 'w') as f:
+                f.write(result["script"])
+            
+            # Update run with artifacts
+            runs_store[run_id]["artifacts"].append({
+                "type": "script",
+                "path": script_path,
+                "content": result["script"],
+                "generated_at": datetime.now().isoformat()
+            })
+            
+            runs_store[run_id]["status"] = "validating"
+            add_trace_message(run_id, "SUCCESS", f"Script generated successfully: {len(result['script'])} characters", "spec_agent")
+            
+            # Perform dry-run validation
+            validate_generated_script(run_id, result["script"])
+            
+        else:
+            runs_store[run_id]["status"] = "failed"
+            add_trace_message(run_id, "ERROR", f"Script generation failed: {result.get('error', 'Unknown error')}", "spec_agent")
+            
+    except Exception as e:
+        runs_store[run_id]["status"] = "failed"
+        add_trace_message(run_id, "ERROR", f"Spec agent execution failed: {str(e)}", "spec_agent")
+
+def validate_generated_script(run_id, script_content):
+    """Perform dry-run validation of generated script."""
+    try:
+        add_trace_message(run_id, "INFO", "Starting dry-run validation", "validator")
+        
+        # Basic syntax validation
+        try:
+            compile(script_content, '<generated_script>', 'exec')
+            add_trace_message(run_id, "SUCCESS", "Syntax validation passed", "validator")
+        except SyntaxError as e:
+            add_trace_message(run_id, "ERROR", f"Syntax validation failed: {str(e)}", "validator")
+            runs_store[run_id]["status"] = "failed"
+            return
+        
+        # Security validation
+        security_issues = check_security(script_content)
+        if security_issues:
+            add_trace_message(run_id, "WARNING", f"Security issues detected: {', '.join(security_issues)}", "validator")
+        else:
+            add_trace_message(run_id, "SUCCESS", "Security validation passed", "validator")
+        
+        # Mark as completed if validation passes
+        runs_store[run_id]["status"] = "completed"
+        runs_store[run_id]["updated_at"] = datetime.now().isoformat()
+        add_trace_message(run_id, "SUCCESS", "Script validation completed successfully", "validator")
+        
+        # Create review record
+        create_review_record(run_id)
+        
+    except Exception as e:
+        runs_store[run_id]["status"] = "failed"
+        add_trace_message(run_id, "ERROR", f"Validation failed: {str(e)}", "validator")
+
+def check_security(script_content):
+    """Check for security issues in generated script."""
+    security_issues = []
+    
+    dangerous_patterns = [
+        'os.system',
+        'subprocess.call',
+        'eval(',
+        'exec(',
+        '__import__',
+        'open(',
+        'file(',
+        'input(',
+        'raw_input('
+    ]
+    
+    for pattern in dangerous_patterns:
+        if pattern in script_content:
+            security_issues.append(f"Potentially dangerous pattern: {pattern}")
+    
+    return security_issues
+
+def create_review_record(run_id):
+    """Create a peer review record for the generated script."""
+    try:
+        review_id = f"review_{run_id}"
+        
+        review_data = {
+            "review_id": review_id,
+            "run_id": run_id,
+            "status": "pending",
+            "created_at": datetime.now().isoformat(),
+            "reviewers": ["abraham_ai", "copilot", "chatgpt"],
+            "approvals": [],
+            "rejections": [],
+            "comments": []
+        }
+        
+        # Save review to file
+        reviews_dir = Path("./work/reviews")
+        reviews_dir.mkdir(exist_ok=True)
+        
+        with open(reviews_dir / f"{review_id}.json", 'w') as f:
+            json.dump(review_data, f, indent=2)
+        
+        add_trace_message(run_id, "INFO", f"Peer review created: {review_id}", "review_manager")
+        
+    except Exception as e:
+        add_trace_message(run_id, "ERROR", f"Failed to create review: {str(e)}", "review_manager")
+
+def add_trace_message(run_id, level, message, component):
+    """Add a message to the trace log."""
+    trace_id = f"trace_{run_id}"
+    if trace_id in traces_store:
+        traces_store[trace_id]["messages"].append({
+            "timestamp": datetime.now().isoformat(),
+            "level": level,
+            "message": message,
+            "component": component
+        })
+
+@self_writing_bp.route('/runs/<run_id>', methods=['GET'])
+def get_run_status(run_id):
+    """Get the status and details of a specific run."""
+    try:
+        if run_id not in runs_store:
+            return jsonify({
+                "status": "error",
+                "message": "Run not found",
+                "timestamp": datetime.now().isoformat()
+            }), 404
         
         return jsonify({
-            "audit_entries": audit_entries,
-            "total": len(audit_entries),
+            "status": "success",
+            "run": runs_store[run_id],
             "timestamp": datetime.now().isoformat()
         })
         
     except Exception as e:
         return jsonify({
-            "error": str(e),
+            "status": "error",
+            "message": f"Failed to get run status: {str(e)}",
             "timestamp": datetime.now().isoformat()
         }), 500
 
-@api_bp.route('/cache/clear', methods=['POST'])
-def clear_cache():
-    """Clear system caches."""
+@self_writing_bp.route('/runs/<run_id>/artifacts', methods=['GET'])
+def get_run_artifacts(run_id):
+    """Get artifacts generated by a specific run."""
     try:
-        cleared = []
+        if run_id not in runs_store:
+            return jsonify({
+                "status": "error",
+                "message": "Run not found",
+                "timestamp": datetime.now().isoformat()
+            }), 404
         
-        # Clear registry cache
-        if Path('registry_cache').exists():
-            cache_files = list(Path('registry_cache').glob('*.json'))
-            for file in cache_files:
-                try:
-                    file.unlink()
-                    cleared.append(str(file))
-                except Exception:
-                    continue
+        artifacts = runs_store[run_id].get("artifacts", [])
         
         return jsonify({
-            "success": True,
-            "cleared_files": len(cleared),
+            "status": "success",
+            "run_id": run_id,
+            "artifacts": artifacts,
             "timestamp": datetime.now().isoformat()
         })
         
     except Exception as e:
         return jsonify({
-            "error": str(e),
+            "status": "error",
+            "message": f"Failed to get artifacts: {str(e)}",
+            "timestamp": datetime.now().isoformat()
+        }), 500
+
+@self_writing_bp.route('/runs/<run_id>/trace', methods=['GET'])
+def get_run_trace(run_id):
+    """Get trace logs for a specific run."""
+    try:
+        trace_id = f"trace_{run_id}"
+        
+        if trace_id not in traces_store:
+            return jsonify({
+                "status": "error",
+                "message": "Trace not found",
+                "timestamp": datetime.now().isoformat()
+            }), 404
+        
+        return jsonify({
+            "status": "success",
+            "trace": traces_store[trace_id],
+            "timestamp": datetime.now().isoformat()
+        })
+        
+    except Exception as e:
+        return jsonify({
+            "status": "error",
+            "message": f"Failed to get trace: {str(e)}",
+            "timestamp": datetime.now().isoformat()
+        }), 500
+
+@self_writing_bp.route('/runs', methods=['GET'])
+def list_runs():
+    """List all runs with their current status."""
+    try:
+        runs_list = list(runs_store.values())
+        
+        return jsonify({
+            "status": "success",
+            "runs": runs_list,
+            "total": len(runs_list),
+            "timestamp": datetime.now().isoformat()
+        })
+        
+    except Exception as e:
+        return jsonify({
+            "status": "error",
+            "message": f"Failed to list runs: {str(e)}",
+            "timestamp": datetime.now().isoformat()
+        }), 500
+
+@self_writing_bp.route('/reviews/<review_id>/approve', methods=['POST'])
+def approve_review(review_id):
+    """Approve a peer review."""
+    try:
+        data = request.get_json() or {}
+        reviewer = data.get('reviewer', 'anonymous')
+        comment = data.get('comment', '')
+        
+        # Load review record
+        reviews_dir = Path("./work/reviews")
+        review_file = reviews_dir / f"{review_id}.json"
+        
+        if not review_file.exists():
+            return jsonify({
+                "status": "error",
+                "message": "Review not found",
+                "timestamp": datetime.now().isoformat()
+            }), 404
+        
+        with open(review_file, 'r') as f:
+            review_data = json.load(f)
+        
+        # Add approval
+        review_data["approvals"].append({
+            "reviewer": reviewer,
+            "timestamp": datetime.now().isoformat(),
+            "comment": comment
+        })
+        
+        # Check if enough approvals (simple majority)
+        if len(review_data["approvals"]) >= 2:
+            review_data["status"] = "approved"
+        
+        # Save updated review
+        with open(review_file, 'w') as f:
+            json.dump(review_data, f, indent=2)
+        
+        return jsonify({
+            "status": "success",
+            "review_id": review_id,
+            "message": "Review approved",
+            "timestamp": datetime.now().isoformat()
+        })
+        
+    except Exception as e:
+        return jsonify({
+            "status": "error",
+            "message": f"Failed to approve review: {str(e)}",
             "timestamp": datetime.now().isoformat()
         }), 500

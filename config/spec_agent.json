@@ -1,0 +1,18 @@
+{
+  "templates": {
+    "api_endpoint": "flask_endpoint.py.template",
+    "data_processor": "data_processor.py.template",
+    "automation_script": "automation.py.template",
+    "utility_function": "utility.py.template"
+  },
+  "validation": {
+    "syntax_check": true,
+    "security_scan": true,
+    "style_check": false
+  },
+  "output": {
+    "add_header": true,
+    "add_docstrings": true,
+    "add_logging": true
+  }
+}

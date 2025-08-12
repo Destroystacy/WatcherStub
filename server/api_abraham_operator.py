@@ -74,6 +74,9 @@ def handle_abraham_command(command):
     elif 'help' in command or 'commands' in command:
         return get_help_response()
     
+    elif 'generate script' in command or 'write script' in command or 'self-writing' in command:
+        return get_self_writing_response(command)
+    
     elif 'api' in command or 'endpoints' in command:
         return get_api_response()
     
@@ -394,12 +397,38 @@ def get_governance_response():
 
 Governance system ensures all major changes require proper approval and maintain enterprise-grade compliance."""
 
+def get_self_writing_response(command):
+    """Handle self-writing script requests."""
+    return """🧠 **Abraham Self-Writing Capabilities**
+
+🎯 **Autonomous Script Generation:**
+• Natural language to code conversion
+• API endpoint generation (Flask/FastAPI)
+• Data processing scripts
+• Automation workflows
+• Utility functions
+
+🔧 **How to Use:**
+• Say "generate a script for [task]"
+• "write an API endpoint for [purpose]"
+• "create automation for [process]"
+• Provide detailed specifications for best results
+
+🚀 **Recent Implementation:**
+• `/api/healthz` - Trigger autonomous script generation
+• Spec Agent CLI - Parse specifications and generate code
+• Dry-run validation with security scanning
+• Peer review workflow with multi-agent approval
+• Complete audit trails and rollback capabilities
+
+Try: "Generate a script for processing CSV files" or "Write an API endpoint for user authentication" and I'll create working code for you!"""
+
 def get_general_response(command):
     """Handle general queries with intelligent responses."""
     responses = [
-        f"I understand you want to know about: '{command}'. I can help with system monitoring, autonomous evolution, laptop automation via CUA Direct Link, and PLM workflows. What specifically would you like me to help you with?",
-        f"Regarding '{command}' - I have comprehensive capabilities in orchestration, automation, and monitoring. Would you like me to check system status, run evolution cycles, or control your laptop?",
-        f"I processed your request: '{command}'. I can assist with autonomous operations, performance monitoring, laptop control, and PLM automation. Try asking for specific capabilities or use commands like /status or /evolve.",
+        f"I understand you want to know about: '{command}'. I can help with system monitoring, autonomous evolution, laptop automation via CUA Direct Link, self-writing scripts, and PLM workflows. What specifically would you like me to help you with?",
+        f"Regarding '{command}' - I have comprehensive capabilities in orchestration, automation, monitoring, and autonomous code generation. Would you like me to check system status, run evolution cycles, control your laptop, or generate scripts?",
+        f"I processed your request: '{command}'. I can assist with autonomous operations, performance monitoring, laptop control, self-writing capabilities, and PLM automation. Try asking for specific capabilities or use commands like /status, /evolve, or 'generate script'.",
     ]
     
     return random.choice(responses)

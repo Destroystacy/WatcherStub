@@ -58,6 +58,14 @@ try:
 except ImportError:
     print("Warning: CUA API endpoints not available")
 
+# Import and register Self-Writing API endpoints
+try:
+    from api_endpoints import self_writing_bp
+    app.register_blueprint(self_writing_bp)
+    print("Self-writing API endpoints registered successfully")
+except ImportError as e:
+    print(f"Warning: Self-writing API endpoints not available: {e}")
+
 @app.route('/audit')
 def audit_dashboard():
     """Enhanced audit dashboard with compliance features."""
