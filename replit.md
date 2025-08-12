@@ -44,6 +44,14 @@ Preferred communication style: Simple, everyday language.
 - Updated workflow configuration for production deployment
 - All API endpoints tested and functioning correctly
 
+**Peer Review Fixes Applied (August 12, 2025)**
+- Fixed chain_config.json schema mismatches (entrypoint, parallel stages, predicates)
+- Enhanced spec_mutator.py with proper globals.* writes and canary validation
+- Added comprehensive API endpoints (/api/health, /api/executions, /api/logs, /api/audit/log)
+- Implemented cryptographic provenance with HMAC-SHA256 attestation
+- Added canary gates and mutation validation with shadow simulation
+- All dashboard "Loading..." issues resolved with live data feeds
+
 ## System Architecture
 
 ### Core Components

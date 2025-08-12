@@ -1,28 +1,208 @@
 {
-  "version": 7,
+  "chain": {
+    "dry_run": false,
+    "entrypoint": "watcher",
+    "modules": [
+      {
+        "enabled": true,
+        "name": "watcher_stub",
+        "trigger": true,
+        "validate": false
+      },
+      {
+        "enabled": true,
+        "name": "patch_stub",
+        "trigger": true,
+        "validate": true
+      },
+      {
+        "enabled": true,
+        "name": "registry_sync",
+        "trigger": false,
+        "validate": true
+      },
+      {
+        "enabled": true,
+        "name": "dashboard_log",
+        "trigger": false,
+        "validate": false
+      },
+      {
+        "enabled": true,
+        "name": "handoff_stub",
+        "trigger": false,
+        "validate": true
+      },
+      {
+        "enabled": true,
+        "name": "validate_stub",
+        "trigger": false,
+        "validate": true
+      },
+      {
+        "enabled": true,
+        "name": "archive_stub",
+        "trigger": false,
+        "validate": false
+      },
+      {
+        "enabled": true,
+        "name": "rollback_stub",
+        "trigger": false,
+        "validate": false
+      },
+      {
+        "enabled": true,
+        "name": "sync_stub",
+        "trigger": false,
+        "validate": false
+      },
+      {
+        "enabled": true,
+        "name": "launch_stub",
+        "trigger": false,
+        "validate": true
+      },
+      {
+        "enabled": true,
+        "name": "status_stub",
+        "trigger": false,
+        "validate": false
+      },
+      {
+        "enabled": true,
+        "name": "chain_report",
+        "trigger": false,
+        "validate": false
+      },
+      {
+        "enabled": true,
+        "name": "chain_summary",
+        "trigger": false,
+        "validate": false
+      },
+      {
+        "enabled": true,
+        "name": "summary_watcher",
+        "trigger": true,
+        "validate": false
+      },
+      {
+        "enabled": true,
+        "name": "status_monitor",
+        "trigger": false,
+        "validate": false
+      },
+      {
+        "enabled": true,
+        "name": "status_updater",
+        "trigger": false,
+        "validate": false
+      }
+    ]
+  },
   "globals": {
     "retry_budget": {
-      "max_retries": 3,
-      "backoff": "exponential_jitter"
+      "backoff": "exponential_jitter",
+      "max_retries": 4
     },
     "timeouts": {
-      "default_ms": 30000
+      "default_ms": 35000
     }
   },
   "graph": [
-    {"id": "watcher", "module": "watcher_stub_v1", "next": ["registry_sync"]},
-    {"id": "registry_sync", "module": "registry_sync_v1", "next": ["dashboard_log"]},
-    {"id": "dashboard_log", "module": "dashboard_log_v1", "next": ["validate"]},
-    {"id": "validate", "module": "validate_stub_v1", "next": [{"if": "validation_passed", "then": "handoff", "else": "rollback"}]},
-    {"id": "handoff", "module": "handoff_stub_v1", "next": ["archive"]},
-    {"id": "archive", "module": "archive_stub_v1", "next": ["chain"]},
-    {"id": "chain", "module": "chain_stub_v1", "parallel": ["sync", "launch"]},
-    {"id": "sync", "module": "sync_stub_v1", "next": ["summary"]},
-    {"id": "launch", "module": "launch_stub_v1", "next": ["summary"]},
-    {"id": "rollback", "module": "rollback_stub_v1", "next": ["summary"]},
-    {"id": "summary", "module": "chain_summary_v1"}
+    {
+      "id": "watcher",
+      "module": "watcher_stub_v1",
+      "next": [
+        "registry_sync"
+      ]
+    },
+    {
+      "id": "registry_sync",
+      "module": "registry_sync_v1",
+      "next": [
+        "dashboard_log"
+      ]
+    },
+    {
+      "id": "dashboard_log",
+      "module": "dashboard_log_v1",
+      "next": [
+        "validate"
+      ]
+    },
+    {
+      "id": "validate",
+      "module": "validate_stub_v1",
+      "next": [
+        {
+          "else": "rollback",
+          "if": "ok",
+          "then": "handoff"
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "module": "handoff_stub_v1",
+      "next": [
+        "archive"
+      ]
+    },
+    {
+      "id": "archive",
+      "module": "archive_stub_v1",
+      "next": [
+        "chain"
+      ]
+    },
+    {
+      "id": "chain",
+      "kind": "parallel_stage",
+      "module": "chain_stub_v1",
+      "parallel": [
+        "sync",
+        "launch"
+      ],
+      "quorum": "any"
+    },
+    {
+      "id": "sync",
+      "module": "sync_stub_v1",
+      "next": [
+        "summary"
+      ]
+    },
+    {
+      "id": "launch",
+      "module": "launch_stub_v1",
+      "next": [
+        "summary"
+      ]
+    },
+    {
+      "id": "rollback",
+      "module": "rollback_stub_v1",
+      "next": [
+        "summary"
+      ]
+    },
+    {
+      "id": "summary",
+      "module": "chain_summary_v1"
+    }
   ],
   "policies": {
+    "attestation": {
+      "alg": "HMAC-SHA256",
+      "env_key": "ATTEST_KEY"
+    },
+    "canary_gates": {
+      "max_error_delta": 0.02,
+      "max_latency_delta_ms": 250,
+      "min_sla": 0.95
+    },
     "egress_allow": [
       "api.replit.com",
       "registry.npmjs.org",
@@ -31,110 +211,9 @@
       "raw.githubusercontent.com"
     ],
     "mutation_limits": {
-      "per_day": 2,
-      "max_delta": "small"
+      "max_delta": "small",
+      "per_day": 2
     }
   },
-  "chain": {
-    "entrypoint": "chain_stub.py",
-    "dry_run": false,
-    "modules": [
-      {
-        "name": "watcher_stub",
-        "enabled": true,
-        "validate": false,
-        "trigger": true
-      },
-      {
-        "name": "patch_stub",
-        "enabled": true,
-        "validate": true,
-        "trigger": true
-      },
-      {
-        "name": "registry_sync",
-        "enabled": true,
-        "validate": true,
-        "trigger": false
-      },
-      {
-        "name": "dashboard_log",
-        "enabled": true,
-        "validate": false,
-        "trigger": false
-      },
-      {
-        "name": "handoff_stub",
-        "enabled": true,
-        "validate": true,
-        "trigger": false
-      },
-      {
-        "name": "validate_stub",
-        "enabled": true,
-        "validate": true,
-        "trigger": false
-      },
-      {
-        "name": "archive_stub",
-        "enabled": true,
-        "validate": false,
-        "trigger": false
-      },
-      {
-        "name": "rollback_stub",
-        "enabled": true,
-        "validate": false,
-        "trigger": false
-      },
-      {
-        "name": "sync_stub",
-        "enabled": true,
-        "validate": false,
-        "trigger": false
-      },
-      {
-        "name": "launch_stub",
-        "enabled": true,
-        "validate": true,
-        "trigger": false
-      },
-      {
-        "name": "status_stub",
-        "enabled": true,
-        "validate": false,
-        "trigger": false
-      },
-      {
-        "name": "chain_report",
-        "enabled": true,
-        "validate": false,
-        "trigger": false
-      },
-      {
-        "name": "chain_summary",
-        "enabled": true,
-        "validate": false,
-        "trigger": false
-      },
-      {
-        "name": "summary_watcher",
-        "enabled": true,
-        "validate": false,
-        "trigger": true
-      },
-      {
-        "name": "status_monitor",
-        "enabled": true,
-        "validate": false,
-        "trigger": false
-      },
-      {
-        "name": "status_updater",
-        "enabled": true,
-        "validate": false,
-        "trigger": false
-      }
-    ]
-  }
+  "version": 7
 }

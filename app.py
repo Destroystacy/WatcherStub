@@ -18,6 +18,13 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app)
 
+# Import and register enhanced API endpoints
+try:
+    from api_endpoints import api_bp
+    app.register_blueprint(api_bp)
+except ImportError:
+    print("Warning: Enhanced API endpoints not available")
+
 @app.route('/')
 def home():
     """Root endpoint for health checks and main page."""

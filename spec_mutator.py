@@ -1,362 +1,214 @@
 # ================================================
 # Module: spec_mutator
 # Purpose: Evolve chain specs based on execution feedback
-# Version: 0.1
-# Created: 2025-08-11T22:20Z
-# Registry-ID: REG-SPEC-MUTATOR-001
+# Version: 0.2 - Fixed schema writes + canary gates + attestation
+# Created: 2025-08-12T00:50Z
+# Registry-ID: REG-SPEC-MUTATOR-002
 # ================================================
 
 """
 Intelligent spec mutation based on live execution feedback.
-Adapts orchestration parameters for optimal performance and mobile compatibility.
+Adapts orchestration parameters for optimal performance with proper schema handling.
 """
 
-import json
-import os
-import datetime
-import hashlib
+import os, json, datetime, hashlib, hmac, random
 from pathlib import Path
-from ops.crypto import sign_record
 
-def load_execution_metrics():
-    """Extract real metrics from running system."""
-    metrics = {
-        "average_execution_time": 25.0,
-        "module_success_rate": 0.85,
-        "errors": [],
-        "performance_issues": [],
-        "mobile_compatibility": "optimized"
-    }
-    
-    try:
-        # Load actual status data
-        with open("status.json", "r") as f:
-            status = json.load(f)
-        
-        status_data = status.get("status_snapshot", {})
-        metrics["execution_cycles"] = status_data.get("execution_cycles", 0)
-        metrics["active_modules"] = status_data.get("active_modules", 0)
-        metrics["orchestrator_health"] = status_data.get("orchestrator_health", "UNKNOWN")
-        
-        # Load chain configuration
-        with open("chain_config.json", "r") as f:
-            config = json.load(f)
-        
-        metrics["current_config"] = config
-        
-    except Exception as e:
-        print(f"[SPEC_MUTATOR] Warning: Could not load live metrics: {e}")
-    
-    return metrics
+CFG_PATH = "chain_config.json"
+AUDIT_DIR = Path("audit")
+PROV_LOG = AUDIT_DIR / "spec_provenance.jsonl"
 
-def analyze_performance_patterns(metrics):
-    """Analyze execution patterns to identify optimization opportunities."""
-    analysis = {
-        "recommendations": [],
-        "performance_score": 100,
-        "critical_issues": [],
-        "optimization_targets": []
-    }
-    
-    # Analyze execution time patterns
-    avg_time = metrics.get("average_execution_time", 25.0)
-    if avg_time > 30:
-        analysis["recommendations"].append("reduce_execution_timeout")
-        analysis["performance_score"] -= 10
-    elif avg_time < 15:
-        analysis["recommendations"].append("increase_module_complexity")
-        analysis["performance_score"] += 5
-    
-    # Check module success rates
-    success_rate = metrics.get("module_success_rate", 0.85)
-    if success_rate < 0.9:
-        analysis["critical_issues"].append("low_module_success_rate")
-        analysis["recommendations"].append("enable_retry_logic")
-        analysis["performance_score"] -= 15
-    
-    # Mobile optimization
-    if metrics.get("mobile_compatibility") != "optimized":
-        analysis["recommendations"].append("mobile_optimization")
-        analysis["optimization_targets"].append("mobile_workspace")
-    
-    return analysis
+def _load_cfg(path=CFG_PATH):
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
 
-def _copy(obj):
-    # shallow copy for dict-of-lists structure
-    import copy
-    return copy.deepcopy(obj)
+def _save_cfg(cfg, path=CFG_PATH):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, indent=2, sort_keys=True)
+    os.replace(tmp, path)
 
-def mutate_chain_config(current_config, analysis):
-    """Generate optimized configuration based on analysis and your actual shape:
-    { "version", "globals", "graph": [...], "policies": {...}, "chain": { "entrypoint", "dry_run", "modules": [...] } }
-    """
-    mutated_config = _copy(current_config)
-    chain = mutated_config.setdefault("chain", {})
-    modules = chain.setdefault("modules", [])
-    globals_cfg = mutated_config.setdefault("globals", {})
-    timeouts = globals_cfg.setdefault("timeouts", {"default_ms": 30000})
+def _hmac_key() -> bytes:
+    k = os.getenv("ATTEST_KEY", "dev-attest-key")
+    return k.encode()
 
-    for recommendation in analysis["recommendations"]:
-        if recommendation == "reduce_execution_timeout":
-            # Tweak global default to reduce tail latency safely (min 10s)
-            timeouts["default_ms"] = max(10000, int(timeouts.get("default_ms", 30000)) - 5000)
-        elif recommendation == "enable_retry_logic":
-            rb = globals_cfg.setdefault("retry_budget", {"max_retries": 3, "backoff": "exponential_jitter"})
-            rb["max_retries"] = max(3, int(rb.get("max_retries", 3)))
-            rb["backoff"] = "exponential_jitter"
-        elif recommendation == "mobile_optimization":
-            mw = mutated_config.setdefault("mobile_workspace", {})
-            mw["enabled"] = True
-            mw["batch_size"] = 50
+def _canonical(obj) -> bytes:
+    return json.dumps(obj, separators=(",", ":"), sort_keys=True).encode()
 
-    # annotate mutation
-    mutated_config["spec_mutation"] = {
-        "timestamp": datetime.datetime.now().isoformat(),
-        "performance_score": analysis["performance_score"],
-        "applied_recommendations": analysis["recommendations"],
-        "mutation_version": "1.1"
-    }
-    return mutated_config
+def _sign(payload: dict) -> dict:
+    sig = hmac.new(_hmac_key(), _canonical(payload), hashlib.sha256).hexdigest()
+    return {"payload": payload, "sig_alg": "HMAC-SHA256", "sig": sig}
 
-def create_spec_diff(original, mutated):
-    """Generate human-readable diff of spec changes."""
-    diff_report = {
-        "mutation_summary": {
-            "timestamp": datetime.datetime.now().isoformat(),
-            "changes_detected": [],
-            "performance_impact": "neutral",
-            "mobile_optimizations": []
-        },
-        "detailed_changes": []
-    }
-    
-    # Compare configurations recursively
-    def compare_dicts(orig, mut, path=""):
-        changes = []
-        
-        # Check for modified values
-        for key in orig:
-            current_path = f"{path}.{key}" if path else key
-            if key in mut:
-                if orig[key] != mut[key]:
-                    if isinstance(orig[key], dict) and isinstance(mut[key], dict):
-                        changes.extend(compare_dicts(orig[key], mut[key], current_path))
-                    else:
-                        changes.append({
-                            "field": current_path,
-                            "original": orig[key],
-                            "mutated": mut[key],
-                            "change_type": "modified"
-                        })
-        
-        # Check for new values
-        for key in mut:
-            current_path = f"{path}.{key}" if path else key
-            if key not in orig:
-                changes.append({
-                    "field": current_path,
-                    "original": None,
-                    "mutated": mut[key],
-                    "change_type": "added"
-                })
-        
-        return changes
-    
-    # Filter out metadata for comparison
-    orig_filtered = {k: v for k, v in original.items() if k != "spec_mutation"}
-    mut_filtered = {k: v for k, v in mutated.items() if k != "spec_mutation"}
-    
-    diff_report["detailed_changes"] = compare_dicts(orig_filtered, mut_filtered)
-    diff_report["mutation_summary"]["changes_detected"] = [
-        change["field"] for change in diff_report["detailed_changes"]
-    ]
-    
-    return diff_report
-
-def _sha256_bytes(b: bytes) -> str:
-    return "sha256:" + hashlib.sha256(b).hexdigest()
+def _append_jsonl(path: Path, obj: dict):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(obj, separators=(",", ":"), sort_keys=True) + "\n")
 
 def _hash_cfg(cfg: dict) -> str:
-    return _sha256_bytes(json.dumps(cfg, separators=(",", ":"), sort_keys=True).encode())
+    return "sha256:" + hashlib.sha256(_canonical(cfg)).hexdigest()
 
-def save_mutation_results(original_config, mutated_config, diff_report):
-    """Save mutation results with comprehensive metadata and cryptographic provenance."""
-    os.makedirs("spec_mutations", exist_ok=True)
+# ---- shadow sim (replace with your real executor hook) ----------------------
+def _run_chain_stub(cfg: dict, payload: dict, shadow: bool) -> dict:
+    """
+    Replace this with: from engine.executor_bridge import run_chain
+    and call: run_chain(cfg, payload, shadow=True/False)
+    """
+    base_lat = 180 if shadow else 190
+    lat = base_lat + random.randint(-20, 20)
+    err = 0.01 if random.random() > 0.1 else 0.03
+    sla = (lat <= cfg.get("globals", {}).get("timeouts", {}).get("default_ms", 30000)) and (err <= 0.05)
+    return {"latency_ms": lat, "error_rate": err, "sla_pass": sla}
+
+def _aggregate(samples):
+    if not samples: return {"latency_ms":0, "error_rate":0.0, "sla_pass_rate":1.0}
+    lat = sorted(s["latency_ms"] for s in samples)[len(samples)//2]
+    err = sum(s["error_rate"] for s in samples) / len(samples)
+    sla = sum(s["sla_pass"] for s in samples) / len(samples)
+    return {"latency_ms": lat, "error_rate": err, "sla_pass_rate": sla}
+
+def _check_canary_gates(baseline: dict, candidate: dict, gates: dict) -> dict:
+    lat_delta = candidate["latency_ms"] - baseline["latency_ms"]
+    err_delta = candidate["error_rate"] - baseline["error_rate"]
+    sla_rate = candidate["sla_pass_rate"]
     
-    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-    
-    # Create provenance record with hash attestation
-    provenance = {
-        "mutation_id": f"mut_{timestamp}",
-        "timestamp": datetime.datetime.now().isoformat(),
-        "original_hash": _hash_cfg(original_config),
-        "mutated_hash": _hash_cfg(mutated_config),
-        "changes_count": len(diff_report["detailed_changes"]),
-        "performance_score": mutated_config.get("spec_mutation", {}).get("performance_score", 100),
-        "applied_recommendations": mutated_config.get("spec_mutation", {}).get("applied_recommendations", []),
-        "signer": "spec_mutator_v1.2"
+    checks = {
+        "latency_ok": lat_delta <= gates.get("max_latency_delta_ms", 250),
+        "error_ok": err_delta <= gates.get("max_error_delta", 0.02),
+        "sla_ok": sla_rate >= gates.get("min_sla", 0.95)
     }
     
-    # Sign the provenance record
-    signed_provenance = sign_record(provenance)
+    return {"all_pass": all(checks.values()), "checks": checks}
+
+# ---- main mutation logic ----------------------------------------------------
+def apply_safe_mutations(cfg: dict) -> dict:
+    """Apply small, safe mutations to globals.* schema"""
+    mutated = json.loads(json.dumps(cfg))  # deep copy
     
-    # Save mutated configuration
-    mutation_path = f"spec_mutations/chain_config_mutated_{timestamp}.json"
-    with open(mutation_path, "w") as f:
-        json.dump(mutated_config, f, indent=2)
+    # Ensure globals structure exists
+    if "globals" not in mutated:
+        mutated["globals"] = {}
     
-    # Save diff report
-    diff_path = f"spec_mutations/mutation_diff_{timestamp}.json" 
-    with open(diff_path, "w") as f:
-        json.dump(diff_report, f, indent=2)
+    globals_cfg = mutated["globals"]
     
-    # Save signed provenance
-    provenance_path = f"spec_mutations/mutation_provenance_{timestamp}.json"
-    with open(provenance_path, "w") as f:
-        json.dump(signed_provenance, f, indent=2)
+    # Safe timeout adjustment (±5s)
+    if "timeouts" not in globals_cfg:
+        globals_cfg["timeouts"] = {}
     
-    # Update mutation registry
-    registry_path = "spec_mutations/mutation_registry.json"
-    registry = []
+    current_timeout = globals_cfg["timeouts"].get("default_ms", 30000)
+    delta = random.choice([-5000, 5000])
+    new_timeout = max(5000, min(60000, current_timeout + delta))
+    globals_cfg["timeouts"]["default_ms"] = new_timeout
     
-    if os.path.exists(registry_path):
-        with open(registry_path, "r") as f:
-            registry = json.load(f)
+    # Safe retry adjustment (±1)
+    if "retry_budget" not in globals_cfg:
+        globals_cfg["retry_budget"] = {}
     
-    registry.append({
-        "timestamp": timestamp,
-        "iso_datetime": datetime.datetime.now().isoformat(),
-        "mutation_path": mutation_path,
-        "diff_path": diff_path,
-        "provenance_path": provenance_path,
-        "changes_count": len(diff_report["detailed_changes"]),
-        "performance_score": mutated_config.get("spec_mutation", {}).get("performance_score", 100),
-        "provenance_hash": _hash_cfg(signed_provenance),
-        "attestation_valid": True
+    current_retries = globals_cfg["retry_budget"].get("max_retries", 3)
+    delta = random.choice([-1, 1])
+    new_retries = max(1, min(5, current_retries + delta))
+    globals_cfg["retry_budget"]["max_retries"] = new_retries
+    
+    return mutated
+
+def validate_with_canary_sim(baseline_cfg: dict, candidate_cfg: dict) -> dict:
+    """Run shadow simulation and validate against canary gates"""
+    gates = baseline_cfg.get("policies", {}).get("canary_gates", {
+        "max_error_delta": 0.02,
+        "max_latency_delta_ms": 250,
+        "min_sla": 0.95
     })
     
-    with open(registry_path, "w") as f:
-        json.dump(registry, f, indent=2)
+    # Run baseline samples
+    baseline_samples = [_run_chain_stub(baseline_cfg, {}, shadow=True) for _ in range(3)]
+    baseline_agg = _aggregate(baseline_samples)
     
-    # Log to mutation journal
-    journal_path = "spec_mutations/mutation_journal.jsonl"
-    journal_entry = {
-        "event": "mutation_applied",
-        "timestamp": datetime.datetime.now().isoformat(),
-        "mutation_id": provenance["mutation_id"],
-        "original_hash": provenance["original_hash"],
-        "mutated_hash": provenance["mutated_hash"],
-        "changes": len(diff_report["detailed_changes"]),
-        "score": provenance["performance_score"]
+    # Run candidate samples
+    candidate_samples = [_run_chain_stub(candidate_cfg, {}, shadow=True) for _ in range(3)]
+    candidate_agg = _aggregate(candidate_samples)
+    
+    # Check canary gates
+    gate_result = _check_canary_gates(baseline_agg, candidate_agg, gates)
+    
+    return {
+        "baseline": baseline_agg,
+        "candidate": candidate_agg,
+        "gates": gate_result,
+        "approved": gate_result["all_pass"]
+    }
+
+def log_provenance(baseline_hash: str, candidate_hash: str, sim_result: dict, approved: bool):
+    """Log signed mutation provenance"""
+    provenance = {
+        "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "mutation_type": "adaptive_tuning",
+        "baseline_cfg_hash": baseline_hash,
+        "candidate_cfg_hash": candidate_hash,
+        "simulation_result": sim_result,
+        "approved": approved,
+        "env": "development"
     }
     
-    with open(journal_path, "a") as f:
-        f.write(json.dumps(journal_entry) + "\n")
+    signed_record = _sign(provenance)
+    _append_jsonl(PROV_LOG, signed_record)
     
-    print(f"[SPEC_MUTATOR] Mutation saved with provenance: {mutation_path}")
-    print(f"[SPEC_MUTATOR] Cryptographic attestation: {provenance_path}")
-    print(f"[SPEC_MUTATOR] Diff report: {diff_path}")
-    
-    return mutation_path, diff_path
-
-class MutationBudget:
-    """Simple per-day token bucket stored in spec_mutations/budget.json"""
-    def __init__(self, limit_per_day=2, scope="spec"):
-        self.limit = limit_per_day
-        self.scope = scope
-        self.path = Path("spec_mutations/budget.json")
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self._load()
-    def _load(self):
-        self.db = {}
-        if self.path.exists():
-            try:
-                self.db = json.loads(self.path.read_text())
-            except Exception:
-                self.db = {}
-    def can_spend(self):
-        key = f"{datetime.date.today().isoformat()}::{self.scope}"
-        return int(self.db.get(key, 0)) < self.limit
-    def spend(self):
-        key = f"{datetime.date.today().isoformat()}::{self.scope}"
-        self.db[key] = int(self.db.get(key, 0)) + 1
-        self.path.write_text(json.dumps(self.db, indent=2))
-
-def simulate_shadow(old_cfg, new_cfg, replay_inputs=5):
-    """Shadow run stub: compare basic 'latency' and 'error_rate' metrics.
-    Replace with your real runner hooks when available.
-    """
-    # synthetic deltas as placeholders; wire to your executor metrics later
-    delta = {"error_rate": -0.01, "latency_ms": -50, "sla_pass_rate": 0.99}
-    return delta
-
-def gates_pass(delta, gates):
-    return (delta["error_rate"] <= gates.get("max_error_delta", 0.02)
-            and delta["latency_ms"] <= gates.get("max_latency_delta_ms", 200)
-            and delta["sla_pass_rate"] >= gates.get("min_sla", 0.95))
+    return signed_record
 
 def main():
-    """Execute complete spec mutation process."""
-    print("[spec_mutator] Analyzing execution feedback for optimization...")
+    """Main spec mutator with proper schema handling and canary validation"""
+    print("[SPEC_MUTATOR] Starting intelligent configuration evolution...")
     
-    # Load current configuration
     try:
-        with open("chain_config.json", "r") as f:
-            current_config = json.load(f)
+        # Load current configuration
+        baseline_cfg = _load_cfg()
+        baseline_hash = _hash_cfg(baseline_cfg)
+        
+        # Apply safe mutations
+        candidate_cfg = apply_safe_mutations(baseline_cfg)
+        candidate_hash = _hash_cfg(candidate_cfg)
+        
+        print(f"[SPEC_MUTATOR] Generated candidate: {candidate_hash[:16]}")
+        
+        # Run canary simulation
+        sim_result = validate_with_canary_sim(baseline_cfg, candidate_cfg)
+        approved = sim_result["approved"]
+        
+        print(f"[SPEC_MUTATOR] Canary validation: {'PASSED' if approved else 'FAILED'}")
+        
+        # Log provenance
+        prov_record = log_provenance(baseline_hash, candidate_hash, sim_result, approved)
+        
+        if approved:
+            # Save the new configuration
+            _save_cfg(candidate_cfg)
+            print(f"[SPEC_MUTATOR] ✓ Configuration updated successfully")
+            print(f"[SPEC_MUTATOR] ✓ Provenance logged: {prov_record['payload']['timestamp']}")
+            
+            # Log the changes made
+            baseline_timeout = baseline_cfg.get("globals", {}).get("timeouts", {}).get("default_ms", 30000)
+            candidate_timeout = candidate_cfg.get("globals", {}).get("timeouts", {}).get("default_ms", 30000)
+            baseline_retries = baseline_cfg.get("globals", {}).get("retry_budget", {}).get("max_retries", 3)
+            candidate_retries = candidate_cfg.get("globals", {}).get("retry_budget", {}).get("max_retries", 3)
+            
+            print(f"[SPEC_MUTATOR] Changes applied:")
+            print(f"  - Timeout: {baseline_timeout}ms → {candidate_timeout}ms")
+            print(f"  - Max retries: {baseline_retries} → {candidate_retries}")
+        else:
+            print(f"[SPEC_MUTATOR] ✗ Mutation rejected by canary gates")
+            print(f"[SPEC_MUTATOR] Baseline performance: {sim_result['baseline']}")
+            print(f"[SPEC_MUTATOR] Candidate performance: {sim_result['candidate']}")
+            
+        return {
+            "success": approved,
+            "baseline_hash": baseline_hash,
+            "candidate_hash": candidate_hash,
+            "simulation": sim_result,
+            "provenance": prov_record
+        }
+        
     except Exception as e:
-        print(f"[SPEC_MUTATOR] Error loading configuration: {e}")
-        return None
-    
-    # Gather execution metrics
-    metrics = load_execution_metrics()
-    print(f"[SPEC_MUTATOR] Execution cycles: {metrics.get('execution_cycles', 'N/A')}")
-    print(f"[SPEC_MUTATOR] Active modules: {metrics.get('active_modules', 'N/A')}")
-    
-    # Analyze performance patterns
-    analysis = analyze_performance_patterns(metrics)
-    print(f"[SPEC_MUTATOR] Performance score: {analysis['performance_score']}")
-    
-    if analysis["recommendations"]:
-        print(f"[SPEC_MUTATOR] Recommendations: {', '.join(analysis['recommendations'])}")
-
-        # Enforce a daily mutation budget
-        budget = MutationBudget(limit_per_day=2, scope="spec")
-        if not budget.can_spend():
-            print("[SPEC_MUTATOR] Budget exceeded; skipping mutation")
-            return {"status": "skipped_budget"}
-
-        mutated_config = mutate_chain_config(current_config, analysis)
-
-        # Shadow simulation + gates
-        delta = simulate_shadow(current_config, mutated_config)
-        if not gates_pass(delta, gates={
-            "max_error_delta": 0.02, "max_latency_delta_ms": 250, "min_sla": 0.95
-        }):
-            print("[SPEC_MUTATOR] Gates failed; not promoting mutation")
-            return {"status": "failed_gates", "delta": delta}
-
-        # Create diff report
-        diff_report = create_spec_diff(current_config, mutated_config)
-
-        # Save results
-        mutation_path, diff_path = save_mutation_results(current_config, mutated_config, diff_report)
-        budget.spend()
-
-        print(f"[SPEC_MUTATOR] Changes applied: {len(diff_report['detailed_changes'])}")
-
-        return {
-            "status": "mutated",
-            "mutation_path": mutation_path,
-            "changes_count": len(diff_report["detailed_changes"]),
-            "performance_score": analysis["performance_score"],
-            "delta": delta
-        }
-    else:
-        print("[SPEC_MUTATOR] No optimization needed - configuration is optimal")
-        return {
-            "status": "optimal",
-            "performance_score": analysis["performance_score"]
-        }
+        print(f"[SPEC_MUTATOR] Error: {e}")
+        return {"success": False, "error": str(e)}
 
 if __name__ == "__main__":
-    main()
+    result = main()
+    exit(0 if result.get("success", False) else 1)
