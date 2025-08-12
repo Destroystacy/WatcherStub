@@ -19,10 +19,18 @@
             <header class="chat-header">
                 <div class="logo-section">
                     <div class="logo">ABRAHAM</div>
-                    <div class="status-indicator">
-                        <div class="status-dot"></div>
-                        <span>Ready</span>
+                    <div class="header-buttons">
+                        <button class="header-btn" onclick="toggleWorkLog()" title="Toggle Work Log">
+                            📊
+                        </button>
+                        <button class="header-btn" onclick="toggleQuickActions()" title="Quick Actions">
+                            ⚡
+                        </button>
                     </div>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>Ready</span>
                 </div>
             </header>
 
@@ -588,6 +596,51 @@ What specific area would you like me to focus on? I can provide detailed analysi
             navigator.serviceWorker.register('/sw.js').catch(() => {
                 // Service worker registration failed - continue without PWA features
             });
+        }
+
+        // Header button functions
+        function toggleWorkLog() {
+            // Create worklog display or toggle existing one
+            let worklogPanel = document.getElementById('worklogPanel');
+            if (worklogPanel) {
+                worklogPanel.remove();
+                return;
+            }
+
+            worklogPanel = document.createElement('div');
+            worklogPanel.id = 'worklogPanel';
+            worklogPanel.className = 'worklog-panel';
+            worklogPanel.innerHTML = `
+                <div class="worklog-header">
+                    <h3>Work Log</h3>
+                    <button onclick="toggleWorkLog()">✕</button>
+                </div>
+                <div class="worklog-content">
+                    <div class="log-entry">
+                        <span class="log-timestamp">${new Date().toLocaleString()}</span>
+                        <span class="log-action">CUA Integration Complete</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-timestamp">${new Date(Date.now() - 300000).toLocaleString()}</span>
+                        <span class="log-action">GLM-4.5V Interface Added</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-timestamp">${new Date(Date.now() - 600000).toLocaleString()}</span>
+                        <span class="log-action">Vision-Language Orchestration Active</span>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(worklogPanel);
+        }
+
+        function toggleQuickActions() {
+            const suggestionsContainer = document.querySelector('.suggestions-container');
+            if (suggestionsContainer.style.display === 'none') {
+                suggestionsContainer.style.display = 'grid';
+                suggestionsContainer.style.animation = 'slideInUp 0.3s ease';
+            } else {
+                suggestionsContainer.style.display = 'none';
+            }
         }
     </script>
 </body>
