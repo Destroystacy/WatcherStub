@@ -20,6 +20,9 @@
                 <div class="logo-section">
                     <div class="logo">ABRAHAM</div>
                     <div class="header-buttons">
+                        <button class="header-btn" onclick="copyToClipboard()" title="Copy to Clipboard">
+                            📋
+                        </button>
                         <button class="header-btn" onclick="toggleWorkLog()" title="Toggle Work Log">
                             📊
                         </button>
@@ -641,6 +644,46 @@ What specific area would you like me to focus on? I can provide detailed analysi
             } else {
                 suggestionsContainer.style.display = 'none';
             }
+        }
+
+        function copyToClipboard() {
+            // Get the latest conversation from the chat container
+            const messages = document.querySelectorAll('.message-content');
+            let conversationText = 'Abraham Conversation Export\n';
+            conversationText += '================================\n\n';
+            
+            messages.forEach((message, index) => {
+                const isAI = message.closest('.message-ai');
+                const speaker = isAI ? 'Abraham' : 'User';
+                conversationText += `${speaker}: ${message.textContent.trim()}\n\n`;
+            });
+            
+            conversationText += `\nExported on: ${new Date().toLocaleString()}`;
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(conversationText).then(() => {
+                // Show success notification
+                showClipboardNotification('Conversation copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                showClipboardNotification('Failed to copy to clipboard', 'error');
+            });
+        }
+
+        function showClipboardNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `clipboard-notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => notification.classList.add('show'), 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
         }
     </script>
 </body>
