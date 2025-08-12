@@ -8,15 +8,18 @@
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <style>
-        /* Abraham Mobile Agent Theme Tokens */
+        /* Abraham Mobile Agent Theme Tokens - Futuristic Cyberpunk */
         :root {
-          --bg: #2a0f14;
-          --card: #321219;
-          --text: #efe6c9;
-          --text-secondary: #d4c2a1;
-          --text-muted: #a08875;
-          --accent: #a24a5a;
-          --accent-hover: #8d3e4a;
+          --bg: #0a0a0a;
+          --bg-glass: rgba(10, 10, 10, 0.85);
+          --card: rgba(26, 26, 26, 0.9);
+          --card-glass: rgba(255, 255, 255, 0.05);
+          --text: #ffffff;
+          --text-secondary: #cccccc;
+          --text-muted: #888888;
+          --accent: #00ffff;
+          --accent-secondary: #ff00ff;
+          --accent-hover: #33ffff;
           --accent-light: rgba(162, 74, 90, 0.1);
           --success: #4a8860;
           --warning: #d4a052;
@@ -61,21 +64,59 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap');
+        
         body {
-          background-color: var(--bg);
+          background: var(--bg);
+          background-image: 
+            radial-gradient(circle at 20% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 40% 40%, rgba(0, 255, 255, 0.05) 0%, transparent 50%);
           color: var(--text);
           font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
           line-height: 1.6;
+          overflow-x: hidden;
         }
 
-        /* Component styles */
+        /* Futuristic Animations and Effects */
+        @keyframes neonPulse {
+          0% { opacity: 0.8; }
+          50% { opacity: 1; text-shadow: 0 0 10px var(--accent); }
+          100% { opacity: 0.8; }
+        }
+
+        @keyframes holographicShimmer {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+        }
+
+        @keyframes quantumFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-2px); }
+        }
+
+        /* Component styles with holographic effects */
         .card {
-          background: var(--card);
+          background: var(--card-glass);
+          backdrop-filter: blur(10px);
           border: 1px solid var(--border);
           border-radius: var(--radius);
           padding: var(--space-md);
           box-shadow: var(--shadow);
-          transition: all 0.2s ease;
+          transition: all 0.3s ease;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .card::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+          transition: left 0.5s;
         }
 
         .card:hover {
@@ -97,7 +138,12 @@
         .action-card:hover {
           border-color: var(--accent-color, var(--accent));
           transform: translateY(-2px);
-          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+          box-shadow: 0 8px 25px rgba(0, 255, 255, 0.15);
+          animation: quantumFloat 2s infinite ease-in-out;
+        }
+
+        .action-card:hover .action-icon {
+          animation: neonPulse 1.5s infinite;
         }
 
         .action-icon {
@@ -880,20 +926,39 @@
                 className: 'sticky top-0 z-50 p-4',
                 role: 'banner',
                 style: {
-                  background: 'rgba(42, 15, 20, 0.95)',
-                  backdropFilter: 'blur(10px)',
-                  borderBottom: '1px solid var(--border)'
+                  background: 'var(--bg-glass)',
+                  backdropFilter: 'blur(20px)',
+                  borderBottom: '1px solid var(--accent)',
+                  boxShadow: '0 4px 20px rgba(0, 255, 255, 0.1)'
                 }
               },
                 React.createElement('div', { className: 'flex items-center justify-between max-w-7xl mx-auto' },
                   React.createElement('div', { className: 'flex items-center space-x-3' },
-                    React.createElement('h1', { className: 'text-lg font-semibold text-[var(--accent)]' }, 'Abraham'),
+                    React.createElement('h1', { 
+                      className: 'text-lg font-semibold',
+                      style: {
+                        fontFamily: 'Orbitron, sans-serif',
+                        background: 'linear-gradient(45deg, var(--accent), var(--accent-secondary))',
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent',
+                        backgroundClip: 'text',
+                        animation: 'neonPulse 3s infinite'
+                      }
+                    }, '🤖 Abraham'),
                     React.createElement('div', { className: 'flex items-center space-x-2' },
                       React.createElement('div', { 
-                        className: `w-2 h-2 rounded-full ${isHealthy ? 'bg-[var(--success)]' : 'bg-[var(--error)]'}` 
+                        className: 'w-3 h-3 rounded-full',
+                        style: {
+                          background: isHealthy ? 'var(--accent)' : 'var(--error)',
+                          boxShadow: isHealthy ? '0 0 10px var(--accent)' : '0 0 10px var(--error)',
+                          animation: isHealthy ? 'neonPulse 2s infinite' : 'none'
+                        }
                       }),
-                      React.createElement('span', { className: 'text-sm text-[var(--text-muted)]' }, 
-                        isHealthy ? 'Online' : 'Offline'
+                      React.createElement('span', { 
+                        className: 'text-sm',
+                        style: { color: isHealthy ? 'var(--accent)' : 'var(--error)' }
+                      }, 
+                        isHealthy ? 'Neural Network Online' : 'System Offline'
                       )
                     )
                   ),
