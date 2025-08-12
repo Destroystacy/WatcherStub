@@ -1,0 +1,172 @@
+No worries—here’s the full Replit sign‑off again, clean and developer‑ready.
+
+⸻
+
+To: Replit — Abraham Mobile UI updates
+
+(logo, palette, typography, bare‑bones mode, desktop‑viewer toggle)
+
+0) Assets
+
+Logo (inline SVG, monotone). Save as /public/logo.svg (also OK to inline in header).
+
+<!-- /public/logo.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">
+  <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="64" cy="20" rx="18" ry="8"/>
+    <circle cx="64" cy="64" r="34"/>
+    <path d="M14 64h26m-26 12h22m-22-24h22"/>
+    <path d="M88 64h26m-22 12h22m-22-24h22"/>
+    <path d="M64 40c7 9 7 17 0 26-7-9-7-17 0-26z"/>
+    <path d="M64 92c4-7 4-13 0-20-4 7-4 13 0 20z"/>
+  </g>
+</svg>
+
+
+⸻
+
+1) Palette (darker, muted maroon)
+
+Merge into global CSS.
+
+:root{
+  --bg:#0e070a;          /* page */
+  --bg-2:#160a0e;        /* cards/dropdowns */
+  --accent:#5a1e29;      /* deep muted maroon */
+  --ink:#f3e7b6;         /* soft yellow */
+  --ink-dim:#cfc397;
+  --ring:#f3e7b61a;
+  --radius:14px;
+  --border:1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+  --shadow:0 8px 24px rgba(0,0,0,.35);
+}
+html,body{
+  background: radial-gradient(1200px 900px at 70% -20%, #1b0e13 0%, var(--bg) 44%);
+  color:var(--ink);
+}
+
+
+⸻
+
+2) Typography (sexier + fix iOS input font)
+
+Use Fraunces (display) + Epilogue (UI/body).
+
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600&family=Fraunces:opsz,wght@144..144,500;144..144,600&display=swap" rel="stylesheet">
+
+html{-webkit-text-size-adjust:100%; text-rendering:optimizeLegibility; font-synthesis:none;}
+body{font-family:"Epilogue",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif;}
+.h-display{font-family:"Fraunces",serif; letter-spacing:.01em;}
+input,textarea,button{font-family:"Epilogue",system-ui,-apple-system,sans-serif; line-height:1.25; font-size:16px;}
+::placeholder{color:color-mix(in oklab,var(--ink) 70%,transparent); opacity:.85;}
+
+
+⸻
+
+3) Bare‑bones opening (hide extras until first action)
+
+<section id="bareBones" class="bb-wrap">
+  <button id="brandBtn" class="brand-chip">
+    <img src="/logo.svg" alt="" class="logo-mini"/><span class="h-display">Abraham</span>
+  </button>
+  <p class="tag h-display">Self‑driving workflows for production</p>
+  <div class="input-wrap">
+    <input id="prompt" placeholder="Ask Abraham to help with your workflows…"/>
+    <button id="send" aria-label="Send">➔</button>
+  </div>
+</section>
+<main id="appShell" hidden></main>
+
+.bb-wrap{padding:32px 16px 18vh; display:flex; flex-direction:column; gap:18px;}
+.brand-chip{display:flex; align-items:center; gap:10px; padding:10px 14px; border:var(--border); border-radius:calc(var(--radius)-6px); background:transparent; color:var(--ink);}
+.logo-mini{height:22px}
+.tag{opacity:.9}
+.input-wrap{display:flex; gap:8px; background:#0c0609; border:var(--border); border-radius:calc(var(--radius)-6px); padding:8px;}
+.input-wrap input{flex:1; background:transparent; border:0; color:var(--ink); outline:none;}
+.input-wrap button{border:var(--border); background:var(--accent); color:var(--ink); border-radius:999px; width:44px; height:44px;}
+
+<script>
+const bare=document.getElementById('bareBones');
+const shell=document.getElementById('appShell');
+const promptEl=document.getElementById('prompt');
+const sendBtn=document.getElementById('send');
+function enterApp(){
+  bare.hidden=true; shell.hidden=false;
+  window.dispatchEvent(new CustomEvent('ui:enterApp'));
+}
+sendBtn.addEventListener('click',()=>{
+  if(!promptEl.value.trim()) return;
+  enterApp();
+  window.dispatchEvent(new CustomEvent('ui:sendPrompt',{detail:{text:promptEl.value}}));
+  promptEl.value="";
+});
+promptEl.addEventListener('keydown',e=>{ if(e.key==="Enter") sendBtn.click(); });
+</script>
+
+
+⸻
+
+4) Header logo dropdown
+
+Keep the new logo button in the header that opens a small status/tagline dropdown (you can reuse the version I sent earlier; unchanged besides palette).
+
+⸻
+
+5) Desktop‑viewer toggle (smooth bottom sheet)
+
+<button id="deskToggle" class="desk-toggle" aria-controls="deskSheet" aria-expanded="false">Desktop</button>
+<aside id="deskSheet" class="sheet" aria-hidden="true">
+  <div class="sheet-handle" role="button" aria-label="Close desktop viewer"></div>
+  <div class="sheet-body"><iframe id="deskFrame" src="/desktop" title="Abraham Desktop" loading="lazy"></iframe></div>
+</aside>
+
+.desk-toggle{position:fixed; right:14px; bottom:86px; z-index:60; background:var(--accent); color:var(--ink); border:var(--border); border-radius:999px; padding:10px 14px; box-shadow:var(--shadow);}
+.sheet{position:fixed; left:0; right:0; bottom:0; z-index:70; background:linear-gradient(180deg, color-mix(in oklab,var(--bg-2) 70%, black), var(--bg-2)); border-top:var(--border); border-radius:16px 16px 0 0; transform:translateY(100%); transition:transform .28s cubic-bezier(.22,.61,.36,1); max-height:88vh; display:flex; flex-direction:column; box-shadow:0 -10px 28px rgba(0,0,0,.45);}
+.sheet.open{transform:translateY(0)}
+.sheet-handle{align-self:center; margin:10px 0; width:48px; height:5px; border-radius:999px; background:color-mix(in oklab,var(--ink) 35%, transparent);}
+.sheet-body{flex:1; overflow:hidden; border-top:var(--border);}
+.sheet iframe{width:100%; height:100%; border:0; background:#000;}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+
+<script>
+(()=>{const t=document.getElementById('deskToggle'), s=document.getElementById('deskSheet');
+function open(){s.classList.add('open'); s.setAttribute('aria-hidden','false'); t.setAttribute('aria-expanded','true'); document.body.style.overscrollBehaviorY='contain';}
+function close(){s.classList.remove('open'); s.setAttribute('aria-hidden','true'); t.setAttribute('aria-expanded','false'); document.body.style.overscrollBehaviorY='';}
+t.addEventListener('click',()=>s.classList.contains('open')?close():open());
+s.querySelector('.sheet-handle').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&s.classList.contains('open'))close();});
+document.addEventListener('click',e=>{if(!s.contains(e.target)&&e.target!==t&&s.classList.contains('open'))close();});
+window.abrahamDesktop={open:open,close:close};})();
+</script>
+
+
+⸻
+
+6) Fix footer input font glitch (iOS)
+
+Already covered by:
+	•	font-size:16px on inputs,
+	•	-webkit-text-size-adjust:100%,
+	•	font-synthesis:none.
+Also ensure no parent applies transform to the footer; that blurs text.
+
+⸻
+
+7) Hide advanced features for now
+
+document.documentElement.dataset.features="minimal";
+
+:root [data-features="minimal"] .notif,
+:root [data-features="minimal"] .file-drop{ display:none !important; }
+
+
+⸻
+
+Definition of Done
+	•	SVG logo live in header + hero.
+	•	Palette = deeper/muted maroon; soft‑yellow copy readable.
+	•	Typography updated; bottom input renders cleanly on iOS.
+	•	Bare‑bones first view; full app reveals after first prompt.
+	•	Desktop viewer bottom sheet toggles smoothly (open/close, ESC, click‑outside).
+
+If you want, I can prep a tiny PR/diff against your repo—just share the filenames for your main HTML/CSS/JS.
