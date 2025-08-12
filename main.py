@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 WSGI entry point for deployment compatibility.
-This file provides a uvicorn-compatible entry point for the Flask app.
+This file provides a WSGI-compatible entry point for the Flask app.
+Compatible with Gunicorn, uWSGI, and other WSGI servers.
 """
 
 import os

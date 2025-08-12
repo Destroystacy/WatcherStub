@@ -104,14 +104,26 @@ The system supports multiple deployment scenarios:
 - `MANIFEST.in`: Ensures all necessary files are included in distribution packages
 
 **Deployment Fixes Applied (August 12, 2025)**:
-- Created WSGI-compatible main.py entry point for Cloud Run deployment
-- Updated pyproject.toml with proper project metadata and build system configuration
-- Added setup.py for deployment system compatibility
-- Included MANIFEST.in to ensure template and static files are packaged correctly
+- ✓ Created WSGI-compatible main.py entry point for Cloud Run deployment
+- ✓ Updated pyproject.toml with proper project metadata and build system configuration
+- ✓ Added setup.py for deployment system compatibility
+- ✓ Included MANIFEST.in to ensure template and static files are packaged correctly
+- ✓ **Fixed Critical Deployment Issues** (August 12, 2025):
+  - Created requirements.txt file with all dependencies extracted from pyproject.toml
+  - Added gunicorn>=21.2.0 for production WSGI server support
+  - Created wsgi.py as standard WSGI entry point for deployment systems
+  - Added Procfile for Heroku-style deployment compatibility
+  - Resolved deployment build command issues by providing proper requirements.txt
 
-The system can be deployed using:
-- `python main.py` (WSGI-compatible)
-- `python run.py` (Universal launcher)  
-- `python app.py` (Direct Flask)
+**Available Entry Points**:
+- `python main.py` (WSGI-compatible, primary deployment entry point)
+- `python run.py` (Universal launcher for development)  
+- `python app.py` (Direct Flask for local development)
+- `wsgi:application` (Standard WSGI callable for production servers)
+- `main:application` (Alternative WSGI callable)
+
+**Production Deployment**:
+- Gunicorn: `gunicorn --bind 0.0.0.0:$PORT main:application`
+- Manual: `python main.py` (respects PORT environment variable)
 
 All entry points bind to 0.0.0.0:5000 by default and respect the PORT environment variable for cloud deployment compatibility.

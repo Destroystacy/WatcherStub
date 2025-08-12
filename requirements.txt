@@ -1,0 +1,11 @@
+# Requirements extracted from installed packages for deployment compatibility
+# Generated: 2025-08-12
+
+Flask==3.1.1
+aiohttp==3.12.15
+flask-cors==6.0.1
+jsonschema-specifications==2025.4.1
+jsonschema==4.25.0
+psutil==7.0.0
+requests==2.32.4
+gunicorn>=21.2.0
