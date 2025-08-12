@@ -828,6 +828,11 @@ body {
 *[aria-label*="clipboard" i],
 .clipboard-button,
 #clipboard-button,
+.fab,
+.floating-action-button,
+*[class*="fab" i],
+*[class*="float" i],
+*[style*="position: fixed" i]:not(.neural-bg):not(.sidebar):not(.sidebar-toggle):not(.worklog-panel):not(.clipboard-notification):not(.chat-header),
 [id*="clipboard" i]:not(.clipboard-notification):not(.header-btn),
 [class*="clipboard" i]:not(.clipboard-notification):not(.header-btn),
 [data-action*="copy" i]:not(.header-btn) {
@@ -837,16 +842,35 @@ body {
   pointer-events: none !important;
 }
 
+/* Hide any bottom-right positioned elements that might be clipboard related */
+*[style*="bottom"][style*="right"]:not(.sidebar):not(.worklog-panel):not(.clipboard-notification) {
+  display: none !important;
+}
+
 /* Ensure our header clipboard button is prominent */
 .header-btn[onclick*="copyToClipboard"] {
-  background: rgba(0, 255, 255, 0.15) !important;
-  border: 1px solid var(--primary-cyan) !important;
-  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3) !important;
+  background: rgba(0, 255, 255, 0.2) !important;
+  border: 2px solid var(--primary-cyan) !important;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5), inset 0 0 10px rgba(0, 255, 255, 0.1) !important;
+  font-size: 1.2rem !important;
+  animation: clipboardPulse 2s ease-in-out infinite !important;
 }
 
 .header-btn[onclick*="copyToClipboard"]:hover {
-  background: rgba(0, 255, 255, 0.25) !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 6px 20px rgba(0, 255, 255, 0.4) !important;
+  background: rgba(0, 255, 255, 0.35) !important;
+  transform: translateY(-3px) scale(1.1) !important;
+  box-shadow: 0 8px 25px rgba(0, 255, 255, 0.6), inset 0 0 15px rgba(0, 255, 255, 0.2) !important;
+  animation: none !important;
+}
+
+@keyframes clipboardPulse {
+  0%, 100% { 
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5), inset 0 0 10px rgba(0, 255, 255, 0.1);
+    border-color: var(--primary-cyan);
+  }
+  50% { 
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.8), inset 0 0 15px rgba(0, 255, 255, 0.2);
+    border-color: rgba(0, 255, 255, 0.8);
+  }
 }
 

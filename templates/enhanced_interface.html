@@ -592,6 +592,40 @@ What specific area would you like me to focus on? I can provide detailed analysi
         // Initialize Abraham Interface
         document.addEventListener('DOMContentLoaded', () => {
             new AbrahamInterface();
+            
+            // Remove any floating action buttons or clipboard buttons that might be added by browser/extensions
+            const observer = new MutationObserver((mutations) => {
+                mutations.forEach((mutation) => {
+                    mutation.addedNodes.forEach((node) => {
+                        if (node.nodeType === 1) { // Element node
+                            // Check if it's a floating clipboard button
+                            if (node.matches && (
+                                node.matches('[class*="fab"]') || 
+                                node.matches('[class*="float"]') || 
+                                node.matches('.clipboard-button') ||
+                                node.matches('[data-action*="copy"]') ||
+                                (node.style && node.style.position === 'fixed' && 
+                                 node.style.bottom && node.style.right)
+                            )) {
+                                node.style.display = 'none';
+                                node.remove();
+                            }
+                            
+                            // Also check child elements
+                            const floatingElements = node.querySelectorAll('[class*="fab"], [class*="float"], .clipboard-button, [data-action*="copy"]');
+                            floatingElements.forEach(el => {
+                                el.style.display = 'none';
+                                el.remove();
+                            });
+                        }
+                    });
+                });
+            });
+            
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
         });
 
         // Progressive Web App features
@@ -647,6 +681,12 @@ What specific area would you like me to focus on? I can provide detailed analysi
         }
 
         function copyToClipboard() {
+            // Hide any floating clipboard elements that might exist
+            document.querySelectorAll('[class*="fab"], [class*="float"], .floating-action-button, .clipboard-button').forEach(el => {
+                el.style.display = 'none';
+                el.remove();
+            });
+            
             // Get the latest conversation from the chat container
             const messages = document.querySelectorAll('.message-content');
             let conversationText = 'Abraham Conversation Export\n';
@@ -663,10 +703,10 @@ What specific area would you like me to focus on? I can provide detailed analysi
             // Copy to clipboard
             navigator.clipboard.writeText(conversationText).then(() => {
                 // Show success notification
-                showClipboardNotification('Conversation copied to clipboard!');
+                showClipboardNotification('✅ Conversation copied to clipboard!');
             }).catch(err => {
                 console.error('Failed to copy: ', err);
-                showClipboardNotification('Failed to copy to clipboard', 'error');
+                showClipboardNotification('❌ Failed to copy to clipboard', 'error');
             });
         }
 
