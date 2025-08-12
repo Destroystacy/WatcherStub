@@ -1,0 +1,33 @@
+{
+  "sync_type": "registry",
+  "agent_name": "sync",
+  "sync_time": "2025-08-11T23:51:47.214551",
+  "data_checksums": {
+    "work_data": "14204065f248bd1a67e2de1d449ee5b3",
+    "log_data": "4cf8a64b3d26a22d124cd31070b8c5b2",
+    "config": "fce32afaba70240d1fc6a35ef898f873"
+  },
+  "sync_targets": [
+    "registry",
+    "backup"
+  ],
+  "last_sync_times": {
+    "registry": "2025-08-11T23:50:34.057215",
+    "backup": "2025-08-11T08:52:36.376343"
+  },
+  "sync_failures": {
+    "registry": 0,
+    "backup": 279
+  },
+  "system_status": {
+    "sync_agent_version": "1.0.0",
+    "sync_targets": [
+      "registry",
+      "backup"
+    ],
+    "sync_interval": 300,
+    "verification_enabled": true,
+    "batch_size": 100,
+    "total_sync_failures": 279
+  }
+}

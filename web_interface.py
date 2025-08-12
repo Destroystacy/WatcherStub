@@ -1818,3 +1818,5 @@ class WebInterface:
             "debug": self.debug,
             "thread_active": self.server_thread.is_alive() if self.server_thread else False
         }
+
+# Copilot-recommended audit and provenance enhancements

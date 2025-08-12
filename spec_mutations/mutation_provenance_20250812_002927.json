@@ -1,0 +1,16 @@
+{
+  "payload": {
+    "mutation_id": "mut_20250812_002927",
+    "timestamp": "2025-08-12T00:29:27.737534",
+    "original_hash": "sha256:b4052ed5bc31aa55c48bcab31083d71967bac4691cdf23a6784abc7c60f72ba3",
+    "mutated_hash": "sha256:c8f870aa63eb4ec182a699e5270df6c78e8e799d92536cd5786834f140a38310",
+    "changes_count": 0,
+    "performance_score": 85,
+    "applied_recommendations": [
+      "enable_retry_logic"
+    ],
+    "signer": "spec_mutator_v1.2"
+  },
+  "sig_alg": "HMAC-SHA256",
+  "sig": "64b2924ddbcb46d8a8e0430826e19db6fca11fd017c588795416b553a84ddba9"
+}

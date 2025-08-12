@@ -14,5 +14,16 @@
     "diff_path": "spec_mutations/mutation_diff_20250811_233928.json",
     "changes_count": 0,
     "performance_score": 85
+  },
+  {
+    "timestamp": "20250812_002927",
+    "iso_datetime": "2025-08-12T00:29:27.739938",
+    "mutation_path": "spec_mutations/chain_config_mutated_20250812_002927.json",
+    "diff_path": "spec_mutations/mutation_diff_20250812_002927.json",
+    "provenance_path": "spec_mutations/mutation_provenance_20250812_002927.json",
+    "changes_count": 0,
+    "performance_score": 85,
+    "provenance_hash": "sha256:b88a5f488b29a710537ea32ee088746d3db17ff11440c543d732cdbc155f91f5",
+    "attestation_valid": true
   }
 ]

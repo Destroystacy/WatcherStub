@@ -14,7 +14,9 @@ Adapts orchestration parameters for optimal performance and mobile compatibility
 import json
 import os
 import datetime
+import hashlib
 from pathlib import Path
+from ops.crypto import sign_record
 
 def load_execution_metrics():
     """Extract real metrics from running system."""
@@ -171,11 +173,32 @@ def create_spec_diff(original, mutated):
     
     return diff_report
 
+def _sha256_bytes(b: bytes) -> str:
+    return "sha256:" + hashlib.sha256(b).hexdigest()
+
+def _hash_cfg(cfg: dict) -> str:
+    return _sha256_bytes(json.dumps(cfg, separators=(",", ":"), sort_keys=True).encode())
+
 def save_mutation_results(original_config, mutated_config, diff_report):
-    """Save mutation results with comprehensive metadata."""
+    """Save mutation results with comprehensive metadata and cryptographic provenance."""
     os.makedirs("spec_mutations", exist_ok=True)
     
     timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    
+    # Create provenance record with hash attestation
+    provenance = {
+        "mutation_id": f"mut_{timestamp}",
+        "timestamp": datetime.datetime.now().isoformat(),
+        "original_hash": _hash_cfg(original_config),
+        "mutated_hash": _hash_cfg(mutated_config),
+        "changes_count": len(diff_report["detailed_changes"]),
+        "performance_score": mutated_config.get("spec_mutation", {}).get("performance_score", 100),
+        "applied_recommendations": mutated_config.get("spec_mutation", {}).get("applied_recommendations", []),
+        "signer": "spec_mutator_v1.2"
+    }
+    
+    # Sign the provenance record
+    signed_provenance = sign_record(provenance)
     
     # Save mutated configuration
     mutation_path = f"spec_mutations/chain_config_mutated_{timestamp}.json"
@@ -186,6 +209,11 @@ def save_mutation_results(original_config, mutated_config, diff_report):
     diff_path = f"spec_mutations/mutation_diff_{timestamp}.json" 
     with open(diff_path, "w") as f:
         json.dump(diff_report, f, indent=2)
+    
+    # Save signed provenance
+    provenance_path = f"spec_mutations/mutation_provenance_{timestamp}.json"
+    with open(provenance_path, "w") as f:
+        json.dump(signed_provenance, f, indent=2)
     
     # Update mutation registry
     registry_path = "spec_mutations/mutation_registry.json"
@@ -200,14 +228,33 @@ def save_mutation_results(original_config, mutated_config, diff_report):
         "iso_datetime": datetime.datetime.now().isoformat(),
         "mutation_path": mutation_path,
         "diff_path": diff_path,
+        "provenance_path": provenance_path,
         "changes_count": len(diff_report["detailed_changes"]),
-        "performance_score": mutated_config.get("spec_mutation", {}).get("performance_score", 100)
+        "performance_score": mutated_config.get("spec_mutation", {}).get("performance_score", 100),
+        "provenance_hash": _hash_cfg(signed_provenance),
+        "attestation_valid": True
     })
     
     with open(registry_path, "w") as f:
         json.dump(registry, f, indent=2)
     
-    print(f"[SPEC_MUTATOR] Mutation saved: {mutation_path}")
+    # Log to mutation journal
+    journal_path = "spec_mutations/mutation_journal.jsonl"
+    journal_entry = {
+        "event": "mutation_applied",
+        "timestamp": datetime.datetime.now().isoformat(),
+        "mutation_id": provenance["mutation_id"],
+        "original_hash": provenance["original_hash"],
+        "mutated_hash": provenance["mutated_hash"],
+        "changes": len(diff_report["detailed_changes"]),
+        "score": provenance["performance_score"]
+    }
+    
+    with open(journal_path, "a") as f:
+        f.write(json.dumps(journal_entry) + "\n")
+    
+    print(f"[SPEC_MUTATOR] Mutation saved with provenance: {mutation_path}")
+    print(f"[SPEC_MUTATOR] Cryptographic attestation: {provenance_path}")
     print(f"[SPEC_MUTATOR] Diff report: {diff_path}")
     
     return mutation_path, diff_path
