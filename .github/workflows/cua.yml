@@ -1,0 +1,85 @@
+name: CUA Worker — Build & Smoke
+
+on:
+  push:
+    paths:
+      - "workers/cua/**"
+      - ".github/workflows/cua.yml"
+  pull_request:
+    paths:
+      - "workers/cua/**"
+      - ".github/workflows/cua.yml"
+  workflow_dispatch:
+
+jobs:
+  node-smoke:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workers/cua
+    env:
+      # CI runs in mock mode (no real OpenAI calls)
+      MOCK_CUA: "1"
+      PORT: "8081"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: "workers/cua/package-lock.json"
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Start server (background)
+        run: node dist/server/index.js & echo $! > server.pid
+
+      - name: Wait for health
+        run: |
+          for i in {1..30}; do
+            curl -sf http://localhost:8081/healthz && break
+            sleep 1
+          done
+
+      - name: Create session
+        run: |
+          curl -s -X POST http://localhost:8081/cua/sessions \
+            -H 'content-type: application/json' \
+            -d '{"profile":"browser","name":"ci-smoke"}' | tee /tmp/session.json
+
+      - name: Run mock task
+        run: |
+          SID=$(jq -r '.session_id' /tmp/session.json)
+          curl -s -X POST http://localhost:8081/cua/sessions/$SID/run \
+            -H 'content-type: application/json' \
+            -d '{"task":"screenshot","args":{"url":"https://example.com"}}' | tee /tmp/run.json
+          RID=$(jq -r '.run_id' /tmp/run.json)
+          # poll up to ~15s
+          for i in {1..15}; do
+            curl -s http://localhost:8081/cua/runs/$RID | tee /tmp/run_state.json
+            STATUS=$(jq -r '.status' /tmp/run_state.json)
+            [ "$STATUS" = "SUCCESS" ] && break
+            [ "$STATUS" = "FAILURE" ] && exit 1
+            sleep 1
+          done
+          test "$STATUS" = "SUCCESS"
+
+      - name: Stop server
+        if: always()
+        run: kill $(cat server.pid) || true
+
+  docker-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workers/cua
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t abraham-cua:ci .

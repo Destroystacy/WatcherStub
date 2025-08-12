@@ -1,0 +1,394 @@
+Awesome—here are paste‑ready drafts for the trycua → Abraham absorption. These are lightweight, opinionated scaffolds you can drop into workers/cua/. They give you:
+	•	a Dockerized CUA worker (App‑Use profiles, REST shim)
+	•	a tiny TypeScript client that calls the OpenAI CUA tool
+	•	minimal sessions/run management so the mobile UI can hit /cua/* today
+
+If anything already exists in your repo, just diff/merge.
+
+⸻
+
+1) workers/cua/Dockerfile
+
+# Option A — base on trycua image (recommended)
+FROM ghcr.io/trycua/cua:latest AS base
+
+# App-use profiles (scoped desktops)
+COPY appuse /opt/appuse
+
+# --- App server layer (REST shim) ---
+FROM node:20-slim AS app
+WORKDIR /app
+
+# System deps (curl for health checks; tini for clean PID 1)
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl tini \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+COPY server ./server
+COPY client ./client
+COPY tsconfig.json ./
+
+# Build server (TS → JS)
+RUN npm run build
+
+ENV PORT=8081
+EXPOSE 8081
+
+# Copy trycua runtime from base image (binaries & default profiles)
+COPY --from=base /usr/local/bin /usr/local/bin
+COPY --from=base /usr/local/lib /usr/local/lib
+COPY --from=base /opt/appuse /opt/appuse
+
+ENTRYPOINT ["/usr/bin/tini","--"]
+CMD ["node","dist/server/index.js"]
+
+
+⸻
+
+2) workers/cua/package.json
+
+{
+  "name": "abraham-cua-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon --watch server --exec ts-node server/index.ts",
+    "build": "tsc -p .",
+    "start": "node dist/server/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "openai": "^4.53.0",
+    "pino": "^9.0.0",
+    "pino-pretty": "^11.2.2",
+    "uuid": "^9.0.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.12.12",
+    "nodemon": "^3.0.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}
+
+
+⸻
+
+3) workers/cua/tsconfig.json
+
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "module": "ES2020",
+    "moduleResolution": "Node",
+    "outDir": "dist",
+    "rootDir": ".",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": ["server/**/*.ts", "client/**/*.ts"]
+}
+
+
+⸻
+
+4) App‑Use profiles
+
+workers/cua/appuse/browser.yaml
+
+# Browser-only scoped desktop for safe PO scraping / portals.
+name: browser
+description: "Chromium-only desktop; clipboard, downloads enabled; no filesystem beyond /data."
+apps:
+  - chromium
+permissions:
+  network: true
+  clipboard: true
+  filesystem:
+    allow: ["/data"]
+    readonly: []
+limits:
+  cpu: "1"
+  memory: "1024Mi"
+env:
+  DOWNLOAD_DIR: "/data"
+
+(Optional) workers/cua/appuse/slack.yaml
+
+name: slack
+description: "Slack-only desktop for notifications / IssueOps."
+apps:
+  - slack
+permissions:
+  network: true
+  clipboard: false
+  filesystem:
+    allow: []
+    readonly: []
+limits:
+  cpu: "1"
+  memory: "1024Mi"
+
+
+⸻
+
+5) workers/cua/client/cua_client.ts (thin CUA caller)
+
+This wraps the OpenAI SDK Responses API with the computer‑use tool.
+Set OPENAI_API_KEY and OPENAI_CUA_MODEL (e.g., a model with computer‑use capability).
+
+import OpenAI from "openai";
+
+type CuaTask =
+  | { kind: "open_url"; url: string }
+  | { kind: "parse_po"; url: string; downloadDir?: string }
+  | { kind: "screenshot"; url: string };
+
+export class CUAClient {
+  private client: OpenAI;
+  private model: string;
+
+  constructor(apiKey = process.env.OPENAI_API_KEY!, model = process.env.OPENAI_CUA_MODEL!) {
+    if (!apiKey) throw new Error("OPENAI_API_KEY missing");
+    if (!model) throw new Error("OPENAI_CUA_MODEL missing");
+    this.client = new OpenAI({ apiKey });
+    this.model = model;
+  }
+
+  /** Create a new “computer session” instruction */
+  async runTask(task: CuaTask, profile: string) {
+    const sys = [
+      `You are a careful Computer-Use Agent running in a restricted "${profile}" desktop.`,
+      `Follow the task exactly. Save files to /data when needed. Keep steps minimal and explicit.`
+    ].join(" ");
+
+    const user = this.taskToUserMessage(task);
+
+    const resp = await this.client.responses.create({
+      model: this.model,
+      input: [
+        { role: "system", content: sys },
+        { role: "user", content: user }
+      ],
+      tools: [{ type: "computer_use" }], // <— CUA tool
+      temperature: 0.2,
+      max_output_tokens: 400
+    });
+
+    return resp;
+  }
+
+  private taskToUserMessage(task: CuaTask): string {
+    switch (task.kind) {
+      case "open_url":
+        return `Open ${task.url}. Confirm when the page is fully loaded. Then capture a screenshot and save to /data/home.png.`;
+      case "parse_po":
+        return `Open ${task.url}. Download all PO PDFs found on the page into ${task.downloadDir ?? "/data"}. Summarize the filenames and counts.`;
+      case "screenshot":
+        return `Open ${task.url}. After it loads, take a screenshot and save to /data/snap.png.`;
+    }
+  }
+}
+
+
+⸻
+
+6) REST shim
+
+workers/cua/server/sessions.ts
+
+import { randomUUID } from "node:crypto";
+
+export type Session = {
+  id: string;
+  profile: string; // "browser" | "slack" | ...
+  name?: string;
+  createdAt: string;
+  status: "READY" | "STOPPED";
+};
+
+export type Run = {
+  id: string;
+  sessionId: string;
+  task: any;
+  status: "QUEUED" | "STEP" | "SUCCESS" | "FAILURE";
+  steps: Array<{ ts: string; note: string }>;
+  artifacts: Array<{ name: string; path: string; kind: "screenshot" | "file" }>;
+  createdAt: string;
+};
+
+const sessions = new Map<string, Session>();
+const runs = new Map<string, Run>();
+
+export const SessionStore = {
+  create(profile: string, name?: string): Session {
+    const id = "s_" + randomUUID().slice(0, 6);
+    const s: Session = { id, profile, name, createdAt: new Date().toISOString(), status: "READY" };
+    sessions.set(id, s);
+    return s;
+  },
+  get(id: string) {
+    return sessions.get(id);
+  },
+  kill(id: string) {
+    const s = sessions.get(id);
+    if (s) s.status = "STOPPED";
+    sessions.delete(id);
+  }
+};
+
+export const RunStore = {
+  create(sessionId: string, task: any): Run {
+    const id = "r_" + randomUUID().slice(0, 6);
+    const r: Run = {
+      id, sessionId, task,
+      status: "QUEUED",
+      steps: [{ ts: new Date().toISOString(), note: "Queued" }],
+      artifacts: [],
+      createdAt: new Date().toISOString()
+    };
+    runs.set(id, r);
+    return r;
+  },
+  get(id: string) { return runs.get(id); },
+  setStatus(id: string, status: Run["status"], note?: string) {
+    const r = runs.get(id);
+    if (!r) return;
+    r.status = status;
+    if (note) r.steps.push({ ts: new Date().toISOString(), note });
+  }
+};
+
+workers/cua/server/index.ts
+
+import express from "express";
+import cors from "cors";
+import pino from "pino";
+import { z } from "zod";
+import { CUAClient } from "../client/cua_client.js";
+import { RunStore, SessionStore } from "./sessions.js";
+
+const log = pino({ transport: { target: "pino-pretty" } });
+const app = express();
+app.use(cors());
+app.use(express.json({ limit: "1mb" }));
+
+// Health
+app.get("/healthz", (_req, res) => res.json({ ok: true, service: "abraham-cua", ts: new Date().toISOString() }));
+
+// Create session
+app.post("/cua/sessions", (req, res) => {
+  const body = z.object({ profile: z.string().default("browser"), name: z.string().optional() }).parse(req.body);
+  const s = SessionStore.create(body.profile, body.name);
+  log.info({ s }, "session created");
+  // You could also boot a trycua VM here and return its VNC URL if needed.
+  res.status(201).json({ session_id: s.id, status: s.status });
+});
+
+// Kill session
+app.delete("/cua/sessions/:id", (req, res) => {
+  SessionStore.kill(req.params.id);
+  res.status(204).end();
+});
+
+// Run a task (calls OpenAI CUA tool via CUAClient)
+app.post("/cua/sessions/:id/run", async (req, res) => {
+  const body = z.object({
+    task: z.enum(["open_url", "parse_po", "screenshot"]),
+    args: z.record(z.any()).optional()
+  }).parse(req.body);
+
+  const session = SessionStore.get(req.params.id);
+  if (!session) return res.status(404).json({ error: "session not found" });
+
+  const run = RunStore.create(session.id, { kind: body.task, ...body.args });
+  res.status(202).json({ run_id: run.id, status: run.status });
+
+  try {
+    RunStore.setStatus(run.id, "STEP", "Starting CUA");
+    const client = new CUAClient();
+    // @ts-ignore
+    const r = await client.runTask({ kind: body.task, ...body.args }, session.profile);
+    // You can parse r.output for artifacts / messages and save them.
+    RunStore.setStatus(run.id, "SUCCESS", "Completed");
+  } catch (err: any) {
+    log.error(err, "CUA run failed");
+    RunStore.setStatus(run.id, "FAILURE", String(err?.message ?? err));
+  }
+});
+
+// Inspect a run
+app.get("/cua/runs/:runId", (req, res) => {
+  const run = RunStore.get(req.params.runId);
+  if (!run) return res.status(404).json({ error: "run not found" });
+  res.json(run);
+});
+
+const port = Number(process.env.PORT ?? 8081);
+app.listen(port, () => log.info(`CUA worker listening on :${port}`));
+
+
+⸻
+
+7) Environment variables
+
+Set these in Replit (or GitHub Actions → Secrets):
+	•	OPENAI_API_KEY — your OpenAI key
+	•	OPENAI_CUA_MODEL — a model with computer‑use capability (fill per your account)
+	•	PORT — optional (default 8081)
+
+⸻
+
+8) Frontend wiring (Abraham mobile UI)
+
+Map the buttons:
+	•	Trigger Execution → POST /cua/sessions → POST /cua/sessions/:id/run (task payload)
+	•	View/Export → GET /cua/runs/:runId (poll for SUCCESS|FAILURE)
+	•	Stop/Kill → DELETE /cua/sessions/:id
+
+Use the same optimistic‑row + drawer pattern we set earlier.
+
+⸻
+
+9) Local dev / Replit commands
+
+# inside workers/cua
+npm i
+npm run build
+npm start
+
+# health
+curl :8081/healthz
+
+# create session
+curl -X POST :8081/cua/sessions -H 'content-type: application/json' -d '{"profile":"browser","name":"po-parse"}'
+# => { "session_id":"s_ab12cd","status":"READY" }
+
+# run task (open + screenshot)
+curl -X POST :8081/cua/sessions/s_ab12cd/run -H 'content-type: application/json' -d '{
+  "task":"screenshot", "args":{"url":"https://example.com"}
+}'
+
+# check run
+curl :8081/cua/runs/r_123abc
+
+
+⸻
+
+10) Acceptance demo (what Replit should show)
+	1.	Create browser‑scoped session → returns session_id.
+	2.	Run screenshot or open_url → UI sees QUEUED → STEP → SUCCESS.
+	3.	GET /cua/runs/:id shows a short step log (and, later, artifacts).
+	4.	Kill the session → 204 and the UI removes it.
+
+⸻
+
+If you want, I can also add a GitHub Action (.github/workflows/cua.yml) that builds this worker and runs a headless smoke (hit /healthz, create session, run open_url against example.com).

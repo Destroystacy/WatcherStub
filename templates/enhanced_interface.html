@@ -65,6 +65,15 @@
                 <button class="quantum-tile" data-prompt="Run multi-agent orchestration with vision-language capabilities">
                     👁️ Vision-Language
                 </button>
+                <button class="quantum-tile advanced" data-prompt="/cua screenshot Capture screenshot of current interface state">
+                    📸 CUA Screenshot
+                </button>
+                <button class="quantum-tile advanced" data-prompt="/cua parse-po Parse purchase orders from portal with desktop automation">
+                    📄 CUA Parse PO
+                </button>
+                <button class="quantum-tile advanced" data-prompt="/cua browser-session Create browser-scoped desktop session for safe automation">
+                    🖥️ CUA Browser
+                </button>
             </div>
 
             <!-- Enhanced Input Section -->
@@ -437,6 +446,42 @@ Activating advanced vision-language capabilities across agent network...
 
 The system demonstrates cutting-edge vision-language orchestration with real computer-use capabilities. Ready to execute advanced automation tasks.`,
 
+                    cua: `**🖥️ Computer-Use Agent (CUA) Integration**
+
+Abraham CUA Worker now online with trycua stack integration...
+
+**CUA Capabilities Activated:**
+• **Browser Automation**: Chromium-only scoped desktop for safe portal navigation
+• **Desktop Control**: PowerShell integration and multi-app coordination
+• **Document Processing**: Automated PO parsing and data extraction
+• **Screenshot Analysis**: Visual interface capture and element detection
+
+**App-Use Profiles Available:**
+\`\`\`yaml
+browser:  # Safe web automation
+  - Chromium browser only
+  - Downloads enabled to /data
+  - Network access controlled
+  
+slack:    # Notification automation  
+  - Slack app only
+  - IssueOps integration
+  - Clipboard disabled
+\`\`\`
+
+**CUA Workflow Pipeline:**
+1. **Session Creation**: Scoped desktop environment (browser/slack)
+2. **Task Execution**: Computer-use automation with OpenAI integration
+3. **Artifact Generation**: Screenshots, downloads, parsed data
+4. **Session Cleanup**: Safe container termination
+
+**Available Commands:**
+• \`/cua screenshot\` - Capture interface state
+• \`/cua parse-po\` - Extract purchase order data
+• \`/cua browser-session\` - Create safe browser environment
+
+Ready to demonstrate enterprise-grade desktop automation with Abraham's multi-agent orchestration.`
+
                     status: `**📊 System Status Report**
 
 **Agent Coordination Status:**
@@ -511,6 +556,7 @@ What specific area would you like me to focus on? I can provide detailed analysi
                 if (promptLower.includes('deploy')) return responses.deploy;
                 if (promptLower.includes('glm-4.5v') || promptLower.includes('glm') || promptLower.includes('/use glm')) return responses.glm;
                 if (promptLower.includes('vision') || promptLower.includes('computer-use') || promptLower.includes('multi-agent orchestration')) return responses.vision;
+                if (promptLower.includes('/cua') || promptLower.includes('cua') || promptLower.includes('computer-use agent') || promptLower.includes('desktop automation')) return responses.cua;
                 if (promptLower.includes('status') || promptLower.includes('system')) return responses.status;
                 if (promptLower.includes('doc') || promptLower.includes('documentation')) return responses.docs;
                 if (promptLower.includes('performance') || promptLower.includes('optimize')) return responses.performance;

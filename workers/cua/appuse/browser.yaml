@@ -1,0 +1,16 @@
+# Browser-only scoped desktop for safe PO scraping / portals.
+name: browser
+description: "Chromium-only desktop; clipboard, downloads enabled; no filesystem beyond /data."
+apps:
+  - chromium
+permissions:
+  network: true
+  clipboard: true
+  filesystem:
+    allow: ["/data"]
+    readonly: []
+limits:
+  cpu: "1"
+  memory: "1024Mi"
+env:
+  DOWNLOAD_DIR: "/data"

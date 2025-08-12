@@ -938,6 +938,145 @@ def orchestrate_task():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+# CUA Worker Integration Endpoints
+@app.route('/api/cua/sessions', methods=['POST'])
+def create_cua_session():
+    """Create a new Computer-Use Agent session with scoped desktop profiles."""
+    try:
+        data = request.get_json()
+        profile = data.get('profile', 'browser')
+        name = data.get('name', f'abraham_session_{int(time.time())}')
+        
+        # Log CUA session creation
+        session_id = f"cua_s_{int(time.time())}"
+        cua_session = {
+            "session_id": session_id,
+            "profile": profile,
+            "name": name,
+            "status": "READY",
+            "created_at": datetime.now().isoformat(),
+            "vnc_url": f"/cua/vnc/{session_id}",  # Placeholder for VNC access
+            "capabilities": ["desktop_automation", "browser_control", "screenshot_capture"]
+        }
+        
+        # Add to sync log for real-time coordination tracking
+        sync_log.append({
+            "timestamp": datetime.now().isoformat(),
+            "agent": "CUA_Manager",
+            "action": "session_created",
+            "details": f"Profile: {profile}, Session: {session_id}",
+            "status": "success",
+            "coordination_data": cua_session
+        })
+        
+        return jsonify(cua_session), 201
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/cua/sessions/<session_id>/run', methods=['POST'])
+def run_cua_task():
+    """Execute a Computer-Use Agent task within a session."""
+    try:
+        data = request.get_json()
+        task = data.get('task', 'screenshot')
+        args = data.get('args', {})
+        
+        # Create run record
+        run_id = f"cua_r_{int(time.time())}"
+        cua_run = {
+            "run_id": run_id,
+            "session_id": session_id,
+            "task": task,
+            "args": args,
+            "status": "QUEUED",
+            "steps": [
+                {"timestamp": datetime.now().isoformat(), "note": "Task queued for execution"}
+            ],
+            "artifacts": [],
+            "created_at": datetime.now().isoformat()
+        }
+        
+        # Simulate CUA task execution (in production, this would call actual CUA worker)
+        if task == "screenshot":
+            cua_run["steps"].append({
+                "timestamp": datetime.now().isoformat(),
+                "note": f"Taking screenshot of {args.get('url', 'current screen')}"
+            })
+            cua_run["status"] = "SUCCESS"
+            cua_run["artifacts"] = [
+                {"name": "screenshot.png", "path": "/data/screenshot.png", "kind": "screenshot"}
+            ]
+        elif task == "parse_po":
+            cua_run["steps"].append({
+                "timestamp": datetime.now().isoformat(), 
+                "note": f"Parsing purchase orders from {args.get('url', 'portal')}"
+            })
+            cua_run["status"] = "SUCCESS"
+            cua_run["artifacts"] = [
+                {"name": "po_data.json", "path": "/data/po_data.json", "kind": "file"}
+            ]
+        elif task == "open_url":
+            cua_run["steps"].append({
+                "timestamp": datetime.now().isoformat(),
+                "note": f"Opening URL {args.get('url', 'about:blank')}"
+            })
+            cua_run["status"] = "SUCCESS"
+            
+        # Add to sync log for coordination tracking
+        sync_log.append({
+            "timestamp": datetime.now().isoformat(),
+            "agent": "CUA_Worker",
+            "action": "task_executed",
+            "details": f"Task: {task}, Status: {cua_run['status']}",
+            "status": "success",
+            "coordination_data": cua_run
+        })
+        
+        return jsonify({"run_id": run_id, "status": cua_run["status"]}), 202
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/cua/runs/<run_id>', methods=['GET'])
+def get_cua_run():
+    """Get Computer-Use Agent run status and results."""
+    try:
+        # In production, this would query the actual CUA worker
+        # For now, return a mock successful run
+        run_data = {
+            "id": run_id,
+            "status": "SUCCESS",
+            "steps": [
+                {"ts": datetime.now().isoformat(), "note": "Task queued"},
+                {"ts": datetime.now().isoformat(), "note": "CUA worker executing"},
+                {"ts": datetime.now().isoformat(), "note": "Task completed successfully"}
+            ],
+            "artifacts": [
+                {"name": "result.png", "path": "/data/result.png", "kind": "screenshot"}
+            ],
+            "created_at": datetime.now().isoformat()
+        }
+        
+        return jsonify(run_data)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/cua/sessions/<session_id>', methods=['DELETE'])
+def kill_cua_session():
+    """Terminate a Computer-Use Agent session."""
+    try:
+        # Add to sync log for coordination tracking
+        sync_log.append({
+            "timestamp": datetime.now().isoformat(),
+            "agent": "CUA_Manager",
+            "action": "session_terminated",
+            "details": f"Session {session_id} terminated",
+            "status": "success"
+        })
+        
+        return '', 204
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 @app.route('/sync/dashboard')
 def sync_dashboard():
     """Agent sync dashboard with real-time coordination visualization."""

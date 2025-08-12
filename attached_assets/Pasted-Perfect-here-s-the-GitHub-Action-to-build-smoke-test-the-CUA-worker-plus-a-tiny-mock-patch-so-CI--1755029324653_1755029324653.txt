@@ -1,0 +1,126 @@
+Perfect—here’s the GitHub Action to build + smoke‑test the CUA worker, plus a tiny mock patch so CI can run without real CUA calls.
+
+1) Minimal CI workflow
+
+Save as .github/workflows/cua.yml in your repo.
+
+name: CUA Worker — Build & Smoke
+
+on:
+  push:
+    paths:
+      - "workers/cua/**"
+      - ".github/workflows/cua.yml"
+  pull_request:
+    paths:
+      - "workers/cua/**"
+      - ".github/workflows/cua.yml"
+  workflow_dispatch:
+
+jobs:
+  node-smoke:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workers/cua
+    env:
+      # CI runs in mock mode (no real OpenAI calls)
+      MOCK_CUA: "1"
+      PORT: "8081"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: "workers/cua/package-lock.json"
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Start server (background)
+        run: node dist/server/index.js & echo $! > server.pid
+
+      - name: Wait for health
+        run: |
+          for i in {1..30}; do
+            curl -sf http://localhost:8081/healthz && break
+            sleep 1
+          done
+
+      - name: Create session
+        run: |
+          curl -s -X POST http://localhost:8081/cua/sessions \
+            -H 'content-type: application/json' \
+            -d '{"profile":"browser","name":"ci-smoke"}' | tee /tmp/session.json
+
+      - name: Run mock task
+        run: |
+          SID=$(jq -r '.session_id' /tmp/session.json)
+          curl -s -X POST http://localhost:8081/cua/sessions/$SID/run \
+            -H 'content-type: application/json' \
+            -d '{"task":"screenshot","args":{"url":"https://example.com"}}' | tee /tmp/run.json
+          RID=$(jq -r '.run_id' /tmp/run.json)
+          # poll up to ~15s
+          for i in {1..15}; do
+            curl -s http://localhost:8081/cua/runs/$RID | tee /tmp/run_state.json
+            STATUS=$(jq -r '.status' /tmp/run_state.json)
+            [ "$STATUS" = "SUCCESS" ] && break
+            [ "$STATUS" = "FAILURE" ] && exit 1
+            sleep 1
+          done
+          test "$STATUS" = "SUCCESS"
+
+      - name: Stop server
+        if: always()
+        run: kill $(cat server.pid) || true
+
+  docker-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workers/cua
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t abraham-cua:ci .
+
+2) Tiny mock hook (so CI can pass without real OpenAI)
+
+Add this three‑line guard in workers/cua/server/index.ts inside the /cua/sessions/:id/run handler, right before constructing CUAClient():
+
+  // --- MOCK PATH FOR CI ---
+  if (process.env.MOCK_CUA === "1") {
+    RunStore.setStatus(run.id, "STEP", "Mocking CUA in CI");
+    await new Promise(r => setTimeout(r, 600));
+    RunStore.setStatus(run.id, "SUCCESS", "Mock completed");
+    return;
+  }
+  // --- END MOCK ---
+
+That’s it—CI will:
+	1.	build the worker
+	2.	boot the REST shim
+	3.	create a session, start a mock run, and verify it reaches SUCCESS
+	4.	(optionally) build the Docker image
+
+3) Replit / prod notes
+	•	In Replit or prod GitHub envs, do not set MOCK_CUA; set:
+	•	OPENAI_API_KEY
+	•	OPENAI_CUA_MODEL (your computer‑use capable model)
+	•	Mobile UI can now hit:
+	•	POST /cua/sessions → returns session_id
+	•	POST /cua/sessions/:id/run (e.g., { "task":"parse_po", "args":{...} })
+	•	GET /cua/runs/:run_id → poll for QUEUED → STEP → SUCCESS|FAILURE
+
+4) Acceptance (quick demo)
+	•	Push a branch → node-smoke turns green (mocked run succeeds).
+	•	Docker build completes.
+	•	In Replit (no MOCK_CUA), real CUA calls execute; UI shows live run states and artifacts when you wire them up.
+
+Want me to also drop a README snippet (“CUA Worker — Quick Start & CI”) you can paste into the repo?

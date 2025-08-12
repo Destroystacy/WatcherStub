@@ -1,0 +1,134 @@
+Absolutely—here’s a tight brief you can drop to Replit.
+
+To: Replit — “trycua” capability absorption for Abraham
+
+Objective: Stand up a Computer‑Use Agent (CUA) worker that Abraham can trigger from the mobile UI, using the trycua stack + OpenAI CUA API patterns. Add scoped “App‑Use” desktops for safer runs, and expose a minimal REST surface to the UI.
+
+⸻
+
+1) Pull in the right repos (fork or vendor)
+	•	Core container + UI launcher: trycua/cua (Dockerized CUA with quick starts). Use it as the base worker image.  ￼
+	•	CUA API usage patterns: openai/openai-cua-sample-app (multi‑env examples for calling the CUA tool). Vendor the client snippets.  ￼
+	•	Scoped desktops (“App‑Use”): trycua’s App‑Use profile (limit access to specific apps; ideal for PO parsing flows).  ￼
+	•	Orchestration option: langchain-ai/langgraph-cua-py (graph agent around CUA if you want planning/branches).  ￼
+	•	Demo/test patterns: openai/openai-testing-agent-demo (good reference for test‑case driven UI actions).  ￼
+
+⸻
+
+2) Worker layout (repo structure)
+
+abraham/
+├─ workers/
+│  └─ cua/
+│     ├─ Dockerfile           # FROM trycua/cua base + tools you need
+│     ├─ appuse/
+│     │  ├─ browser.yaml      # “Browser-only” profile (for PO portals)
+│     │  └─ slack.yaml        # “Slack-only” profile (IssueOps, alerts)
+│     ├─ client/
+│     │  ├─ cua_client.ts     # thin client -> OpenAI Responses + tool=cua
+│     │  └─ tasks.ts          # typed tasks (deploy, parse_po, screenshot…)
+│     └─ server/
+│        ├─ index.ts          # REST shim (see §3)
+│        └─ sessions.ts       # create/kill/list sessions, appuse profiles
+└─ .github/workflows/cua.yml   # CI build & smoketest (see §6)
+
+
+⸻
+
+3) Minimal REST shim (what the Abraham UI will call)
+
+Implement in workers/cua/server/index.ts:
+
+POST /cua/sessions
+{ "profile": "browser", "name": "po-parse" }
+→ 201 { "session_id": "s_123", "vnc_url": "...", "status": "READY" }
+
+POST /cua/sessions/:id/run
+{ "task": "parse_po", "args": { "url": "...", "download_dir": "/data" } }
+→ 202 { "run_id": "r_987", "status": "QUEUED" }
+
+GET  /cua/runs/:run_id
+→ 200 { "status": "STEP|SUCCESS|FAILURE", "steps":[...], "artifacts":[...] }
+
+DELETE /cua/sessions/:id
+→ 204
+
+	•	Under the hood, the client calls OpenAI Responses with the CUA tool (patterns from the sample app).  ￼
+	•	App‑Use selects a constrained desktop (browser‑only, Slack‑only, etc.).  ￼
+
+⸻
+
+4) App‑Use profiles (safety + precision)
+
+Create appuse/browser.yaml and appuse/slack.yaml that enable only the binaries you need, e.g. a Chromium‑only sandbox for PO scraping or a Slack‑only environment for notifications. App‑Use is an experimental feature in the trycua repo designed for lightweight, app‑scoped desktops.  ￼ ￼
+
+Why: reduces misclicks, improves trajectory, and keeps Abraham focused per task.
+
+⸻
+
+5) Orchestration hook (optional but recommended)
+
+If you want planning/branching around CUA, wrap calls with LangGraph CUA:
+	•	Build a small graph: plan → (cua_run) → verify → (retry or success) using langgraph-cua-py. This lib is designed for CUA systems with LangGraph.  ￼
+	•	Expose it as /cua/graph/run for longer workflows (e.g., login → download → parse → export).
+
+⸻
+
+6) CI build + smoke test (GitHub Actions)
+	•	Build: Docker image from workers/cua/Dockerfile (base = trycua image).  ￼
+	•	Smoketest: run a headless CUA session + a “hello world” task (e.g., open example.com, capture screenshot).
+	•	Artefacts: upload the screenshot + run logs.
+	•	For inspiration on agent CI demos, see OpenAI’s testing agent example.  ￼
+
+⸻
+
+7) Frontend wiring (Abraham mobile UI)
+
+Map your existing buttons to the new endpoints:
+	•	“Trigger Execution” → POST /cua/sessions (profile=browser) → POST /cua/sessions/:id/run (task=parse_po…)
+	•	“View/Export” → GET /cua/runs/:run_id → show artifacts; add “Export JSON/CSV”.
+	•	“Rollback/Stop” → DELETE /cua/sessions/:id.
+
+Use optimistic rows in the run list; stream logs via polling now, SSE later.
+
+⸻
+
+8) Secrets & isolation
+	•	Keep API keys (OpenAI, Slack, Drive) in Replit secrets / GitHub Encrypted Secrets.
+	•	Each CUA session runs in an isolated container (default trycua behavior via Docker).  ￼
+	•	Prefer App‑Use profiles by default for safety (browser‑only, etc.).  ￼
+
+⸻
+
+9) Developer commands
+
+# local (or Replit shell)
+docker build -t abraham-cua ./workers/cua
+docker run --rm -p 8081:8081 -e OPENAI_API_KEY=... abraham-cua
+
+# create a session
+curl -X POST :8081/cua/sessions -d '{"profile":"browser","name":"po-parse"}'
+# run a task
+curl -X POST :8081/cua/sessions/s_123/run -d '{"task":"parse_po","args":{"url":"https://…"}}'
+
+
+⸻
+
+10) Acceptance criteria (demo)
+	•	Create a browser‑scoped session; run a simple scripted action (open URL, screenshot).
+	•	UI shows QUEUED → STEP → SUCCESS/FAILURE, with an artifact preview.
+	•	Kill session cleans up process + container.
+	•	Optional: run the LangGraph route to show a plan → execute → verify cycle.  ￼
+
+⸻
+
+References (why these choices)
+	•	trycua/cua provides a Dockerized, “single‑command” path to spin up a Computer‑Use Agent UI/CLI—perfect base for our worker.  ￼
+	•	App‑Use brings scoped desktops (app‑limited VMs) to increase precision and safety.  ￼
+	•	OpenAI sample app shows canonical usage of the CUA tool via API across environments.  ￼
+	•	LangGraph CUA gives a ready scaffold for graph‑style orchestration if we want more than linear runs.  ￼
+	•	Testing agent demo illustrates agent + UI testing patterns you can reuse for CI smoke.  ￼
+
+⸻
+
+If you want, I can also draft the Dockerfile, an appuse/browser.yaml, and the tiny cua_client.ts that calls the CUA tool—ready to paste.

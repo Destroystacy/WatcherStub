@@ -1,0 +1,133 @@
+Got it — here’s the one-command mock demo setup so anyone (including Replit testers) can spin up the worker, run a fake session/task, and see the flow without needing OpenAI credentials.
+
+⸻
+
+1) Add mock demo script to package.json
+
+Inside workers/cua/package.json:
+
+"scripts": {
+  "dev": "nodemon --watch server --exec ts-node server/index.ts",
+  "build": "tsc -p .",
+  "start": "node dist/server/index.js",
+  "mock:demo": "MOCK_CUA=1 node dist/server/mock_demo.js"
+}
+
+
+⸻
+
+2) Create workers/cua/server/mock_demo.ts
+
+This file boots the server in mock mode, then calls its own API to simulate a full session.
+
+import { spawn } from "node:child_process";
+import fetch from "node-fetch";
+
+const port = process.env.PORT || "8081";
+
+async function sleep(ms: number) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+async function runDemo() {
+  console.log("🚀 Starting Abraham CUA Worker in MOCK mode...");
+  const server = spawn("node", ["dist/server/index.js"], {
+    env: { ...process.env, MOCK_CUA: "1", PORT: port },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+
+  server.stdout.on("data", (d) => process.stdout.write(d));
+  server.stderr.on("data", (d) => process.stderr.write(d));
+
+  await sleep(1000);
+
+  console.log("\n🩺 Checking health...");
+  const health = await fetch(`http://localhost:${port}/healthz`).then((r) => r.json());
+  console.log("Health:", health);
+
+  console.log("\n📦 Creating browser session...");
+  const session = await fetch(`http://localhost:${port}/cua/sessions`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ profile: "browser", name: "mock-demo" }),
+  }).then((r) => r.json());
+  console.log("Session:", session);
+
+  console.log("\n⚙️  Running mock screenshot task...");
+  const run = await fetch(`http://localhost:${port}/cua/sessions/${session.session_id}/run`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ task: "screenshot", args: { url: "https://example.com" } }),
+  }).then((r) => r.json());
+  console.log("Run queued:", run);
+
+  console.log("\n⏳ Polling run status...");
+  for (let i = 0; i < 10; i++) {
+    const state = await fetch(`http://localhost:${port}/cua/runs/${run.run_id}`).then((r) => r.json());
+    console.log(`Status: ${state.status}`, state.steps?.at(-1)?.note || "");
+    if (state.status === "SUCCESS" || state.status === "FAILURE") break;
+    await sleep(1000);
+  }
+
+  console.log("\n🛑 Killing session...");
+  await fetch(`http://localhost:${port}/cua/sessions/${session.session_id}`, { method: "DELETE" });
+  console.log("Session killed.");
+
+  console.log("\n✅ Mock demo completed.");
+  server.kill();
+}
+
+runDemo().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
+
+
+⸻
+
+3) Update tsconfig.json to include mock_demo.ts
+
+Inside workers/cua/tsconfig.json:
+
+"include": ["server/**/*.ts", "client/**/*.ts", "server/mock_demo.ts"]
+
+
+⸻
+
+4) Usage
+
+Once built, anyone can run:
+
+cd workers/cua
+npm run build
+npm run mock:demo
+
+Output will look like:
+
+🚀 Starting Abraham CUA Worker in MOCK mode...
+[info] CUA worker listening on :8081
+
+🩺 Checking health...
+Health: { ok: true, service: 'abraham-cua', ts: '2025-08-12T...' }
+
+📦 Creating browser session...
+Session: { session_id: 's_3abf29', status: 'READY' }
+
+⚙️  Running mock screenshot task...
+Run queued: { run_id: 'r_07c3d1', status: 'QUEUED' }
+
+⏳ Polling run status...
+Status: STEP Mocking CUA in CI
+Status: SUCCESS Mock completed
+
+🛑 Killing session...
+Session killed.
+
+✅ Mock demo completed.
+
+
+⸻
+
+This means anyone in Replit can see the entire run lifecycle in under 20 seconds without keys, and your GitHub Actions CI can reuse the same flow.
+
+Do you want me to also extend this so the mobile Abraham UI can detect MOCK_CUA and display a “Demo Mode” badge? That would make it obvious for testers when they’re seeing fake runs.

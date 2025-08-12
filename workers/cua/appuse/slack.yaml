@@ -1,0 +1,13 @@
+name: slack
+description: "Slack-only desktop for notifications / IssueOps."
+apps:
+  - slack
+permissions:
+  network: true
+  clipboard: false
+  filesystem:
+    allow: []
+    readonly: []
+limits:
+  cpu: "1"
+  memory: "1024Mi"
