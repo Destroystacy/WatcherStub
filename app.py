@@ -238,118 +238,54 @@ def evolution_dashboard():
 
 @app.route('/')
 def home():
-    """Root endpoint for health checks and main page."""
-    return render_template_string("""
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Orchestration System</title>
-        <style>
-            body {
-                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-                margin: 0;
-                padding: 20px;
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                color: white;
-                min-height: 100vh;
-            }
-            .container {
-                max-width: 800px;
-                margin: 0 auto;
-                text-align: center;
-            }
-            .card {
-                background: rgba(255, 255, 255, 0.1);
-                backdrop-filter: blur(10px);
-                border-radius: 15px;
-                padding: 30px;
-                margin: 20px 0;
-                border: 1px solid rgba(255, 255, 255, 0.2);
-            }
-            .status-indicator {
-                display: inline-block;
-                width: 12px;
-                height: 12px;
-                border-radius: 50%;
-                background-color: #00ff00;
-                margin-right: 8px;
-                animation: pulse 2s infinite;
-            }
-            @keyframes pulse {
-                0% { opacity: 1; }
-                50% { opacity: 0.5; }
-                100% { opacity: 1; }
-            }
-            .links {
-                display: flex;
-                justify-content: center;
-                gap: 15px;
-                flex-wrap: wrap;
-                margin-top: 20px;
-            }
-            .link-button {
-                background: rgba(255, 255, 255, 0.2);
-                color: white;
-                padding: 10px 20px;
-                text-decoration: none;
-                border-radius: 8px;
-                border: 1px solid rgba(255, 255, 255, 0.3);
-                transition: all 0.3s ease;
-            }
-            .link-button:hover {
-                background: rgba(255, 255, 255, 0.3);
-                transform: translateY(-2px);
-            }
-        </style>
-    </head>
-    <body>
-        <div class="container">
-            <div class="card">
-                <h1>🚀 Orchestration System</h1>
-                <p><span class="status-indicator"></span>System Running</p>
-                <p>Enterprise-grade autonomous orchestration platform with intelligent configuration evolution and robust safety mechanisms.</p>
-                
-                <div class="links">
-                    <a href="/api/status" class="link-button">📊 System Status</a>
-                    <a href="/api/agents" class="link-button">🤖 Agent Status</a>
-                    <a href="/api/health" class="link-button">💚 Health Check</a>
-                </div>
+    """Main conversation interface matching the desired format."""
+    try:
+        with open('templates/chat_interface.html', 'r') as f:
+            return f.read()
+    except FileNotFoundError:
+        # Fallback to simple interface if template not found
+        return render_template_string("""
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Abraham AI</title>
+            <link rel="stylesheet" href="/static/css/output.css">
+            <style>
+                body { 
+                    background-color: #1a1a1a; 
+                    color: #e0d5b7; 
+                    font-family: 'Inter Tight', sans-serif;
+                    margin: 0; padding: 0; min-height: 100vh;
+                    display: flex; align-items: center; justify-content: center;
+                }
+                .container { text-align: center; max-width: 600px; padding: 20px; }
+                .toggle-btn { 
+                    background: #C7A96B; color: #1a1a1a; border: none;
+                    padding: 12px 24px; border-radius: 8px; cursor: pointer;
+                    font-size: 16px; margin: 10px; transition: all 0.2s;
+                }
+                .toggle-btn:hover { background: #B89955; }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <h1>Abraham AI Orchestration System</h1>
+                <p>Choose your interface:</p>
+                <button class="toggle-btn" onclick="window.location.href='/abraham-operator'">
+                    🖥️ Full Operator Interface
+                </button>
+                <button class="toggle-btn" onclick="window.location.href='/evolution'">
+                    🧠 Evolution Dashboard
+                </button>
+                <button class="toggle-btn" onclick="window.location.href='/governance'">
+                    ⚖️ Governance Dashboard
+                </button>
             </div>
-            
-            <div class="card">
-                <h3>🛠️ Key Features</h3>
-                <ul style="text-align: left; display: inline-block;">
-                    <li>Autonomous module execution with comprehensive contract validation</li>
-                    <li>Dynamic policy enforcement and intelligent health monitoring</li>
-                    <li>Enterprise-grade deployment framework with shadow execution</li>
-                    <li>Advanced cryptographic integrity and mutation tracking</li>
-                    <li>Modular architecture supporting complex workflow management</li>
-                </ul>
-            </div>
-            
-            <div class="card">
-                <h3>🔒 Enhanced Audit & Compliance</h3>
-                <p>Enterprise-grade audit trail with cryptographic attestation and multi-signature governance</p>
-                <div class="links">
-                    <a href="/audit" class="link-button">Audit Dashboard</a>
-                    <a href="/governance" class="link-button">DAO Governance</a>
-                    <a href="/monitoring" class="link-button">System Monitoring</a>
-                    <a href="/evolution" class="link-button">Autonomous Evolution</a>
-                </div>
-                <ul style="text-align: left; display: inline-block; margin-top: 15px;">
-                    <li>HMAC-SHA256 cryptographic signing of all audit records</li>
-                    <li>Multi-signature workflow approval with M-of-N requirements</li>
-                    <li>DAO governance with multi-agent bundle lifecycle management</li>
-                    <li>Autonomous bundle evolution, retirement, and voting systems</li>
-                    <li>Real-time governance metrics and lineage tracking</li>
-                </ul>
-            </div>
-        </div>
-    </body>
-    </html>
-    """)
+        </body>
+        </html>
+        """)
 
 @app.route('/health')
 @app.route('/api/health')

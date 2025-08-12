@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abraham AI</title>
+    <link rel="stylesheet" href="/static/css/output.css">
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { 
+            background-color: #1a1a1a; 
+            color: #e0d5b7; 
+            font-family: 'Inter Tight', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .chat-thread {
+            background: #2d2d2d;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #3a3a3a;
+            overflow: hidden;
+        }
+        .thread-header {
+            background: #333;
+            padding: 16px;
+            border-bottom: 1px solid #3a3a3a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .thread-content {
+            padding: 16px;
+            background: #2a2a2a;
+        }
+        .thread-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .btn {
+            background: #444;
+            color: #e0d5b7;
+            border: 1px solid #555;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+        .btn:hover {
+            background: #555;
+            border-color: #666;
+        }
+        .btn-primary {
+            background: #C7A96B;
+            color: #1a1a1a;
+            border-color: #C7A96B;
+        }
+        .btn-primary:hover {
+            background: #B89955;
+            border-color: #B89955;
+        }
+        .status-working {
+            color: #7BA05B;
+        }
+        .status-complete {
+            color: #C7A96B;
+        }
+        .message-input {
+            background: #333;
+            border: 1px solid #555;
+            border-radius: 8px;
+            color: #e0d5b7;
+            padding: 12px;
+            width: 100%;
+            resize: vertical;
+            min-height: 40px;
+            font-family: inherit;
+        }
+        .message-input:focus {
+            outline: none;
+            border-color: #C7A96B;
+            box-shadow: 0 0 0 2px rgba(199, 169, 107, 0.2);
+        }
+        .input-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 8px;
+        }
+        .toggle-view {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        function ConversationInterface() {
+            const [threads, setThreads] = useState([
+                {
+                    id: 1,
+                    title: "Ensure system runs smoothly by fixing deployment issues",
+                    messages: [
+                        "is there a way to toggle into the phone version and the one we have here?",
+                        "i wanted to have a chat box with an agent in it"
+                    ],
+                    timeAgo: "28 minutes ago",
+                    expanded: true,
+                    actions: 15,
+                    status: "complete"
+                },
+                {
+                    id: 2,
+                    title: "Add mobile-responsive chat for an AI agent to the system",
+                    timeAgo: "3 minutes of work",
+                    expanded: false,
+                    actions: 1,
+                    status: "complete"
+                }
+            ]);
+            
+            const [currentMessage, setCurrentMessage] = useState("");
+            const [isWorking, setIsWorking] = useState(false);
+            const [showOperator, setShowOperator] = useState(false);
+            
+            const toggleThread = (id) => {
+                setThreads(threads.map(thread => 
+                    thread.id === id ? { ...thread, expanded: !thread.expanded } : thread
+                ));
+            };
+            
+            const handleSendMessage = async () => {
+                if (!currentMessage.trim() || isWorking) return;
+                
+                setIsWorking(true);
+                
+                // Add new thread for the message
+                const newThread = {
+                    id: Date.now(),
+                    title: currentMessage.substring(0, 60) + (currentMessage.length > 60 ? "..." : ""),
+                    messages: [currentMessage],
+                    timeAgo: "just now",
+                    expanded: true,
+                    actions: 0,
+                    status: "working"
+                };
+                
+                setThreads([newThread, ...threads]);
+                setCurrentMessage("");
+                
+                // Simulate processing
+                setTimeout(() => {
+                    setThreads(prev => prev.map(thread => 
+                        thread.id === newThread.id ? 
+                        { ...thread, status: "complete", actions: Math.floor(Math.random() * 10) + 1 } : 
+                        thread
+                    ));
+                    setIsWorking(false);
+                }, 2000);
+            };
+            
+            return (
+                <div className="min-h-screen bg-gray-900 text-gray-100 p-4 max-w-2xl mx-auto">
+                    <div className="toggle-view">
+                        <button 
+                            onClick={() => setShowOperator(!showOperator)}
+                            className="btn btn-primary"
+                        >
+                            {showOperator ? "💬 Chat View" : "🖥️ Operator View"}
+                        </button>
+                    </div>
+                    
+                    {showOperator ? (
+                        <div className="mt-16">
+                            <iframe 
+                                src="/abraham-operator" 
+                                width="100%" 
+                                height="800px"
+                                style={{border: 'none', borderRadius: '12px'}}
+                            />
+                        </div>
+                    ) : (
+                        <>
+                            <div className="mb-6 pb-20">
+                                {threads.map(thread => (
+                                    <div key={thread.id} className="chat-thread">
+                                        <div className="thread-header" onClick={() => toggleThread(thread.id)}>
+                                            <div>
+                                                <div className="text-sm opacity-75 mb-1">
+                                                    {thread.actions > 0 ? `${thread.messages?.length || 2} messages & ${thread.actions} actions` : `${thread.messages?.length || 1} message`}
+                                                </div>
+                                                <div className="font-medium">{thread.title}</div>
+                                            </div>
+                                            <div className="text-right">
+                                                <div className="text-sm opacity-75">{thread.timeAgo}</div>
+                                                <div className="text-xs">
+                                                    {thread.expanded ? '🔽' : '▶️'}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        {thread.expanded && (
+                                            <div className="thread-content">
+                                                {thread.messages?.map((msg, idx) => (
+                                                    <div key={idx} className="mb-3 p-3 bg-gray-800 rounded">
+                                                        {msg}
+                                                    </div>
+                                                ))}
+                                                
+                                                <div className="thread-actions">
+                                                    <button className="btn">
+                                                        ✅ Rollback here
+                                                    </button>
+                                                    <button className="btn">
+                                                        🔀 Changes
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+                            
+                            <div className="fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-700 p-4">
+                                <div className="max-w-2xl mx-auto">
+                                    {isWorking && (
+                                        <div className="mb-4 text-center">
+                                            <div className="status-working">⏳ Working...</div>
+                                            <div className="text-sm opacity-75">Message Agent...</div>
+                                        </div>
+                                    )}
+                                    
+                                    <textarea
+                                        value={currentMessage}
+                                        onChange={(e) => setCurrentMessage(e.target.value)}
+                                        placeholder="Message Agent..."
+                                        className="message-input"
+                                        rows="2"
+                                        onKeyPress={(e) => {
+                                            if (e.key === 'Enter' && !e.shiftKey) {
+                                                e.preventDefault();
+                                                handleSendMessage();
+                                            }
+                                        }}
+                                    />
+                                    
+                                    <div className="input-controls">
+                                        <button 
+                                            onClick={handleSendMessage}
+                                            disabled={!currentMessage.trim() || isWorking}
+                                            className="btn btn-primary"
+                                        >
+                                            📤
+                                        </button>
+                                        <button className="btn">🎤</button>
+                                        <button className="btn">⚙️</button>
+                                        <div className="flex-1 text-right">
+                                            <button className="btn">⏸️ Pause</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </>
+                    )}
+                </div>
+            );
+        }
+        
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<ConversationInterface />);
+    </script>
+</body>
+</html>
