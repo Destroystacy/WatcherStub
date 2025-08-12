@@ -10,15 +10,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
-        /* Enhanced Stacy House Theme: Deep Maroon + Soft Yellow */
+        /* Enhanced Stacy House Theme: Darker Muted Maroon + Soft Yellow */
         :root {
-          --bg: #12090e;          /* near-black maroon (enhanced) */
-          --bg-2: #1a0e14;        /* card surface (enhanced) */
-          --bg-glass: rgba(18, 9, 14, 0.8);
+          --bg: #0e070a;          /* dark background */
+          --bg-2: #160a0e;        /* darker muted maroon for cards/dropdowns */
+          --bg-glass: rgba(14, 7, 10, 0.8);
           --ink: #f3e7b6;         /* soft yellow (tooth) */
           --ink-dimmer: #cfc397;  /* enhanced dimmer */
-          --accent: #6e2833;      /* maroon highlight */
-          --accent-hover: #82303e;
+          --accent: #5a1e29;      /* muted deep maroon for highlights */
+          --accent-hover: #6e2833;
           --ring: #f3e7b61a;      /* focus halo */
           --radius: 14px;
           --radius-sm: 8px;
@@ -38,7 +38,7 @@
         }
 
         html, body {
-          background: radial-gradient(1200px 900px at 70% -20%, #221017 0%, var(--bg) 40%);
+          background: radial-gradient(1200px 900px at 70% -20%, #1b0e13 0%, var(--bg) 44%);
           color: var(--ink);
           font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
           font-feature-settings: "ss01" on, "liga" on;
@@ -56,53 +56,176 @@
           max-height: 100vh;
         }
 
+        /* Hairline */
+        .hr-hairline {
+          border: 0;
+          height: 1px;
+          opacity: 0.4;
+          background: linear-gradient(90deg, transparent, var(--ink-dimmer), transparent);
+        }
+
+        /* Enhanced Header */
         .header {
-          padding: var(--space-md);
-          background: var(--bg-glass);
-          backdrop-filter: blur(20px);
-          border-bottom: var(--border);
-          border-image: linear-gradient(90deg, transparent, var(--ink-dimmer), transparent) 1;
           position: sticky;
           top: 0;
-          z-index: 100;
-        }
-
-        .header-content {
+          z-index: 50;
           display: flex;
           align-items: center;
-          justify-content: space-between;
-          max-width: 1200px;
-          margin: 0 auto;
+          gap: 12px;
+          padding: 10px 14px;
+          background: linear-gradient(180deg, color-mix(in oklab, var(--bg) 85%, black), var(--bg));
+          border-bottom: var(--border);
         }
 
-        .brand {
+        .header-spacer {
+          flex: 1;
+        }
+
+        .logo-btn {
           display: flex;
           align-items: center;
-          gap: var(--space-sm);
-        }
-
-        .brand h1 {
-          font-size: 1.25rem;
-          font-weight: 600;
+          gap: 10px;
+          background: transparent;
+          border: var(--border);
+          padding: 8px 12px;
+          border-radius: calc(var(--radius) - 6px);
           color: var(--ink);
-          letter-spacing: -0.02em;
+          cursor: pointer;
+          box-shadow: none;
+          outline: none;
+          transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
 
-        .status-indicator {
+        .logo-btn:focus-visible {
+          box-shadow: 0 0 0 6px var(--ring);
+        }
+
+        .logo-btn:hover {
+          transform: translateY(-1px);
+        }
+
+        .logo-img {
+          height: 22px;
+          width: auto;
+        }
+
+        .logo-title {
+          font-weight: 600;
+          letter-spacing: 0.02em;
+        }
+
+        /* Enhanced Dropdown */
+        .dropdown {
+          position: absolute;
+          top: 56px;
+          left: 12px;
+          width: min(88vw, 300px);
+          background: linear-gradient(180deg, color-mix(in oklab, var(--bg-2) 70%, black), var(--bg-2));
+          border: var(--border);
+          border-radius: var(--radius);
+          box-shadow: var(--shadow);
+          padding: 10px;
+          display: none;
+        }
+
+        .dropdown.open {
+          display: block;
+          animation: ddIn 0.12s ease-out;
+        }
+
+        @keyframes ddIn {
+          from {
+            transform: translateY(-6px);
+            opacity: 0;
+          }
+          to {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .dropdown.open {
+            animation: none;
+          }
+        }
+
+        .dropdown-section {
+          padding: 8px 6px;
+        }
+
+        .dd-title {
+          display: block;
+          margin-bottom: 6px;
+        }
+
+        .dd-status {
           display: flex;
           align-items: center;
-          gap: var(--space-sm);
-          font-size: 0.875rem;
+          gap: 8px;
+          font-size: 0.92rem;
           color: var(--ink-dimmer);
         }
 
+        .dd-tagline {
+          color: var(--ink);
+          opacity: 0.9;
+          line-height: 1.3;
+        }
+
+        .dd-links {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+
+        .dd-link {
+          background: color-mix(in oklab, var(--accent) 35%, black);
+          border: var(--border);
+          color: var(--ink);
+          padding: 6px 10px;
+          border-radius: 999px;
+          font-size: 0.85rem;
+          cursor: pointer;
+        }
+
+        .dd-link:hover {
+          filter: brightness(1.08);
+        }
+
+        /* Status dot enhancements */
         .status-dot {
           width: 8px;
           height: 8px;
           border-radius: 50%;
-          background: var(--accent);
-          box-shadow: 0 0 10px var(--accent);
-          animation: statusPulse 2s infinite;
+          display: inline-block;
+        }
+
+        .status-dot.online {
+          background: #4ade80;
+        }
+
+        .status-dot.busy {
+          background: #facc15;
+        }
+
+        .status-dot.error {
+          background: #ef4444;
+        }
+
+        /* Scrim for mobile */
+        .dropdown-scrim {
+          position: fixed;
+          inset: 0;
+          backdrop-filter: blur(2px);
+          background: rgba(0, 0, 0, 0.25);
+        }
+
+        @media (min-width: 640px) {
+          .dropdown-scrim {
+            backdrop-filter: none;
+            background: transparent;
+          }
         }
 
         .main-content {
@@ -535,6 +658,7 @@
           const [dropdownOpen, setDropdownOpen] = useState(false);
           const [activeFilter, setActiveFilter] = useState('all');
           const [currentRunId, setCurrentRunId] = useState(null);
+          const [headerDropdownOpen, setHeaderDropdownOpen] = useState(false);
           const messagesRef = useRef(null);
           const inputRef = useRef(null);
           const dropdownRef = useRef(null);
@@ -655,22 +779,102 @@
             }
           };
 
+          // Header dropdown functions
+          const toggleHeaderDropdown = () => {
+            setHeaderDropdownOpen(!headerDropdownOpen);
+          };
+
+          const closeHeaderDropdown = () => {
+            setHeaderDropdownOpen(false);
+          };
+
+          // Handle outside clicks for dropdowns
+          useEffect(() => {
+            const handleClickOutside = (event) => {
+              if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                setDropdownOpen(false);
+              }
+            };
+            document.addEventListener('mousedown', handleClickOutside);
+            return () => document.removeEventListener('mousedown', handleClickOutside);
+          }, []);
+
+          // ESC key handler
+          useEffect(() => {
+            const handleKeyDown = (e) => {
+              if (e.key === 'Escape') {
+                if (headerDropdownOpen) closeHeaderDropdown();
+                if (dropdownOpen) setDropdownOpen(false);
+              }
+            };
+            document.addEventListener('keydown', handleKeyDown);
+            return () => document.removeEventListener('keydown', handleKeyDown);
+          }, [headerDropdownOpen, dropdownOpen]);
+
           return React.createElement('div', { className: 'app-container' },
-            // Header
+            // Enhanced Header with Logo Dropdown
             React.createElement('header', { className: 'header' },
-              React.createElement('div', { className: 'header-content' },
-                React.createElement('div', { className: 'brand' },
-                  React.createElement('h1', {}, 'Abraham — Operator'),
-                  React.createElement('div', { className: 'status-indicator' },
-                    React.createElement('div', { className: 'status-dot' }),
-                    React.createElement('span', {}, isHealthy ? 'Neural Network Online' : 'System Offline')
+              React.createElement('button', { 
+                id: 'logoBtn',
+                className: 'logo-btn',
+                'aria-haspopup': 'true',
+                'aria-expanded': headerDropdownOpen.toString(),
+                'aria-controls': 'headerDropdown',
+                onClick: toggleHeaderDropdown
+              },
+                React.createElement('span', { className: 'logo-title' }, 'Abraham')
+              ),
+              React.createElement('div', { className: 'header-spacer' })
+            ),
+
+            // Header Dropdown
+            React.createElement('div', { 
+              id: 'headerDropdown',
+              className: `dropdown ${headerDropdownOpen ? 'open' : ''}`,
+              role: 'menu',
+              'aria-label': 'Abraham menu'
+            },
+              React.createElement('div', { className: 'dropdown-section' },
+                React.createElement('strong', { className: 'dd-title' }, 'Abraham — Operator'),
+                React.createElement('div', { className: 'dd-status' },
+                  React.createElement('span', { 
+                    className: `status-dot ${isHealthy ? 'online' : 'error'}`, 
+                    'aria-hidden': 'true' 
+                  }),
+                  React.createElement('span', { className: 'status-text' }, 
+                    isHealthy ? 'Neural Network Online' : 'Neural Network Error'
                   )
-                ),
-                React.createElement('div', { style: { fontSize: '0.875rem', color: 'var(--ink-dimmer)' } },
-                  'Self-driving workflows for production'
                 )
+              ),
+              React.createElement('hr', { className: 'hr-hairline' }),
+              React.createElement('div', { className: 'dropdown-section dd-tagline' }, 
+                'Self-driving workflows for production'
+              ),
+              React.createElement('div', { className: 'dropdown-section dd-links' },
+                React.createElement('button', { 
+                  className: 'dd-link', 
+                  'data-action': 'docs',
+                  onClick: closeHeaderDropdown
+                }, 'Docs'),
+                React.createElement('button', { 
+                  className: 'dd-link', 
+                  'data-action': 'runs',
+                  onClick: closeHeaderDropdown
+                }, 'Recent runs'),
+                React.createElement('button', { 
+                  className: 'dd-link', 
+                  'data-action': 'settings',
+                  onClick: closeHeaderDropdown
+                }, 'Settings')
               )
             ),
+
+            // Click-outside backdrop
+            headerDropdownOpen && React.createElement('div', { 
+              id: 'ddScrim',
+              className: 'dropdown-scrim',
+              onClick: closeHeaderDropdown
+            }),
 
             // Main Content
             React.createElement('main', { className: 'main-content' },

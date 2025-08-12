@@ -1,0 +1,92 @@
+Here’s a direct sign-off you can give to Replit for this exact UI tweak:
+
+⸻
+
+To: Replit team — Abraham mobile agent interface (header redesign + color update)
+
+Scope: Adjust the top-left header area (currently showing “Abraham — Operator” + “Neural Network Online” + “Self-driving workflows for production”) so that:
+
+⸻
+
+1) Dropdown consolidation
+	•	Replace the three separate text blocks with a single logo/brand button at the top-left.
+	•	On click/tap, open a dropdown panel (or slide-over sheet on mobile) containing:
+	1.	Role/Status: “Abraham — Operator” + current status (“Neural Network Online” with colored status dot).
+	2.	Tagline: “Self-driving workflows for production.”
+	3.	Any Quick Links or profile/settings actions.
+	•	Dropdown styling:
+	•	Width: ~240px on mobile, ~300px on desktop.
+	•	Background: var(--bg-2) (new darker muted maroon, see color section below).
+	•	Rounded corners (var(--radius)).
+	•	Soft box-shadow (var(--shadow)).
+	•	Click outside or press Esc to close.
+
+Example HTML/JS stub
+
+<button id="logoBtn" class="logo-btn">
+  <img src="/logo.svg" alt="Abraham" height="28" />
+</button>
+<div id="headerDropdown" class="dropdown hidden">
+  <div class="dropdown-section">
+    <strong>Abraham — Operator</strong>
+    <span class="status-dot online"></span> Neural Network Online
+  </div>
+  <div class="dropdown-section">
+    Self-driving workflows for production
+  </div>
+</div>
+<script>
+  const btn = document.getElementById('logoBtn');
+  const dd = document.getElementById('headerDropdown');
+  btn.addEventListener('click',()=> dd.classList.toggle('hidden'));
+  document.addEventListener('click',(e)=>{
+    if(!dd.contains(e.target) && !btn.contains(e.target)) dd.classList.add('hidden');
+  });
+</script>
+
+
+⸻
+
+2) Color palette update (darker + muted maroon)
+
+Update theme tokens to make maroon deeper and less saturated, keeping contrast with soft yellow text.
+
+:root {
+  --bg: #0e070a;          /* dark background */
+  --bg-2: #160a0e;        /* darker muted maroon for cards/dropdowns */
+  --accent: #5a1e29;      /* muted deep maroon for highlights */
+  --ink: #f3e7b6;         /* soft yellow */
+  --ink-dim: #cfc397;
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+
+
+⸻
+
+3) Status dot improvement
+
+Add a small status dot next to “Neural Network Online” that changes color:
+	•	Green = Online
+	•	Amber = Busy
+	•	Red = Offline/Error
+
+.status-dot {
+  display:inline-block;
+  width:8px; height:8px;
+  border-radius:50%;
+  margin-right:6px;
+}
+.status-dot.online { background:#4ade80; }
+.status-dot.busy { background:#facc15; }
+.status-dot.error { background:#ef4444; }
+
+
+⸻
+
+✅ Deliverable:
+When this is complete, clicking the logo in the top-left reveals a dropdown with the current info + quick links, and the whole app uses the new darker/muted maroon palette.
+
+⸻
+
+Do you want me to also send Replit the full updated CSS and HTML for the dropdown so they can just paste it into your current build? That would make it plug-and-play.

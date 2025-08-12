@@ -1,0 +1,235 @@
+Perfect—here’s a plug‑and‑play bundle Replit can paste straight into your app. It replaces the circled header text with a logo button + dropdown and applies the darker, muted maroon palette. It’s mobile‑first, a11y‑friendly, and tiny.
+
+⸻
+
+Drop this into your index.html (near the top of <body>, inside your header/nav)
+
+<!-- HEADER: Logo + Dropdown -->
+<header class="abrahm-header">
+  <button id="logoBtn" class="logo-btn" aria-haspopup="true" aria-expanded="false" aria-controls="headerDropdown">
+    <img src="/logo.svg" alt="Abraham" class="logo-img" />
+    <span class="logo-title">Abraham</span>
+  </button>
+
+  <!-- optional quick actions can remain on the right if you have them -->
+  <div class="header-spacer"></div>
+</header>
+
+<!-- Dropdown panel -->
+<div id="headerDropdown" class="dropdown" role="menu" aria-label="Abraham menu">
+  <div class="dropdown-section">
+    <strong class="dd-title">Abraham — Operator</strong>
+    <div class="dd-status">
+      <span class="status-dot online" aria-hidden="true"></span>
+      <span class="status-text">Neural Network Online</span>
+    </div>
+  </div>
+
+  <hr class="hr-hairline" />
+
+  <div class="dropdown-section dd-tagline">
+    Self‑driving workflows for production
+  </div>
+
+  <!-- Optional quick links -->
+  <div class="dropdown-section dd-links">
+    <button class="dd-link" data-action="docs">Docs</button>
+    <button class="dd-link" data-action="runs">Recent runs</button>
+    <button class="dd-link" data-action="settings">Settings</button>
+  </div>
+</div>
+
+<!-- Click-outside backdrop (mobile shows a subtle scrim) -->
+<div id="ddScrim" class="dropdown-scrim" hidden></div>
+
+
+⸻
+
+Add this CSS (theme + header + dropdown).
+
+If you already have a theme file, you can merge the :root vars and the new classes.
+
+/* ===== Theme (darker, muted maroon) ===== */
+:root{
+  --bg:#0e070a;           /* page bg */
+  --bg-2:#160a0e;         /* card/dropdown surface */
+  --accent:#5a1e29;       /* muted deep maroon */
+  --ink:#f3e7b6;          /* soft yellow */
+  --ink-dim:#cfc397;
+  --ring: #f3e7b61a;
+  --radius:14px;
+  --border:1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+  --shadow:0 8px 24px rgba(0,0,0,.35);
+}
+html,body{
+  background: radial-gradient(1200px 900px at 70% -20%, #1b0e13 0%, var(--bg) 44%);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hairline */
+.hr-hairline{
+  border:0; height:1px; opacity:.4;
+  background: linear-gradient(90deg, transparent, var(--ink-dim), transparent);
+}
+
+/* ===== Header ===== */
+.abrahm-header{
+  position: sticky; top: 0; z-index: 50;
+  display:flex; align-items:center; gap:12px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--bg) 85%, black), var(--bg));
+  border-bottom: var(--border);
+}
+.header-spacer{ flex:1; }
+
+.logo-btn{
+  display:flex; align-items:center; gap:10px;
+  background: transparent; border: var(--border);
+  padding:8px 12px; border-radius: calc(var(--radius) - 6px);
+  color: var(--ink); cursor: pointer;
+  box-shadow: none; outline: none;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.logo-btn:focus-visible{ box-shadow: 0 0 0 6px var(--ring); }
+.logo-btn:hover{ transform: translateY(-1px); }
+.logo-img{ height:22px; width:auto; }
+.logo-title{ font-weight:600; letter-spacing:.02em; }
+
+/* ===== Dropdown ===== */
+.dropdown{
+  position: absolute;
+  top: 56px; left: 12px;
+  width: min(88vw, 300px);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--bg-2) 70%, black), var(--bg-2));
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 10px;
+  display: none;
+}
+.dropdown.open{ display:block; animation: ddIn .12s ease-out; }
+@keyframes ddIn{ from{ transform: translateY(-6px); opacity:0; } to{ transform: translateY(0); opacity:1; } }
+@media (prefers-reduced-motion: reduce){ .dropdown.open{ animation: none; } }
+
+.dropdown-section{ padding: 8px 6px; }
+.dd-title{ display:block; margin-bottom:6px; }
+.dd-status{ display:flex; align-items:center; gap:8px; font-size:.92rem; color: var(--ink-dim); }
+.dd-tagline{ color: var(--ink); opacity:.9; line-height:1.3; }
+.dd-links{ display:flex; gap:8px; flex-wrap: wrap; }
+.dd-link{
+  background: color-mix(in oklab, var(--accent) 35%, black);
+  border: var(--border);
+  color: var(--ink);
+  padding: 6px 10px; border-radius: 999px;
+  font-size:.85rem; cursor:pointer;
+}
+.dd-link:hover{ filter: brightness(1.08); }
+
+/* Status dot */
+.status-dot{ width:8px; height:8px; border-radius:50%; display:inline-block; }
+.status-dot.online{ background:#4ade80; }
+.status-dot.busy{ background:#facc15; }
+.status-dot.error{ background:#ef4444; }
+
+/* Scrim for mobile */
+.dropdown-scrim{
+  position: fixed; inset: 0; backdrop-filter: blur(2px);
+  background: rgba(0,0,0,.25);
+}
+@media (min-width: 640px){ .dropdown-scrim{ backdrop-filter:none; background: transparent; } }
+
+/* Card/Input surfacing (optional, matches new palette) */
+.card{
+  background: linear-gradient(180deg, color-mix(in oklab, var(--bg-2) 70%, black), var(--bg-2));
+  border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+input, textarea{
+  background:#0c0609; color:var(--ink); border: var(--border);
+  border-radius: calc(var(--radius) - 6px); outline: none;
+}
+input:focus, textarea:focus{ box-shadow: 0 0 0 6px var(--ring); }
+
+
+⸻
+
+Add this JS (toggle, ESC/blur close, click‑outside, simple link hooks)
+
+If you have a global app script, append this there; otherwise drop it before </body>.
+
+<script>
+(function(){
+  const btn   = document.getElementById('logoBtn');
+  const dd    = document.getElementById('headerDropdown');
+  const scrim = document.getElementById('ddScrim');
+
+  function openDD(){
+    dd.classList.add('open');
+    btn.setAttribute('aria-expanded','true');
+    scrim.hidden = false;
+    // focus first interactive element for a11y
+    const first = dd.querySelector('button, [href], input, [tabindex]:not([tabindex="-1"])');
+    if(first) first.focus({preventScroll:true});
+  }
+  function closeDD(){
+    dd.classList.remove('open');
+    btn.setAttribute('aria-expanded','false');
+    scrim.hidden = true;
+    btn.focus({preventScroll:true});
+  }
+
+  btn.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    dd.classList.contains('open') ? closeDD() : openDD();
+  });
+
+  // click outside / scrim close
+  document.addEventListener('click', (e)=>{
+    if(!dd.contains(e.target) && !btn.contains(e.target) && dd.classList.contains('open')){
+      closeDD();
+    }
+  });
+  scrim.addEventListener('click', closeDD);
+
+  // ESC to close
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape' && dd.classList.contains('open')) closeDD();
+  });
+
+  // Optional: wire quick links
+  dd.addEventListener('click', (e)=>{
+    const el = e.target.closest('.dd-link');
+    if(!el) return;
+    const action = el.dataset.action;
+    if(action === 'docs'){ window.open('/docs','_blank'); }
+    if(action === 'runs'){ window.dispatchEvent(new CustomEvent('ui:openRuns')); }
+    if(action === 'settings'){ window.dispatchEvent(new CustomEvent('ui:openSettings')); }
+    closeDD();
+  });
+
+  // Example: expose status updates (hook your backend)
+  window.updateAbrahamStatus = function(status){
+    // status: 'online' | 'busy' | 'error'
+    dd.querySelectorAll('.status-dot').forEach(dot=>{
+      dot.classList.remove('online','busy','error');
+      dot.classList.add(status || 'online');
+    });
+    dd.querySelector('.status-text').textContent =
+      status === 'busy' ? 'Neural Network Busy' :
+      status === 'error' ? 'Neural Network Error' :
+      'Neural Network Online';
+  };
+})();
+</script>
+
+
+⸻
+
+Final notes for Replit
+	1.	Remove the old header text blocks (“Abraham — Operator”, “Neural Network Online”, “Self‑driving workflows…”) from the main layout; the dropdown now contains them.
+	2.	Keep the Quick Actions section where it is, or move it into the dropdown later if you prefer a cleaner top.
+	3.	If your icon path differs, update /logo.svg.
+	4.	Palette is now deeper + more muted maroon across surfaces while maintaining the soft‑yellow text.
+	5.	The dropdown is click‑outside closable, supports ESC, and shows a scrim on mobile.
+
+Want me to tailor the quick links to your actual routes (e.g., /api/runs, /settings modal) or wire the header status dot to your SSE health endpoint?
