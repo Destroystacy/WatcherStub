@@ -126,4 +126,15 @@ The system supports multiple deployment scenarios:
 - Gunicorn: `gunicorn --bind 0.0.0.0:$PORT main:application`
 - Manual: `python main.py` (respects PORT environment variable)
 
+**Deployment Fix Applied (August 12, 2025)**:
+- ✓ **Critical Issue Resolved**: Changed deployment run command from `uvicorn main:app` (FastAPI) to `gunicorn --bind 0.0.0.0:${PORT} main:application` (Flask WSGI)
+- ✓ Updated build command to use standard `pip install -r requirements.txt`
+- ✓ Ensured all Flask entry points are WSGI-compatible for Cloud Run deployment
+
+**Correct Deployment Configuration**:
+```
+build = ["sh", "-c", "pip install -r requirements.txt"]
+run = ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT} main:application"]
+```
+
 All entry points bind to 0.0.0.0:5000 by default and respect the PORT environment variable for cloud deployment compatibility.
