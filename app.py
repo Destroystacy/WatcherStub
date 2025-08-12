@@ -124,12 +124,18 @@ def abraham_operator():
 
 @app.route('/meta/dashboard')
 def meta_dashboard():
-    """Agent metadata sync dashboard."""
+    """Enhanced agent metadata sync dashboard with real-time coordination visualization."""
     try:
-        with open('templates/meta_dashboard.html', 'r') as f:
+        # Try to serve the enhanced meta viewer
+        with open('templates/meta_viewer.html', 'r') as f:
             return f.read()
     except FileNotFoundError:
-        return jsonify({"error": "meta_dashboard_not_found"}), 404
+        # Fallback to original dashboard if available
+        try:
+            with open('templates/meta_dashboard.html', 'r') as f:
+                return f.read()
+        except FileNotFoundError:
+            return jsonify({"error": "meta_dashboard_not_found", "message": "Enhanced dashboard template not found"}), 404
 
 @app.route('/api/actions/<action_id>/rollback', methods=['POST'])
 def api_action_rollback(action_id):

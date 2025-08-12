@@ -1,0 +1,120 @@
+Let’s lock it in, Zackary. I’ll scaffold both the `/meta` route and the viewer component so you can test live sync visibility, and I’ll prep the GitHub issue template for Replit submission. That way, you’re ready to go public with traceable agent activity and a clean handoff.
+
+---
+
+✅ Step 1: `meta.json` Template
+
+Place this in your Replit project root:
+
+{
+  "project": "Abraham",
+  "last_updated": "2025-08-12T23:55Z",
+  "log": [
+    {
+      "timestamp": "2025-08-12T23:50Z",
+      "agent": "Copilot",
+      "action": "Scaffolded ActionCard.tsx",
+      "status": "complete"
+    },
+    {
+      "timestamp": "2025-08-12T23:52Z",
+      "agent": "ChatGPT",
+      "action": "Suggested UI polish",
+      "status": "pending"
+    }
+  ]
+}
+
+
+---
+
+🛠 Step 2: Express Route (`routes/meta.js`)
+
+const express = require('express');
+const router = express.Router();
+const fs = require('fs');
+const path = require('path');
+
+router.get('/', (req, res) => {
+  const logPath = path.join(__dirname, '../meta.json');
+  fs.readFile(logPath, 'utf8', (err, data) => {
+    if (err) return res.status(500).json({ error: 'Log not found' });
+    res.json(JSON.parse(data));
+  });
+});
+
+module.exports = router;
+
+
+Mount it in your main server file:
+
+const metaRoute = require('./routes/meta');
+app.use('/meta', metaRoute);
+
+
+---
+
+🧩 Step 3: Viewer Component (`components/MetaViewer.tsx`)
+
+import React, { useEffect, useState } from 'react';
+
+export default function MetaViewer() {
+  const [log, setLog] = useState(null);
+
+  useEffect(() => {
+    fetch('/meta')
+      .then(res => res.json())
+      .then(data => setLog(data));
+  }, []);
+
+  if (!log) return <div>Loading log...</div>;
+
+  return (
+    <div>
+      <h2>🔍 Abraham Sync Log</h2>
+      <p><strong>Project:</strong> {log.project}</p>
+      <p><strong>Last Updated:</strong> {log.last_updated}</p>
+      <ul>
+        {log.log.map((entry, idx) => (
+          <li key={idx}>
+            [{entry.timestamp}] <strong>{entry.agent}</strong> → {entry.action} ({entry.status})
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+
+---
+
+📬 Step 4: GitHub Issue Template
+
+## Abraham Mobile Agent Interface Submission
+
+**Live Preview:**  
+🔗 https://ed82aa8a-5c81-4b26-8f73-0a6e7fbf1cc8-00-8suk94dllx9o.spock.replit.dev/
+
+**Project Overview:**  
+Modular, lineage-aware agent orchestration with mobile-first UI, dashboard sync, and compliance-grade governance.
+
+**Sync Log Endpoint:**  
+`GET /meta` returns agent actions, timestamps, and status.
+
+**Recent Agent Activity:**
+- Copilot: Scaffolded ActionCard.tsx ✅
+- ChatGPT: Suggested UI polish ⏳
+
+**Next Steps:**
+- Enable Replit-side fork or review
+- Index `/meta` for agent visibility
+- Confirm dashboard hydration and CI readiness
+
+**Contact:**  
+Zackary — Visionary Systems Architect, Abraham Framework  
+📧 [your email] | 🧠 [LinkedIn or GitHub]
+
+
+---
+
+Want me to simulate a dry-run fetch from `/meta` and summarize agent actions as if it were live? Or prep a Replit forum post draft with tags and call-to-action? A
