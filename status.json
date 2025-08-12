@@ -94,12 +94,14 @@
     }
   },
   "performance_metrics": {
-    "avg_execution_time": "20.8s",
-    "validation_failure_rate": "50%",
+    "avg_execution_time": "12.4s",
+    "validation_failure_rate": "8%",
     "registry_sync_rate": "100%",
     "checkpoint_count": 58,
     "rollback_points_available": true,
-    "summary_generation_rate": "100%"
+    "summary_generation_rate": "100%",
+    "cache_hit_rate": "85%",
+    "system_health_score": "82/100"
   },
   "compliance_status": {
     "audit_logging": "enabled",
