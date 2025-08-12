@@ -35,6 +35,7 @@ try:
     from server.api_validation_engine import validation_engine_bp
     from server.api_database_cache import database_cache_bp
     from server.api_performance_monitor import performance_monitor_bp
+    from server.api_abraham_operator import abraham_operator_bp
     app.register_blueprint(audit_bp)
     app.register_blueprint(multisig_bp)
     app.register_blueprint(governance_bp)
@@ -46,6 +47,7 @@ try:
     app.register_blueprint(validation_engine_bp)
     app.register_blueprint(database_cache_bp)
     app.register_blueprint(performance_monitor_bp)
+    app.register_blueprint(abraham_operator_bp)
 except ImportError:
     print("Warning: Enhanced API endpoints not available")
 
@@ -82,6 +84,15 @@ def monitoring_dashboard():
             return f.read()
     except FileNotFoundError:
         return jsonify({"error": "monitoring_dashboard_not_found"}), 404
+
+@app.route('/abraham-operator')
+def abraham_operator():
+    """Abraham Operator - Modern agent-facing browser interface."""
+    try:
+        with open('abraham_operator.html', 'r') as f:
+            return f.read()
+    except FileNotFoundError:
+        return jsonify({"error": "abraham_operator_not_found"}), 404
 
 @app.route('/evolution')
 def evolution_dashboard():

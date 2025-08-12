@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abraham Operator</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'abraham': '#4f46e5',
+                        'abraham-dark': '#3730a3'
+                    },
+                    borderRadius: {
+                        'md': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root { color-scheme: dark; }
+        html, body, #root { height: 100%; }
+        .font-mono { font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace; }
+        .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif; }
+    </style>
+</head>
+<body class="dark">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // Navigation Rail Component
+        function NavRail({ activeView, setActiveView }) {
+            const items = [
+                { id: 'workspace', icon: 'WS', label: 'Workspace' },
+                { id: 'agents', icon: 'AG', label: 'Agents' },
+                { id: 'runs', icon: 'RN', label: 'Runs' },
+                { id: 'evolution', icon: 'EV', label: 'Evolution' },
+                { id: 'inbox', icon: 'IN', label: 'Inbox' },
+                { id: 'datasets', icon: 'DS', label: 'Datasets' },
+                { id: 'performance', icon: 'PF', label: 'Performance' },
+                { id: 'governance', icon: 'GV', label: 'Governance' },
+                { id: 'settings', icon: 'ST', label: 'Settings' }
+            ];
+
+            return (
+                <aside className="w-16 border-r border-white/10 h-full flex flex-col gap-2 p-2 bg-gray-900">
+                    <div className="h-12 w-12 rounded-md bg-abraham flex items-center justify-center text-white font-bold text-xs mb-4">
+                        A
+                    </div>
+                    {items.map(item => (
+                        <button 
+                            key={item.id}
+                            title={item.label}
+                            onClick={() => setActiveView(item.id)}
+                            className={`h-12 w-12 rounded-md hover:bg-white/5 flex items-center justify-center text-xs font-medium transition-colors ${
+                                activeView === item.id ? 'bg-abraham text-white' : 'text-gray-400'
+                            }`}
+                        >
+                            {item.icon}
+                        </button>
+                    ))}
+                </aside>
+            );
+        }
+
+        // Sidebar Component
+        function Sidebar({ activeView }) {
+            const [expandedSections, setExpandedSections] = useState(new Set(['explorer']));
+
+            const toggleSection = (section) => {
+                const newExpanded = new Set(expandedSections);
+                if (newExpanded.has(section)) {
+                    newExpanded.delete(section);
+                } else {
+                    newExpanded.add(section);
+                }
+                setExpandedSections(newExpanded);
+            };
+
+            const explorerItems = [
+                { name: 'spec_agent/', type: 'folder' },
+                { name: 'core/', type: 'folder' },
+                { name: 'server/', type: 'folder' },
+                { name: 'registry.json', type: 'file' },
+                { name: 'status.json', type: 'file' },
+                { name: 'merge_score.py', type: 'file' },
+                { name: 'spec_mutator.py', type: 'file' }
+            ];
+
+            const savedPrompts = [
+                'Generate improvement proposal',
+                'Run evolution cycle',
+                'Analyze performance metrics',
+                'Check system health',
+                'Review governance status'
+            ];
+
+            return (
+                <aside className="w-72 border-r border-white/10 h-full p-3 bg-gray-900 overflow-y-auto">
+                    <div className="mb-6">
+                        <div 
+                            className="flex items-center justify-between cursor-pointer mb-2"
+                            onClick={() => toggleSection('explorer')}
+                        >
+                            <h3 className="text-sm text-gray-300 font-medium">Explorer</h3>
+                            <span className="text-gray-500 text-xs">
+                                {expandedSections.has('explorer') ? '−' : '+'}
+                            </span>
+                        </div>
+                        {expandedSections.has('explorer') && (
+                            <div className="space-y-1">
+                                {explorerItems.map((item, idx) => (
+                                    <div key={idx} className="flex items-center gap-2 px-2 py-1 hover:bg-white/5 rounded text-sm text-gray-400 cursor-pointer">
+                                        <span className={item.type === 'folder' ? 'text-blue-400' : 'text-gray-500'}>
+                                            {item.type === 'folder' ? '📁' : '📄'}
+                                        </span>
+                                        {item.name}
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="mb-6">
+                        <div 
+                            className="flex items-center justify-between cursor-pointer mb-2"
+                            onClick={() => toggleSection('prompts')}
+                        >
+                            <h3 className="text-sm text-gray-300 font-medium">Saved Prompts</h3>
+                            <span className="text-gray-500 text-xs">
+                                {expandedSections.has('prompts') ? '−' : '+'}
+                            </span>
+                        </div>
+                        {expandedSections.has('prompts') && (
+                            <div className="space-y-1">
+                                {savedPrompts.map((prompt, idx) => (
+                                    <div key={idx} className="px-2 py-1 hover:bg-white/5 rounded text-sm text-gray-400 cursor-pointer">
+                                        {prompt}
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+
+                    <div>
+                        <h3 className="text-sm text-gray-300 font-medium mb-2">System Status</h3>
+                        <div className="space-y-2">
+                            <div className="flex items-center gap-2 text-sm">
+                                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                                <span className="text-gray-400">Evolution Loop</span>
+                            </div>
+                            <div className="flex items-center gap-2 text-sm">
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span className="text-gray-400">Performance Monitor</span>
+                            </div>
+                            <div className="flex items-center gap-2 text-sm">
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span className="text-gray-400">Validation Engine</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            );
+        }
+
+        // Editor Tabs Component
+        function EditorTabs({ activeView }) {
+            const [activeTab, setActiveTab] = useState('dashboard');
+            const [content, setContent] = useState('');
+
+            const tabs = {
+                'dashboard': 'Dashboard',
+                'json': 'JSON Specs',
+                'python': 'Python Modules',
+                'canvas': 'Canvas Docs'
+            };
+
+            useEffect(() => {
+                // Load content based on active view and tab
+                if (activeView === 'evolution' && activeTab === 'dashboard') {
+                    fetchEvolutionStatus();
+                } else if (activeView === 'performance' && activeTab === 'dashboard') {
+                    fetchPerformanceMetrics();
+                }
+            }, [activeView, activeTab]);
+
+            const fetchEvolutionStatus = async () => {
+                try {
+                    const response = await fetch('/api/evolution/status');
+                    const data = await response.json();
+                    setContent(JSON.stringify(data, null, 2));
+                } catch (error) {
+                    setContent('Error loading evolution status');
+                }
+            };
+
+            const fetchPerformanceMetrics = async () => {
+                try {
+                    const response = await fetch('/api/performance-monitor/dashboard-data');
+                    const data = await response.json();
+                    setContent(JSON.stringify(data, null, 2));
+                } catch (error) {
+                    setContent('Error loading performance metrics');
+                }
+            };
+
+            return (
+                <section className="flex-1 flex flex-col bg-gray-900">
+                    <div className="flex items-center gap-2 border-b border-white/10 px-3 h-10 bg-gray-800">
+                        {Object.entries(tabs).map(([key, label]) => (
+                            <button 
+                                key={key}
+                                onClick={() => setActiveTab(key)}
+                                className={`text-sm px-3 py-1 rounded-md transition-colors ${
+                                    activeTab === key ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-gray-300'
+                                }`}
+                            >
+                                {label}
+                            </button>
+                        ))}
+                        <div className="ml-auto text-xs text-gray-500">Ctrl/Cmd+Enter to Execute</div>
+                    </div>
+                    <div className="p-4 flex-1 overflow-y-auto">
+                        {activeView === 'workspace' && <WorkspaceView />}
+                        {activeView === 'agents' && <AgentsView />}
+                        {activeView === 'runs' && <RunsView />}
+                        {activeView === 'evolution' && <EvolutionView />}
+                        {activeView === 'performance' && <PerformanceView />}
+                        {activeView === 'governance' && <GovernanceView />}
+                        {activeView === 'settings' && <SettingsView />}
+                    </div>
+                </section>
+            );
+        }
+
+        // Workspace View
+        function WorkspaceView() {
+            return (
+                <div className="space-y-4">
+                    <h2 className="text-xl font-semibold text-white">Abraham Workspace</h2>
+                    <div className="grid grid-cols-2 gap-4">
+                        <div className="bg-white/5 rounded-md p-4">
+                            <h3 className="text-lg font-medium text-white mb-2">System Overview</h3>
+                            <div className="space-y-2 text-sm text-gray-300">
+                                <div>Autonomous Evolution: Active</div>
+                                <div>Performance Score: 85/100</div>
+                                <div>Cache Hit Rate: 85%</div>
+                                <div>Validation Success: 92%</div>
+                            </div>
+                        </div>
+                        <div className="bg-white/5 rounded-md p-4">
+                            <h3 className="text-lg font-medium text-white mb-2">Recent Activity</h3>
+                            <div className="space-y-2 text-sm text-gray-300">
+                                <div>• Evolution proposal generated</div>
+                                <div>• Performance improvements applied</div>
+                                <div>• System health check completed</div>
+                                <div>• Registry updated</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Evolution View
+        function EvolutionView() {
+            const [proposals, setProposals] = useState([]);
+            const [isGenerating, setIsGenerating] = useState(false);
+
+            const generateProposal = async () => {
+                setIsGenerating(true);
+                try {
+                    const response = await fetch('/api/evolution/generate-proposal', { method: 'POST' });
+                    const data = await response.json();
+                    setProposals(prev => [data, ...prev]);
+                } catch (error) {
+                    console.error('Failed to generate proposal:', error);
+                } finally {
+                    setIsGenerating(false);
+                }
+            };
+
+            return (
+                <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                        <h2 className="text-xl font-semibold text-white">Autonomous Evolution</h2>
+                        <button 
+                            onClick={generateProposal}
+                            disabled={isGenerating}
+                            className="bg-abraham hover:bg-abraham-dark px-4 py-2 rounded-md text-white text-sm disabled:opacity-50"
+                        >
+                            {isGenerating ? 'Generating...' : 'Generate Proposal'}
+                        </button>
+                    </div>
+                    
+                    <div className="bg-white/5 rounded-md p-4">
+                        <h3 className="text-lg font-medium text-white mb-3">Evolution Status</h3>
+                        <div className="grid grid-cols-3 gap-4 text-sm">
+                            <div>
+                                <div className="text-gray-400">Active Proposals</div>
+                                <div className="text-white text-lg font-medium">3</div>
+                            </div>
+                            <div>
+                                <div className="text-gray-400">Applied Changes</div>
+                                <div className="text-white text-lg font-medium">47</div>
+                            </div>
+                            <div>
+                                <div className="text-gray-400">Success Rate</div>
+                                <div className="text-white text-lg font-medium">94%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="space-y-3">
+                        <h3 className="text-lg font-medium text-white">Recent Proposals</h3>
+                        {[
+                            { id: 1, type: 'performance_optimization', status: 'applied', score: 0.95 },
+                            { id: 2, type: 'cache_optimization', status: 'pending', score: 0.87 },
+                            { id: 3, type: 'reliability_enhancement', status: 'analyzing', score: 0.92 }
+                        ].map(proposal => (
+                            <div key={proposal.id} className="bg-white/5 rounded-md p-3">
+                                <div className="flex items-center justify-between">
+                                    <div>
+                                        <div className="text-white font-medium">{proposal.type.replace(/_/g, ' ')}</div>
+                                        <div className="text-gray-400 text-sm">Score: {proposal.score}</div>
+                                    </div>
+                                    <div className={`px-2 py-1 rounded text-xs ${
+                                        proposal.status === 'applied' ? 'bg-green-500/20 text-green-400' :
+                                        proposal.status === 'pending' ? 'bg-yellow-500/20 text-yellow-400' :
+                                        'bg-blue-500/20 text-blue-400'
+                                    }`}>
+                                        {proposal.status}
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        // Performance View
+        function PerformanceView() {
+            const [metrics, setMetrics] = useState(null);
+
+            useEffect(() => {
+                fetchMetrics();
+                const interval = setInterval(fetchMetrics, 30000); // Update every 30 seconds
+                return () => clearInterval(interval);
+            }, []);
+
+            const fetchMetrics = async () => {
+                try {
+                    const response = await fetch('/api/performance-monitor/dashboard-data');
+                    const data = await response.json();
+                    setMetrics(data.dashboard_data);
+                } catch (error) {
+                    console.error('Failed to fetch metrics:', error);
+                }
+            };
+
+            return (
+                <div className="space-y-4">
+                    <h2 className="text-xl font-semibold text-white">System Performance</h2>
+                    
+                    {metrics && (
+                        <>
+                            <div className="bg-white/5 rounded-md p-4">
+                                <h3 className="text-lg font-medium text-white mb-3">Health Score</h3>
+                                <div className="text-3xl font-bold text-white">
+                                    {metrics.health_score?.overall_score?.toFixed(0) || 'N/A'}/100
+                                </div>
+                                <div className="text-gray-400 text-sm mt-1">
+                                    Status: {metrics.health_score?.status || 'Unknown'}
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-4">
+                                <div className="bg-white/5 rounded-md p-4">
+                                    <h3 className="text-lg font-medium text-white mb-3">Current Metrics</h3>
+                                    <div className="space-y-2 text-sm">
+                                        {Object.entries(metrics.current_metrics || {}).map(([key, value]) => (
+                                            <div key={key} className="flex justify-between">
+                                                <span className="text-gray-400">{key.replace(/_/g, ' ')}</span>
+                                                <span className="text-white">{value.value}{value.unit}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="bg-white/5 rounded-md p-4">
+                                    <h3 className="text-lg font-medium text-white mb-3">Recent Alerts</h3>
+                                    <div className="space-y-2">
+                                        {(metrics.recent_alerts || []).slice(0, 5).map((alert, idx) => (
+                                            <div key={idx} className="text-sm">
+                                                <div className={`px-2 py-1 rounded text-xs ${
+                                                    alert.level === 'critical' ? 'bg-red-500/20 text-red-400' :
+                                                    'bg-yellow-500/20 text-yellow-400'
+                                                }`}>
+                                                    {alert.message}
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </>
+                    )}
+                </div>
+            );
+        }
+
+        // Governance View
+        function GovernanceView() {
+            return (
+                <div className="space-y-4">
+                    <h2 className="text-xl font-semibold text-white">Governance & Compliance</h2>
+                    
+                    <div className="bg-white/5 rounded-md p-4">
+                        <h3 className="text-lg font-medium text-white mb-3">Compliance Status</h3>
+                        <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <div className="text-gray-400">Audit Logging</div>
+                                <div className="text-green-400">✓ Enabled</div>
+                            </div>
+                            <div>
+                                <div className="text-gray-400">Rollback Capability</div>
+                                <div className="text-green-400">✓ Active</div>
+                            </div>
+                            <div>
+                                <div className="text-gray-400">Validation Checks</div>
+                                <div className="text-green-400">✓ Operational</div>
+                            </div>
+                            <div>
+                                <div className="text-gray-400">Registry Tracking</div>
+                                <div className="text-green-400">✓ Synchronized</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="bg-white/5 rounded-md p-4">
+                        <h3 className="text-lg font-medium text-white mb-3">AI Assistant for Governance</h3>
+                        <div className="space-y-3">
+                            <div className="bg-white/5 rounded p-3">
+                                <div className="text-white font-medium">Policy Compliance Analysis</div>
+                                <div className="text-gray-400 text-sm">Ready to analyze governance workflows</div>
+                                <button className="mt-2 bg-abraham hover:bg-abraham-dark px-3 py-1 rounded text-white text-sm">
+                                    Start Analysis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Other view placeholders
+        function AgentsView() {
+            return <div className="text-white">Agents view coming soon...</div>;
+        }
+
+        function RunsView() {
+            return <div className="text-white">Runs view coming soon...</div>;
+        }
+
+        function SettingsView() {
+            return <div className="text-white">Settings view coming soon...</div>;
+        }
+
+        // Assistant Panel Component
+        function AssistantPanel() {
+            const [activeTab, setActiveTab] = useState('Abraham');
+            const [input, setInput] = useState('');
+            const [messages, setMessages] = useState([
+                { role: 'assistant', content: 'Welcome to Abraham Operator! I can help you manage your autonomous orchestration system. Try commands like /status, /evolve, or /health.' }
+            ]);
+
+            const tabs = ['Abraham', 'Grok', 'ChatGPT', 'Peer Review'];
+
+            const handleSubmit = async (e) => {
+                e.preventDefault();
+                if (!input.trim()) return;
+
+                const userMessage = { role: 'user', content: input };
+                setMessages(prev => [...prev, userMessage]);
+                setInput('');
+
+                // Handle slash commands
+                if (input.startsWith('/')) {
+                    handleSlashCommand(input);
+                } else {
+                    // Simulate AI response
+                    setTimeout(() => {
+                        setMessages(prev => [...prev, {
+                            role: 'assistant',
+                            content: `I understand you want to: "${input}". Let me help you with that.`
+                        }]);
+                    }, 1000);
+                }
+            };
+
+            const handleSlashCommand = (command) => {
+                const cmd = command.toLowerCase();
+                let response = 'Command executed.';
+
+                if (cmd.includes('/status')) {
+                    response = 'System Status: All systems operational. Evolution loop active, performance optimal.';
+                } else if (cmd.includes('/evolve')) {
+                    response = 'Starting evolution cycle... Analyzing system state and generating improvement proposals.';
+                } else if (cmd.includes('/health')) {
+                    response = 'Health Check: System score 85/100. All critical systems operational.';
+                }
+
+                setTimeout(() => {
+                    setMessages(prev => [...prev, { role: 'assistant', content: response }]);
+                }, 500);
+            };
+
+            return (
+                <aside className="w-96 border-l border-white/10 h-full flex flex-col bg-gray-900">
+                    <div className="flex border-b border-white/10 h-10">
+                        {tabs.map(tab => (
+                            <button 
+                                key={tab}
+                                onClick={() => setActiveTab(tab)}
+                                className={`text-sm px-3 flex-1 transition-colors ${
+                                    activeTab === tab ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-gray-300'
+                                }`}
+                            >
+                                {tab}
+                            </button>
+                        ))}
+                    </div>
+                    
+                    <div className="p-3 flex-1 overflow-y-auto space-y-3">
+                        {messages.map((message, idx) => (
+                            <div key={idx} className={`p-3 rounded-md ${
+                                message.role === 'user' ? 'bg-abraham/20 ml-4' : 'bg-white/5 mr-4'
+                            }`}>
+                                <div className="text-xs text-gray-400 mb-1">
+                                    {message.role === 'user' ? 'You' : activeTab}
+                                </div>
+                                <div className="text-sm text-gray-200">{message.content}</div>
+                            </div>
+                        ))}
+                    </div>
+                    
+                    <form onSubmit={handleSubmit} className="p-3 border-t border-white/10">
+                        <input 
+                            value={input}
+                            onChange={(e) => setInput(e.target.value)}
+                            className="w-full bg-white/5 rounded-md px-3 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-abraham"
+                            placeholder="/status  Check system status"
+                        />
+                    </form>
+                </aside>
+            );
+        }
+
+        // Console Tabs Component
+        function ConsoleTabs() {
+            const [activeTab, setActiveTab] = useState('Logs');
+            const [logs, setLogs] = useState([
+                '[Evolution] Proposal generated: performance_optimization',
+                '[Validation] Health check completed: 85/100',
+                '[Cache] Hit rate: 85% (target: 80%)',
+                '[Performance] API response time: 98ms',
+                '[System] All services operational'
+            ]);
+
+            const tabs = ['Logs', 'Trace', 'Evolution', 'Performance', 'Errors'];
+
+            useEffect(() => {
+                // Simulate live logs
+                const interval = setInterval(() => {
+                    const timestamp = new Date().toLocaleTimeString();
+                    const newLog = `[${timestamp}] System heartbeat - all services operational`;
+                    setLogs(prev => [...prev.slice(-4), newLog]);
+                }, 10000);
+
+                return () => clearInterval(interval);
+            }, []);
+
+            return (
+                <div className="h-48 border-t border-white/10 bg-gray-900">
+                    <div className="flex items-center gap-2 h-9 px-3 border-b border-white/10 bg-gray-800">
+                        {tabs.map(tab => (
+                            <button 
+                                key={tab}
+                                onClick={() => setActiveTab(tab)}
+                                className={`text-sm px-2 py-1 rounded-md transition-colors ${
+                                    activeTab === tab ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-gray-300'
+                                }`}
+                            >
+                                {tab}
+                            </button>
+                        ))}
+                        <div className="ml-auto">
+                            <div className="flex items-center gap-2">
+                                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                                <span className="text-xs text-gray-400">Live</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="p-3 text-xs text-gray-300 font-mono h-full overflow-y-auto">
+                        {logs.map((log, idx) => (
+                            <div key={idx} className="mb-1">{log}</div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        // Main App Component
+        function App() {
+            const [activeView, setActiveView] = useState('workspace');
+
+            useEffect(() => {
+                // Set up keyboard shortcuts
+                const handleKeyDown = (e) => {
+                    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                        e.preventDefault();
+                        // Command palette (future implementation)
+                        console.log('Command palette shortcut');
+                    }
+                    if ((e.ctrlKey || e.metaKey) && e.key === 'j') {
+                        e.preventDefault();
+                        // Focus assistant (future implementation)
+                        console.log('Focus assistant shortcut');
+                    }
+                    if (e.key === 'Escape') {
+                        // Toggle console (future implementation)
+                        console.log('Toggle console shortcut');
+                    }
+                };
+
+                document.addEventListener('keydown', handleKeyDown);
+                return () => document.removeEventListener('keydown', handleKeyDown);
+            }, []);
+
+            return (
+                <div className="h-screen text-white bg-gray-900 font-sans">
+                    <div className="flex h-full">
+                        <NavRail activeView={activeView} setActiveView={setActiveView} />
+                        <Sidebar activeView={activeView} />
+                        <div className="flex-1 flex flex-col">
+                            <div className="flex-1 flex">
+                                <EditorTabs activeView={activeView} />
+                                <AssistantPanel />
+                            </div>
+                            <ConsoleTabs />
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Render the app
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
