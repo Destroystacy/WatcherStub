@@ -521,6 +521,7 @@
                 <aside class="assistant-panel">
                     <div class="assistant-tabs">
                         <button class="assistant-tab active" data-assistant="abraham">Abraham</button>
+                        <button class="assistant-tab" data-assistant="governance">Governance</button>
                         <button class="assistant-tab" data-assistant="grok">Grok</button>
                         <button class="assistant-tab" data-assistant="peer">Peer</button>
                     </div>
@@ -697,6 +698,28 @@
                         </div>
                     `;
                     break;
+                case 'governance':
+                    content.innerHTML = `
+                        <div style="margin-bottom: 16px;">
+                            <div style="font-weight: 500; margin-bottom: 8px;">⚖️ Governance Assistant</div>
+                            <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.4;">
+                                Contextual AI assistant for governance workflows, compliance checks, and decision support.
+                            </div>
+                        </div>
+                        <div id="governance-status" style="background: var(--bg-tertiary); border-radius: var(--radius); padding: 12px; margin-bottom: 16px;">
+                            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">GOVERNANCE STATUS</div>
+                            <div style="font-size: 13px;"><span class="status-dot success"></span>12 bundles managed</div>
+                            <div style="font-size: 13px;"><span class="status-dot success"></span>0 pending votes</div>
+                            <div style="font-size: 13px;"><span class="status-dot success"></span>Compliance: 100%</div>
+                        </div>
+                        <div>
+                            <button class="btn" style="width: 100%; margin-bottom: 8px;" onclick="analyzeWorkflow()">Analyze Workflow</button>
+                            <button class="btn-secondary" style="width: 100%; margin-bottom: 8px;" onclick="checkCompliance()">Check Compliance</button>
+                            <button class="btn-secondary" style="width: 100%; margin-bottom: 8px;" onclick="getDecisionSupport()">Decision Support</button>
+                            <button class="btn-secondary" style="width: 100%;" onclick="getGovernanceHelp()">Get Help</button>
+                        </div>
+                    `;
+                    break;
                 case 'grok':
                     content.innerHTML = `
                         <div style="margin-bottom: 16px;">
@@ -868,6 +891,166 @@
                 case 'warning': return 'warning';
                 case 'critical': return 'error';
                 default: return 'pending';
+            }
+        }
+
+        // Governance Assistant Functions
+        async function analyzeWorkflow() {
+            addLog('INFO', 'Analyzing governance workflow...');
+            try {
+                const workflowData = {
+                    type: 'bundle_approval',
+                    changes: [
+                        { type: 'security_modifications', description: 'Update authentication system' },
+                        { type: 'configuration_changes', description: 'Modify API endpoints' }
+                    ],
+                    reviewers: ['security_team', 'compliance_officer'],
+                    signatures: ['admin', 'security_lead'],
+                    affected_systems: ['authentication', 'api_gateway'],
+                    stakeholders: [
+                        { name: 'security_team', active: true, responded: true },
+                        { name: 'compliance_officer', active: true, responded: false }
+                    ]
+                };
+
+                const response = await fetch('/api/governance-assistant/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(workflowData)
+                });
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    const analysis = data.analysis;
+                    addLog('INFO', `Complexity Score: ${analysis.complexity_score}/10`);
+                    addLog('INFO', `Risk Level: ${analysis.risk_assessment.level.toUpperCase()}`);
+                    addLog('INFO', `Compliance Status: ${analysis.compliance_status.overall_status.toUpperCase()}`);
+                    
+                    if (analysis.recommended_actions.length > 0) {
+                        addLog('SUGGEST', `${analysis.recommended_actions.length} recommendations generated`);
+                    }
+                } else {
+                    addLog('ERROR', `Analysis failed: ${data.message}`);
+                }
+            } catch (error) {
+                addLog('ERROR', `Workflow analysis failed: ${error.message}`);
+            }
+        }
+
+        async function checkCompliance() {
+            addLog('INFO', 'Running compliance check...');
+            try {
+                const workflowData = {
+                    type: 'bundle_approval',
+                    reviewers: ['reviewer1', 'reviewer2'],
+                    signatures: ['admin', 'security_lead', 'compliance_officer'],
+                    security_scan_completed: true,
+                    compliance_check_completed: true
+                };
+
+                const response = await fetch('/api/governance-assistant/compliance-check', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(workflowData)
+                });
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    const compliance = data.compliance;
+                    addLog('INFO', `Overall Status: ${compliance.overall_status.toUpperCase()}`);
+                    
+                    if (compliance.violations.length > 0) {
+                        compliance.violations.forEach(violation => {
+                            addLog('WARN', `Violation: ${violation}`);
+                        });
+                    } else {
+                        addLog('SUCCESS', 'No compliance violations found');
+                    }
+                } else {
+                    addLog('ERROR', `Compliance check failed: ${data.message}`);
+                }
+            } catch (error) {
+                addLog('ERROR', `Compliance check failed: ${error.message}`);
+            }
+        }
+
+        async function getDecisionSupport() {
+            addLog('INFO', 'Generating decision support...');
+            try {
+                const decisionContext = {
+                    type: 'approval_decision',
+                    options: [
+                        {
+                            name: 'approve_immediately',
+                            risk_level: 'low',
+                            compliant: true,
+                            cost: 2,
+                            benefit: 8,
+                            implementation_time_hours: 4,
+                            stakeholder_support: 85
+                        },
+                        {
+                            name: 'request_additional_review',
+                            risk_level: 'medium',
+                            compliant: true,
+                            cost: 5,
+                            benefit: 7,
+                            implementation_time_hours: 48,
+                            stakeholder_support: 95
+                        }
+                    ]
+                };
+
+                const response = await fetch('/api/governance-assistant/decision-support', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(decisionContext)
+                });
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    const support = data.decision_support;
+                    addLog('INFO', `Recommended: ${support.recommended_option.name}`);
+                    addLog('INFO', `Confidence: ${support.confidence_score}/100`);
+                    
+                    support.reasoning.forEach(reason => {
+                        addLog('SUGGEST', reason);
+                    });
+                } else {
+                    addLog('ERROR', `Decision support failed: ${data.message}`);
+                }
+            } catch (error) {
+                addLog('ERROR', `Decision support failed: ${error.message}`);
+            }
+        }
+
+        async function getGovernanceHelp() {
+            addLog('INFO', 'Getting contextual help...');
+            try {
+                const query = 'How do I ensure compliance for bundle approval workflows?';
+                const response = await fetch('/api/governance-assistant/help', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query, context: {} })
+                });
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    const help = data.help;
+                    addLog('INFO', `Found ${help.suggestions.length} suggestions`);
+                    
+                    help.suggestions.slice(0, 3).forEach((suggestion, index) => {
+                        addLog('SUGGEST', `${index + 1}. ${suggestion}`);
+                    });
+                    
+                    if (help.best_practices.length > 0) {
+                        addLog('INFO', 'Best practices: ' + help.best_practices.slice(0, 2).join(', '));
+                    }
+                } else {
+                    addLog('ERROR', `Help request failed: ${data.message}`);
+                }
+            } catch (error) {
+                addLog('ERROR', `Help request failed: ${error.message}`);
             }
         }
 
