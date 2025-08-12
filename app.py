@@ -23,13 +23,15 @@ try:
     from api_endpoints import api_bp
     app.register_blueprint(api_bp)
     
-    # Import enhanced audit, multisig, and governance modules
+    # Import enhanced audit, multisig, governance, and evolution modules
     from server.api_audit import audit_bp
     from server.api_multisig import multisig_bp
     from server.api_governance import governance_bp
+    from server.api_evolution import evolution_bp
     app.register_blueprint(audit_bp)
     app.register_blueprint(multisig_bp)
     app.register_blueprint(governance_bp)
+    app.register_blueprint(evolution_bp)
 except ImportError:
     print("Warning: Enhanced API endpoints not available")
 
@@ -57,6 +59,149 @@ def governance_dashboard():
             return f.read()
     except FileNotFoundError:
         return jsonify({"error": "governance_dashboard_not_found"}), 404
+
+@app.route('/monitoring')
+def monitoring_dashboard():
+    """System monitoring dashboard with real-time metrics."""
+    try:
+        with open('templates/monitoring_dashboard.html', 'r') as f:
+            return f.read()
+    except FileNotFoundError:
+        return jsonify({"error": "monitoring_dashboard_not_found"}), 404
+
+@app.route('/evolution')
+def evolution_dashboard():
+    """Autonomous system evolution dashboard."""
+    return '''
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Autonomous Evolution Dashboard</title>
+        <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white; min-height: 100vh; padding: 20px;
+            }
+            .container { max-width: 1200px; margin: 0 auto; }
+            .header { text-align: center; margin-bottom: 30px; }
+            .dashboard-grid {
+                display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: 20px; margin-bottom: 30px;
+            }
+            .card {
+                background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);
+                border-radius: 15px; padding: 25px; border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            .btn {
+                background: rgba(102, 126, 234, 0.8); color: white; border: none;
+                padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: 600;
+                transition: all 0.3s ease; margin: 5px;
+            }
+            .btn:hover { background: rgba(102, 126, 234, 1); transform: translateY(-2px); }
+            .result-area {
+                background: rgba(0, 0, 0, 0.3); border-radius: 8px; padding: 15px;
+                margin-top: 15px; font-family: 'Courier New', monospace; font-size: 12px;
+                max-height: 300px; overflow-y: auto; white-space: pre-wrap;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>🧠 Autonomous System Evolution</h1>
+                <p>AI-driven system improvement and gap analysis</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>🔍 System Gap Analysis</h3>
+                    <p>Analyze system for improvement opportunities</p>
+                    <button class="btn" onclick="runGapAnalysis()">Analyze System Gaps</button>
+                    <div id="gapResult" class="result-area">Click button to analyze system gaps...</div>
+                </div>
+                
+                <div class="card">
+                    <h3>🚀 Generate Evolution Proposal</h3>
+                    <p>Create autonomous improvement proposals</p>
+                    <button class="btn" onclick="generateProposal()">Generate Proposal</button>
+                    <div id="proposalResult" class="result-area">Click button to generate evolution proposal...</div>
+                </div>
+                
+                <div class="card">
+                    <h3>📊 Evolution Status</h3>
+                    <p>View system evolution metrics and status</p>
+                    <button class="btn" onclick="loadStatus()">Load Status</button>
+                    <div id="statusResult" class="result-area">Click button to load evolution status...</div>
+                </div>
+                
+                <div class="card">
+                    <h3>📋 Proposal History</h3>
+                    <p>View all evolution proposals</p>
+                    <button class="btn" onclick="loadProposals()">Load Proposals</button>
+                    <div id="historyResult" class="result-area">Click button to load proposal history...</div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function showResult(elementId, data, isError = false) {
+                const element = document.getElementById(elementId);
+                if (isError) {
+                    element.innerHTML = `ERROR: ${typeof data === 'string' ? data : JSON.stringify(data, null, 2)}`;
+                    element.style.color = '#ff6b6b';
+                } else {
+                    element.innerHTML = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+                    element.style.color = 'white';
+                }
+            }
+            
+            async function runGapAnalysis() {
+                try {
+                    const response = await fetch('/api/evolution/gaps');
+                    const data = await response.json();
+                    showResult('gapResult', data, !response.ok);
+                } catch (error) {
+                    showResult('gapResult', `Network error: ${error.message}`, true);
+                }
+            }
+            
+            async function generateProposal() {
+                try {
+                    const response = await fetch('/api/evolution/propose', { method: 'POST' });
+                    const data = await response.json();
+                    showResult('proposalResult', data, !response.ok);
+                } catch (error) {
+                    showResult('proposalResult', `Network error: ${error.message}`, true);
+                }
+            }
+            
+            async function loadStatus() {
+                try {
+                    const response = await fetch('/api/evolution/status');
+                    const data = await response.json();
+                    showResult('statusResult', data, !response.ok);
+                } catch (error) {
+                    showResult('statusResult', `Network error: ${error.message}`, true);
+                }
+            }
+            
+            async function loadProposals() {
+                try {
+                    const response = await fetch('/api/evolution/proposals');
+                    const data = await response.json();
+                    showResult('historyResult', data, !response.ok);
+                } catch (error) {
+                    showResult('historyResult', `Network error: ${error.message}`, true);
+                }
+            }
+        </script>
+    </body>
+    </html>
+    '''
 
 @app.route('/')
 def home():
@@ -157,7 +302,8 @@ def home():
                 <div class="links">
                     <a href="/audit" class="link-button">Audit Dashboard</a>
                     <a href="/governance" class="link-button">DAO Governance</a>
-                    <a href="/api/audit/export" class="link-button">Export Compliance</a>
+                    <a href="/monitoring" class="link-button">System Monitoring</a>
+                    <a href="/evolution" class="link-button">Autonomous Evolution</a>
                 </div>
                 <ul style="text-align: left; display: inline-block; margin-top: 15px;">
                     <li>HMAC-SHA256 cryptographic signing of all audit records</li>

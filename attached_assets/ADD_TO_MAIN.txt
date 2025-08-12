@@ -1,0 +1,5 @@
+# Add to app/main.py after creating FastAPI app:
+# from app.routes.ci import router as ci_router
+# from app.routes.evolve import router as evolve_router
+# app.include_router(ci_router)
+# app.include_router(evolve_router)
