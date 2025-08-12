@@ -862,6 +862,15 @@ def api_reports(run_id):
         "url": f"/reports/{run_id}.html"
     })
 
+@app.route('/enhanced')
+def enhanced_interface():
+    """Enhanced Grok/ChatGPT-style interface with futuristic design."""
+    try:
+        with open('templates/enhanced_interface.html', 'r') as f:
+            return f.read()
+    except FileNotFoundError:
+        return jsonify({"error": "enhanced_interface_not_found"}), 404
+
 @app.route('/sync/dashboard')
 def sync_dashboard():
     """Agent sync dashboard with real-time coordination visualization."""
