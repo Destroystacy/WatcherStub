@@ -1,0 +1,160 @@
+Love where this is headed. I opened your live build to get a feel for the current structure and tone (very minimal header, helper actions like “Help me deploy…”, a single-message chat area).  ￼
+
+Here are tight, shippable tweaks that keep it simple but add that “Stacy House / dark-maroon + soft-yellow” flavor you’ve been asking for—plus a few wiring/orchestration upgrades.
+
+⸻
+
+Quick visual polish (1–2 hrs)
+
+Theme tokens (drop-in CSS vars)
+
+:root{
+  --bg:#14090e;          /* deep, almost-black maroon */
+  --bg-2:#1c0f15;        /* card/secondary */
+  --ink:#f3e7b6;         /* soft tooth-yellow */
+  --ink-dimmer:#c8bd8e;
+  --accent:#6e2833;      /* maroon highlight */
+  --ring:#f3e7b61a;      /* focus halo */
+  --radius:14px;
+  --shadow:0 8px 24px rgba(0,0,0,.35);
+  --border:1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+}
+html,body{background:radial-gradient(1200px 1200px at 70% -20%, #221017 0%, var(--bg) 40%);}
+
+Typography
+	•	Use Space Grotesk or General Sans for that cooler, contemporary feel.
+	•	Set font-feature-settings: "ss01" on, "liga" on; for subtle character flavor.
+	•	Increase line-height in chat messages for air; keep buttons uppercase but lighter weight.
+
+Cards & inputs
+
+.card{
+  background: linear-gradient(180deg, color-mix(in oklab, var(--bg-2) 70%, black), var(--bg-2));
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+}
+input, textarea{
+  background: #120a0f;
+  color: var(--ink);
+  border: var(--border);
+  border-radius: calc(var(--radius) - 6px);
+  outline: none;
+}
+input:focus, textarea:focus{ box-shadow: 0 0 0 6px var(--ring); }
+
+Accent details (just a hint)
+	•	Gradient hairline borders on the top of the chat panel and under the header: border-image: linear-gradient(90deg, transparent, var(--ink-dimmer), transparent) 1;
+	•	Maroon glints on selected action cards: inset gradient at the top 6px.
+	•	Rounded “scroll thumb” track with subtle maroon: custom scrollbar for desktop; keep native on iOS.
+
+⸻
+
+Micro‑interactions (low effort, high vibe)
+	•	Action card lift: on hover/tap, transform: translateY(-2px) scale(1.01); and a 120ms ease; on press, drop to translateY(0) scale(.995) for a tactile feel.
+	•	Typing pulse: three-dot typing indicator with soft yellow dots that alternate 20% opacity → 80%—keeps it calm, not chatty.
+	•	Intent chips: as you type, show 2–3 ghost chips (e.g., /deploy, /status, /doc) that you can tap to autocomplete. Chips use tooth-yellow text with a faint maroon outline.
+	•	Scroll “settle”: when a new log chunk arrives, auto-scroll if you’re near bottom; if the user scrolled up, show a small “Jump to live •” pill.
+
+⸻
+
+Flow ideas (still minimal, more “you”)
+	•	Three‑row rhythm: Header (brand + compact system status dot), Dock of 3–5 action cards (horizontal scroll, snap), then Chat + Work Log stack. The Dock is the flavor: oversized icons with short verbs.
+	•	Slide-over Work Log: keep chat full-screen; a pull-up sheet reveals the virtualized log with filters (All / Agent / System / Errors). On iOS, this feels native.
+	•	One‑hand reach: Move the input bar slightly above the bottom and float a “+” Speed Drawer (quick actions, recent files, last endpoints) in the bottom-right.
+
+⸻
+
+Copy & iconography
+	•	Header: “Abraham — Operator”
+	•	Subhead: “Self‑driving workflows for production.”
+	•	Icons: thin, outliney—Lucide or Phosphor (rounded) match your style. Use them sparingly: header status, action cards, and log event types.
+
+⸻
+
+Endpoint wiring (make it feel instant)
+
+Transport
+	•	Switch to SSE or WebSocket for the chat and work-log stream. Stream tokens per agent lane (so messages render as they think).
+Endpoints:
+	•	GET /api/stream?channel=chat|log (SSE)
+	•	WS /ws/stream with {channel, agent_id}
+
+Message schema (compact, future‑proof)
+
+{
+  "id":"evt_9f2",
+  "ts": 1723501213,
+  "kind":"token|status|result|error",
+  "agent":"planner|builder|runner|grok|chatgpt",
+  "run_id":"run_83a",
+  "span":"step.compile",
+  "text":"…partial token…",
+  "meta":{"latency_ms":42,"tool":"clickup"}
+}
+
+	•	This lets your virtualized log group by run_id and collapse by span.
+
+Optimistic UI
+	•	When an action is tapped, immediately add a ghost log row (“Queuing…”) with a spinner and swap it when the first stream token arrives.
+
+Error ribbons
+	•	If an endpoint 4xx/5xx occurs, surface a slim red ribbon on the chat input with the code and a one-tap “Retry last”.
+
+⸻
+
+Multi‑agent orchestration (clear lanes)
+
+Agent lanes UI
+	•	A lane badge on each message: ▸ Planner, ▸ ToolRouter, ▸ Executor, ▸ Verifier. Tap the badge to filter the log by that lane.
+	•	Lane color accents are tints of maroon (don’t introduce new hues). Example: Planner = #6e2833, Executor = #5a212b (darker), Verifier = #82303e (lighter).
+
+Run timeline
+	•	At the top of a conversation, show a thin run timeline with dots for: Plan → Tools → Results → Post‑checks. Each dot is clickable to jump the log to that span.
+
+Concurrency guardrails
+	•	Add an orchestrator that enforces max N active tool calls per agent and shows a tiny counter in the header (“Active: 2”). If queueing occurs, display a subtle “• queued” note next to the card title.
+
+Cancel / Rerun
+	•	Long‑press a log group → “Cancel run” (sends /api/runs/{id}/cancel) or “Rerun with fix” (posts last plan with the latest context delta).
+
+⸻
+
+Accessibility & performance
+	•	Respect prefers-reduced-motion (disable lifts/scroll-animate).
+	•	Use react-virtualized or virt-list for the log; window ~30 rows.
+	•	Lazy-load icons and agent avatars.
+	•	Hit targets ≥44px; contrast ratio ≥4.5:1 (soft yellow on maroon passes if you keep text weight medium+).
+
+⸻
+
+Tiny code nibs you can paste now
+
+Action Dock (horizontal, snap)
+
+.dock{ display:flex; gap:10px; overflow:auto; scroll-snap-type:x mandatory; padding:8px 12px; }
+.dock .card{ min-width:160px; scroll-snap-align:center; }
+.dock::-webkit-scrollbar{ display:none; }
+
+Lane badge
+
+.badge{ font-size:.72rem; letter-spacing:.02em; padding:.2rem .5rem; border-radius:999px;
+  background: color-mix(in oklab, var(--accent) 60%, black);
+  color: var(--ink); border: var(--border);
+}
+
+Ghost row (optimistic)
+
+.log .row.ghost{ opacity:.6; filter:saturate(.6); }
+
+
+⸻
+
+If you want, I can translate this into a single theme.css and a minimal React/Vanilla component for:
+	•	ActionDock
+	•	ChatInput (with intent chips)
+	•	StreamedMessage
+	•	VirtualizedLog (grouped by run_id + span)
+
+Tell me your stack (Vanilla, React, Svelte, or plain HTML + Alpine) and I’ll hand you the exact code wired to /api/stream + /api/runs.

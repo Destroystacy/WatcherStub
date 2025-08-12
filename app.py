@@ -52,6 +52,10 @@ try:
     # Register Abraham automation API
     from api_abraham import abraham_bp
     app.register_blueprint(abraham_bp)
+    
+    # Register Abraham chat streaming API  
+    from api_chat_stream import chat_bp
+    app.register_blueprint(chat_bp)
 except ImportError as e:
     print(f"Warning: Enhanced API endpoints not available: {e}")
 
@@ -241,8 +245,18 @@ def evolution_dashboard():
     '''
 
 @app.route('/')
+def index():
+    """Main Abraham chat interface with Grok/ChatGPT-like flow"""
+    return render_template('abraham_chat_flow.html')
+
+@app.route('/operator-interface')
+def abraham_operator_interface():
+    """Abraham Operator Interface with action cards"""
+    return render_template('abraham_mobile.html')
+
+@app.route('/legacy')
 def home():
-    """Main conversation interface - clean and user-friendly."""
+    """Legacy conversation interface - clean and user-friendly."""
     try:
         with open('templates/simple_clean.html', 'r') as f:
             return f.read()
