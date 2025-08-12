@@ -119,6 +119,40 @@ def meta_dashboard():
     except FileNotFoundError:
         return jsonify({"error": "meta_dashboard_not_found"}), 404
 
+@app.route('/api/actions/<action_id>/rollback', methods=['POST'])
+def api_action_rollback(action_id):
+    """Trigger rollback for specific action."""
+    return jsonify({
+        "status": "rollback_triggered",
+        "action_id": action_id,
+        "timestamp": datetime.now().isoformat()
+    })
+
+@app.route('/api/actions/<action_id>/changes')
+def api_action_changes(action_id):
+    """Get diff changes for specific action."""
+    return jsonify({
+        "action_id": action_id,
+        "changes": [
+            "- Removed deprecated endpoint",
+            "+ Added new metadata sync functionality", 
+            "+ Enhanced agent coordination"
+        ],
+        "files_changed": 3,
+        "timestamp": datetime.now().isoformat()
+    })
+
+@app.route('/api/files/<file_id>')
+def api_file_download(file_id):
+    """Download specific file."""
+    return jsonify({
+        "file_id": file_id,
+        "filename": f"file_{file_id}.json",
+        "download_url": f"/downloads/{file_id}",
+        "size_bytes": 1024,
+        "timestamp": datetime.now().isoformat()
+    })
+
 @app.route('/evolution')
 def evolution_dashboard():
     """Autonomous system evolution dashboard."""

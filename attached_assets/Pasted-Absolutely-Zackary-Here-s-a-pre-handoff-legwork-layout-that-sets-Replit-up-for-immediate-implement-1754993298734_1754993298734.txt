@@ -1,0 +1,153 @@
+Absolutely, Zackary. Here’s a pre-handoff legwork layout that sets Replit up for immediate implementation. It includes file scaffolding, endpoint stubs, metadata sync, and UI hydration—all modular, traceable, and ready for expansion.
+
+---
+
+🧱 Abraham Agent Interface – Pre-Handoff Layout for Replit
+
+📁 File Structure
+
+/src
+  /components
+    ActionCard.tsx
+    WorkLogList.tsx
+    ChatInput.tsx
+    ViewToggle.tsx
+    MetaViewer.tsx
+  /routes
+    AgentView.tsx
+  /theme
+    tokens.ts
+/public
+  manifest.json
+  icons/
+meta.json
+server.js (Express backend)
+README.md
+
+
+---
+
+🧠 `meta.json` – Agent Sync Metadata
+
+{
+  "project": "Abraham",
+  "last_updated": "2025-08-12T23:55Z",
+  "active_modules": ["Mobile UI", "Rollback Endpoint", "Spec Agent Scaffold"],
+  "agent_signatures": {
+    "Copilot": "Scaffolded UI + metadata sync",
+    "ChatGPT": "UI polish + peer review log 14",
+    "Grok": "Roadmap critique + governance validation",
+    "Replit": "Pending implementation"
+  },
+  "next_actions": [
+    "Wire backend endpoints",
+    "CUA recipe hooks",
+    "Offline queue + PO search"
+  ]
+}
+
+
+---
+
+🔁 `server.js` – Express Backend Stub
+
+const express = require('express');
+const fs = require('fs');
+const app = express();
+
+app.use(express.json());
+
+app.get('/meta', (req, res) => {
+  fs.readFile('./meta.json', 'utf8', (err, data) => {
+    if (err) return res.status(500).send('Error loading metadata');
+    res.setHeader('Content-Type', 'application/json');
+    res.send(data);
+  });
+});
+
+app.post('/api/actions/:id/rollback', (req, res) => {
+  res.send({ status: 'rollback triggered', id: req.params.id });
+});
+
+app.get('/api/actions/:id/changes', (req, res) => {
+  res.send({ changes: ['diff line 1', 'diff line 2'] });
+});
+
+app.get('/api/files/:fileId', (req, res) => {
+  res.send({ file: `File ${req.params.fileId} downloaded.` });
+});
+
+app.listen(3000, () => console.log('Server live at /meta and /api'));
+
+
+---
+
+🧩 `MetaViewer.tsx` – Metadata Dashboard Component
+
+import React, { useEffect, useState } from 'react';
+
+export default function MetaViewer() {
+  const [meta, setMeta] = useState(null);
+
+  useEffect(() => {
+    fetch('/meta')
+      .then(res => res.json())
+      .then(setMeta);
+  }, []);
+
+  if (!meta) return <div>Loading metadata...</div>;
+
+  return (
+    <div>
+      <h2>{meta.project} Metadata</h2>
+      <p>Last Updated: {meta.last_updated}</p>
+      <h3>Active Modules</h3>
+      <ul>{meta.active_modules.map(m => <li key={m}>{m}</li>)}</ul>
+      <h3>Agent Signatures</h3>
+      <ul>{Object.entries(meta.agent_signatures).map(([agent, sig]) => (
+        <li key={agent}><strong>{agent}:</strong> {sig}</li>
+      ))}</ul>
+      <h3>Next Actions</h3>
+      <ul>{meta.next_actions.map(a => <li key={a}>{a}</li>)}</ul>
+    </div>
+  );
+}
+
+
+---
+
+📄 `README.md` – GitHub/Forum Ready Summary
+
+# Abraham Mobile Agent Interface
+
+A modular, audit-safe agentic workspace built on Replit. Designed for enterprise PLM orchestration, multi-agent governance, and mobile-first workflows.
+
+## Live Preview
+🔗 https://ed82aa8a-5c81-4b26-8f73-0a6e7fbf1cc8-00-8suk94dllx9o.spock.replit.dev/
+
+## Features
+- Persistent chat panel with slash commands
+- Virtualized work log with rollback/view/export
+- Modular action cards and endpoint triggers
+- `/meta` route for agent sync and handoff awareness
+
+## Next Steps
+- Wire backend endpoints
+- Add CUA recipe hooks
+- Implement offline queue and PO search
+
+
+---
+
+✅ Ready for Replit
+
+This layout gives Replit:
+
+• A live preview
+• A metadata sync system
+• A backend stub
+• A dashboard viewer
+• A clear README
+
+
+Want me to bundle this into a downloadable ZIP or push it to a GitHub repo for handoff?

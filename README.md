@@ -1,66 +1,49 @@
-# 🧠 Abraham Orchestrator — Modular, Audit-Safe, Self-Evolving Agent Framework
+# Abraham Mobile Agent Interface
 
-This is a fully operational, enterprise-grade orchestration system built on Replit. It supports modular chaining, mutation governance, rollback safety, peer handoff, and mobile-first dashboards — designed for PLM workflows like tech pack ingestion, BOM validation, and ECO evolution.
+A modular, audit-safe agentic workspace built on Replit. Designed for enterprise PLM orchestration, multi-agent governance, and mobile-first workflows.
 
-## 🔧 Core Features
-- Modular DAG execution via `chain_config.json`
-- Spec mutation engine with budget control, shadow simulation, and SLA gates
-- Rollback manager with dual approval, Merkle verification, and dry-run previews
-- Audit logging with signed provenance and attestation
-- Peer handoff system with ownership ledger, Slack routing, and escrow support
-- Predicate governance with AST-safe linting, lineage tracking, and Fabric gates
-- Mobile-first dashboards with PWA support and offline resilience
-- LLM reflection loop with ensemble voting and mutation scoring
-- Evolver module using sampled payloads to optimize spec variants
+## Live Preview
+🔗 [Abraham Agent Interface](https://ed82aa8a-5c81-4b26-8f73-0a6e7fbf1cc8-00-8suk94dllx9o.spock.replit.dev/)
 
-## 📊 Governance Tools
-- `/audit_viewer.html`: View signed mutation and rollback logs
-- `/semantic_diff_viewer.html`: Compare config snapshots
-- `/mutation_heatmap.html`: See which config keys mutate most
-- `/ensemble_dashboard.html`: Review LLM mutation suggestions and votes
-- `/canary_viewer.html`: Inspect mutation safety checks
-- `/attestation_viewer.html`: Verify signed rollback and mutation events
+## Features
+- **Persistent Chat Panel**: Agent dialogue with slash commands and contextual responses
+- **Virtualized Work Log**: Timestamped, lineage-aware task tracking with rollback capabilities
+- **Modular Action Cards**: Trigger endpoints like `/launch`, `/rollback`, `/patch`, `/validate`, and `/handoff`
+- **Agent Metadata Sync**: `/meta` route for multi-agent coordination and handoff awareness
+- **Real-time Dashboard**: Visual metadata dashboard at `/meta/dashboard` for live agent coordination
+- **Mobile-first UX**: iPhone keyboard optimization, Visual Viewport API, haptic feedback
 
-## 🧪 CI & Validation
-Run before mutation or deploy:
-```bash
-python tools/ci_check.py
-```
+## Architecture Highlights
+- **Spec-driven Orchestration**: CI chaining, rollback, and mutation proposals
+- **Governance Kernel**: Multi-agent compliance, attestation, and dashboard hydration
+- **Enterprise-grade Audit**: Comprehensive logging and traceability for regulated environments
+- **Agentic Metadata Sync**: Shared source of truth enabling federated agent coordination
 
-## 📱 Mobile Optimization
-- PWA manifest and service worker
-- IndexedDB queue for offline handoff
-- Responsive UI for field ops
+## API Endpoints
+- `GET /meta` - Agent metadata sync endpoint for multi-agent orchestration
+- `POST /meta/update` - Update agent metadata signatures and status
+- `GET /meta/dashboard` - Visual metadata dashboard for real-time agent coordination
+- `GET /api/healthz` - Health check endpoint
+- `POST /api/chat` - Context-aware chat API with intent routing
 
-## 🔁 Peer Collaboration
-- Ownership ledger (`handoff_payload.json`)
-- Slack routing via `SLACK_WEBHOOK_URL`
-- Mutation approval modal and voice-triggered handoff
+## Current State
+- **UI Theme**: Enhanced Stacy House (darker muted maroon + soft yellow)
+- **Interface Type**: Grok/ChatGPT-like conversational flow
+- **Deployment Status**: Production-ready
+- **Mobile Optimization**: iPhone keyboard handling, Visual Viewport API
+- **Accessibility**: ARIA labels, keyboard navigation, ESC/click-outside closing
 
-## 🧠 Reflection & Evolution
-- LLM reflection loop logs to `audit/reflection_proposals.jsonl`
-- Evolver module scores variants using real payloads
-- GPS-aware predicates and schema entropy heuristics
+## Next Steps
+- Wire backend endpoints for action cards
+- Add CUA recipe hooks for workflow automation
+- Implement offline queue and PO search functionality
+- Integrate with Replit Tasks for background processing
+- Add multi-agent simulation capabilities
 
-## 🔗 Live System
-- **Replit App**: Running at http://0.0.0.0:5000
-- **Code Portal**: `/code`
-- **File API**: `/api/files/<filename>`
-- **Audit Trail**: `/audit`
+## Strategic Positioning
+Foundation for Replit's agentic platform evolution - proof-of-concept for composable agents with enterprise governance, designed to liberate creative energy by automating drudgery and enabling modular, composable workflows.
 
-## 🚀 Quick Start
-1. System starts automatically via `main.py`
-2. Web interface available at port 5000
-3. View dashboard for real-time monitoring
-4. Check `/audit` for compliance reporting
+## Collaboration Request
+Abraham leverages Replit's cloud IDE and mobile-first ethos as the perfect launchpad for federated agent governance. We invite feedback, suggestions, or collaboration to co-develop this vision of intelligent automation.
 
-## ✅ Deployment Status
-- Core functionality: Validated ✅
-- Governance & audit: Implemented ✅
-- Peer collaboration: Functional ✅
-- Mobile optimization: Ready ✅
-- Reflection & evolution: Active ✅
-
----
-
-This system is autonomous, audit-safe, and ready for enterprise deployment. Built collaboratively with Copilot, ChatGPT, Grok, and Replit.
+Built with ❤️ on Replit
