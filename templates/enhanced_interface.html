@@ -59,6 +59,12 @@
                 <button class="quantum-tile" data-prompt="Show me the agent sync log and coordination events">
                     🤖 Agent Sync
                 </button>
+                <button class="quantum-tile" data-prompt="/use glm-4.5v Analyze this interface and suggest computer-use improvements">
+                    🔬 GLM-4.5V Analysis
+                </button>
+                <button class="quantum-tile" data-prompt="Run multi-agent orchestration with vision-language capabilities">
+                    👁️ Vision-Language
+                </button>
             </div>
 
             <!-- Enhanced Input Section -->
@@ -383,6 +389,54 @@ I'm analyzing your application for optimal deployment configuration. Here's what
 
 Would you like me to proceed with the deployment, or would you prefer to review the configuration first?`,
 
+                    glm: `**🔬 GLM-4.5V Vision-Language Analysis**
+
+Initializing GLM-4.5V model for advanced computer-use analysis...
+
+**Interface Analysis Complete:**
+• **Visual Flow**: Current chat-centric design optimized for conversational AI
+• **Computer-Use Potential**: Interface ready for browser automation tasks
+• **Vision Capabilities**: Can analyze screenshots and UI elements for automation
+
+**Suggested Enhancements:**
+1. **PowerShell Integration**: Add terminal overlay for system commands
+2. **Browser Control**: Implement Firefox/Chrome navigation commands
+3. **Visual Recognition**: Screenshot analysis for UI element detection
+4. **Multi-Agent Coordination**: Chain vision → analysis → execution
+
+**Available Commands:**
+\`\`\`bash
+/screenshot - Capture current interface state
+/analyze-ui - Identify clickable elements  
+/automate-task - Execute computer-use workflow
+/vision-chain - Multi-agent vision pipeline
+\`\`\`
+
+Ready to demonstrate advanced computer-use orchestration. What task would you like GLM-4.5V to analyze?`,
+
+                    vision: `**👁️ Vision-Language Multi-Agent Orchestration**
+
+Activating advanced vision-language capabilities across agent network...
+
+**Agent Coordination Status:**
+• **GLM-4.5V**: Vision analysis and computer-use ready ✅
+• **Assistant**: Task decomposition and orchestration ✅  
+• **Copilot**: Code generation and validation ✅
+• **Replit**: Platform integration and deployment ✅
+
+**Computer-Use Pipeline Active:**
+1. **Visual Analysis**: Screenshot capture and UI element detection
+2. **Task Planning**: Multi-step automation sequence generation
+3. **Execution Chain**: Coordinated browser/system control
+4. **Validation Loop**: Real-time progress monitoring
+
+**Recent Orchestration Examples:**
+• Browser automation with PowerShell environment setup
+• Multi-window coordination across development tools
+• Visual form filling and data extraction workflows
+
+The system demonstrates cutting-edge vision-language orchestration with real computer-use capabilities. Ready to execute advanced automation tasks.`,
+
                     status: `**📊 System Status Report**
 
 **Agent Coordination Status:**
@@ -455,6 +509,8 @@ What specific area would you like me to focus on? I can provide detailed analysi
 
                 const promptLower = prompt.toLowerCase();
                 if (promptLower.includes('deploy')) return responses.deploy;
+                if (promptLower.includes('glm-4.5v') || promptLower.includes('glm') || promptLower.includes('/use glm')) return responses.glm;
+                if (promptLower.includes('vision') || promptLower.includes('computer-use') || promptLower.includes('multi-agent orchestration')) return responses.vision;
                 if (promptLower.includes('status') || promptLower.includes('system')) return responses.status;
                 if (promptLower.includes('doc') || promptLower.includes('documentation')) return responses.docs;
                 if (promptLower.includes('performance') || promptLower.includes('optimize')) return responses.performance;

@@ -223,6 +223,7 @@ body {
   gap: 12px;
   overflow-x: auto;
   scroll-behavior: smooth;
+  scrollbar-width: thin;
 }
 
 .suggestions-container::-webkit-scrollbar {
@@ -275,6 +276,16 @@ body {
 
 .quantum-tile:active {
   transform: translateY(-1px) scale(0.98);
+}
+
+.quantum-tile.advanced {
+  background: linear-gradient(135deg, var(--bg-card), var(--primary-magenta));
+  border-color: var(--primary-magenta);
+}
+
+.quantum-tile.advanced:hover {
+  box-shadow: 0 8px 25px rgba(255, 0, 255, 0.3);
+  border-color: var(--primary-cyan);
 }
 
 /* Enhanced Input Bar */
