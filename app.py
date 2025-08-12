@@ -48,6 +48,10 @@ try:
     app.register_blueprint(database_cache_bp)
     app.register_blueprint(performance_monitor_bp)
     app.register_blueprint(abraham_operator_bp)
+    
+    # Register Abraham automation API
+    from api_abraham import abraham_bp
+    app.register_blueprint(abraham_bp)
 except ImportError as e:
     print(f"Warning: Enhanced API endpoints not available: {e}")
 
