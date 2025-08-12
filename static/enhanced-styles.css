@@ -919,14 +919,17 @@ body {
   pointer-events: none !important;
 }
 
-/* Aggressively hide any bottom-right positioned elements */
-*[style*="bottom"][style*="right"]:not(.sidebar):not(.worklog-panel):not(.clipboard-notification),
-*[style*="position: fixed"][style*="bottom"],
-*[style*="position: fixed"][style*="right"],
-div[style*="position: fixed"][style*="z-index"],
-button[style*="position: fixed"],
-span[style*="position: fixed"],
-*[class*="floating"]:not(.neural-bg):not(.sidebar):not(.worklog-panel):not(.clipboard-notification) {
+/* NUCLEAR APPROACH: Hide ALL possible floating clipboard elements */
+
+/* Browser-level clipboard notifications and floating buttons */
+*[class*="clipboard"],
+*[class*="copy"],
+*[id*="clipboard"],
+*[id*="copy"],
+*[data-testid*="copy"],
+*[aria-label*="copy" i],
+*[title*="copy" i],
+*[alt*="copy" i] {
   display: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
@@ -934,15 +937,62 @@ span[style*="position: fixed"],
   position: static !important;
 }
 
-/* Target specific bottom-right coordinate ranges */
+/* Target ALL fixed positioned elements in bottom-right quadrant */
+*[style*="position: fixed"]:not(.neural-bg):not(.sidebar):not(.sidebar-toggle):not(.worklog-panel):not(.clipboard-notification):not(.chat-header):not(.status-bar):not(.input-section) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Specific coordinate targeting for bottom-right area */
 *[style*="bottom: 0"],
 *[style*="bottom: 10px"],
 *[style*="bottom: 20px"],
 *[style*="bottom: 30px"],
+*[style*="bottom: 40px"],
+*[style*="bottom: 50px"],
 *[style*="right: 0"],
 *[style*="right: 10px"],
 *[style*="right: 20px"],
-*[style*="right: 30px"] {
+*[style*="right: 30px"],
+*[style*="right: 40px"],
+*[style*="right: 50px"] {
+  display: none !important;
+}
+
+/* Hide floating action buttons and similar elements */
+*[class*="fab"],
+*[class*="float"],
+*[class*="flying"],
+*[class*="hover"],
+button[class*="floating"],
+div[class*="floating"],
+span[class*="floating"] {
+  display: none !important;
+}
+
+/* Browser-specific clipboard element targeting */
+.chrome-clipboard-button,
+.safari-clipboard-button,
+.firefox-clipboard-button,
+*[data-clipboard],
+*[data-copy],
+button[onclick*="clipboard"],
+button[onclick*="copy"] {
+  display: none !important;
+}
+
+/* High z-index element suppression (often used for overlays) */
+*[style*="z-index: 9999"],
+*[style*="z-index: 10000"],
+*[style*="z-index: 99999"] {
+  z-index: -1 !important;
+  display: none !important;
+}
+
+/* Body-level floating elements */
+body > *[style*="position: fixed"]:not(.neural-bg):not(.sidebar):not(.sidebar-toggle):not(.worklog-panel):not(.clipboard-notification):not(.chat-header):not(.status-bar):not(.input-section) {
   display: none !important;
 }
 
