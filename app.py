@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from flask import Flask, jsonify, render_template_string, render_template
 from flask_cors import CORS
+from datetime import datetime
 
 # Initialize Flask app with static file serving
 app = Flask(__name__, static_folder='static', static_url_path='/static')
@@ -73,6 +74,17 @@ try:
     print("Self-writing API endpoints registered successfully")
 except ImportError as e:
     print(f"Warning: Self-writing API endpoints not available: {e}")
+
+# Import enhanced logging system
+try:
+    from log_manager import log_manager, log_agent_action, get_recent_logs, get_log_stats
+    print("Enhanced logging system initialized")
+except ImportError as e:
+    print(f"Warning: Enhanced logging system not available: {e}")
+    # Fallback functions
+    def log_agent_action(*args, **kwargs): pass
+    def get_recent_logs(*args, **kwargs): return []
+    def get_log_stats(): return {}
 
 @app.route('/audit')
 def audit_dashboard():
