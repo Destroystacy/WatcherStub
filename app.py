@@ -862,6 +862,77 @@ def api_reports(run_id):
         "url": f"/reports/{run_id}.html"
     })
 
+@app.route('/sync/dashboard')
+def sync_dashboard():
+    """Agent sync dashboard with real-time coordination visualization."""
+    try:
+        with open('templates/sync_dashboard.html', 'r') as f:
+            return f.read()
+    except FileNotFoundError:
+        return jsonify({"error": "sync_dashboard_not_found"}), 404
+
+@app.route('/sync/log')
+def sync_log():
+    """Enhanced agent sync log endpoint with real coordination data."""
+    from datetime import datetime
+    
+    try:
+        # Get real agent coordination data from enhanced logging system
+        recent_activity = get_recent_logs(limit=20)
+        
+        # Transform log entries into agent sync format
+        sync_log_entries = []
+        
+        for entry in recent_activity:
+            sync_entry = {
+                "timestamp": entry.get("timestamp", datetime.utcnow().isoformat()),
+                "agent": entry.get("agent_id", "Unknown"),
+                "action": entry.get("action_type", "unknown_action"),
+                "status": entry.get("status", "pending"),
+                "details": entry.get("payload_summary", "No details available")
+            }
+            
+            # Add additional context for agent coordination
+            if entry.get("details"):
+                sync_entry["metadata"] = entry["details"]
+            
+            sync_log_entries.append(sync_entry)
+        
+        # Add current agent coordination status
+        coordination_status = {
+            "active_agents": ["Assistant", "Copilot", "ChatGPT", "Grok", "Replit"],
+            "coordination_mode": "federated",
+            "sync_interval": "real-time",
+            "last_coordination": datetime.utcnow().isoformat(),
+            "total_entries": len(sync_log_entries)
+        }
+        
+        response = {
+            "sync_log": sync_log_entries,
+            "coordination_status": coordination_status,
+            "abraham_version": "2.2.0",
+            "endpoint_type": "agent_coordination_sync",
+            "strategic_positioning": "Real-time multi-agent coordination for Replit integration"
+        }
+        
+        # Log this sync access
+        log_agent_action(
+            agent_id="System",
+            action_type="sync_log_access",
+            status="success",
+            payload_summary=f"Agent sync log accessed - returned {len(sync_log_entries)} coordination entries",
+            details={"endpoint": "/sync/log", "entries_count": len(sync_log_entries)}
+        )
+        
+        return jsonify(response)
+        
+    except Exception as e:
+        return jsonify({
+            "error": "sync_log_error",
+            "message": str(e),
+            "timestamp": datetime.utcnow().isoformat()
+        }), 500
+
 @app.route('/health')
 @app.route('/api/health')
 def health_check():

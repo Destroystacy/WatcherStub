@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abraham Agent Sync Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0e070a 0%, #160a0e 100%);
+            color: #f4f1de; min-height: 100vh; padding: 20px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #e4c45c; font-size: 2.8em; margin-bottom: 10px; }
+        .header p { color: #b8a082; font-size: 1.3em; }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            background: linear-gradient(45deg, #e4c45c, #d4b14a);
+            color: #0e070a;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(228, 196, 92, 0.3);
+        }
+        
+        .control-btn.active {
+            background: linear-gradient(45deg, #d4b14a, #c4a23a);
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-chip {
+            background: rgba(244, 241, 222, 0.1);
+            color: #b8a082;
+            border: 1px solid rgba(228, 196, 92, 0.3);
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 0.8em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-chip:hover,
+        .filter-chip.active {
+            background: rgba(228, 196, 92, 0.2);
+            color: #e4c45c;
+            border-color: #e4c45c;
+        }
+        
+        .sync-timeline {
+            background: rgba(244, 241, 222, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            padding: 25px;
+            border: 1px solid rgba(228, 196, 92, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .timeline-entry {
+            border-left: 3px solid transparent;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .timeline-entry.success {
+            border-left-color: #28a745;
+            background: linear-gradient(90deg, rgba(40, 167, 69, 0.1), transparent);
+        }
+        
+        .timeline-entry.pending {
+            border-left-color: #ffc107;
+            background: linear-gradient(90deg, rgba(255, 193, 7, 0.1), transparent);
+        }
+        
+        .timeline-entry.error {
+            border-left-color: #dc3545;
+            background: linear-gradient(90deg, rgba(220, 53, 69, 0.1), transparent);
+        }
+        
+        .timeline-entry.complete {
+            border-left-color: #17a2b8;
+            background: linear-gradient(90deg, rgba(23, 162, 184, 0.1), transparent);
+        }
+        
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .agent-name {
+            font-weight: 600;
+            color: #e4c45c;
+            font-size: 1.1em;
+        }
+        
+        .action-type {
+            color: #b8a082;
+            font-weight: 500;
+        }
+        
+        .timestamp {
+            color: #8a7860;
+            font-size: 0.85em;
+            font-family: 'SF Mono', Monaco, monospace;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 10px;
+        }
+        
+        .status-success { background: rgba(40, 167, 69, 0.2); color: #28a745; }
+        .status-pending { background: rgba(255, 193, 7, 0.2); color: #ffc107; }
+        .status-error { background: rgba(220, 53, 69, 0.2); color: #dc3545; }
+        .status-complete { background: rgba(23, 162, 184, 0.2); color: #17a2b8; }
+        
+        .details {
+            color: #d4c9b3;
+            line-height: 1.4;
+            margin-top: 5px;
+            padding-left: 15px;
+            border-left: 2px solid rgba(228, 196, 92, 0.2);
+        }
+        
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(244, 241, 222, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(228, 196, 92, 0.2);
+        }
+        
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #e4c45c;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #b8a082;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #b8a082;
+            font-style: italic;
+            padding: 40px;
+        }
+        
+        .error-message {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.2em; }
+            .controls { flex-direction: column; align-items: center; }
+            .filters { justify-content: center; }
+            .timeline-header { flex-direction: column; align-items: flex-start; }
+            .timestamp { margin-top: 5px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Agent Sync Dashboard</h1>
+            <p>Real-time Multi-Agent Coordination Monitoring</p>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn" onclick="refreshData()">Refresh Data</button>
+            <button class="control-btn" onclick="toggleAutoRefresh()">
+                <span id="autoRefreshText">Stop Auto-Refresh</span>
+            </button>
+            <button class="control-btn" onclick="exportSyncLog()">Export Log</button>
+            <button class="control-btn" onclick="clearFilters()">Clear Filters</button>
+        </div>
+        
+        <div class="filters" id="agentFilters">
+            <!-- Agent filter chips will be populated dynamically -->
+        </div>
+        
+        <div class="stats-bar">
+            <div class="stat-card">
+                <span class="stat-value" id="totalEntries">-</span>
+                <div class="stat-label">Total Entries</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="activeAgents">-</span>
+                <div class="stat-label">Active Agents</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="successRate">-</span>
+                <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="lastSync">-</span>
+                <div class="stat-label">Last Sync</div>
+            </div>
+        </div>
+        
+        <div class="sync-timeline" id="syncTimeline">
+            <div class="loading">Loading agent coordination data...</div>
+        </div>
+    </div>
+
+    <script>
+        let syncData = null;
+        let autoRefreshInterval = null;
+        let activeFilters = new Set();
+
+        async function fetchSyncData() {
+            try {
+                const response = await fetch('/sync/log');
+                syncData = await response.json();
+                updateDashboard();
+            } catch (error) {
+                console.error('Error fetching sync data:', error);
+                showError('Failed to fetch agent coordination data');
+            }
+        }
+
+        function updateDashboard() {
+            if (!syncData) return;
+
+            // Update statistics
+            const totalEntries = syncData.sync_log?.length || 0;
+            const activeAgentCount = syncData.coordination_status?.active_agents?.length || 0;
+            const successCount = syncData.sync_log?.filter(entry => entry.status === 'success').length || 0;
+            const successRate = totalEntries > 0 ? Math.round((successCount / totalEntries) * 100) : 0;
+            
+            document.getElementById('totalEntries').textContent = totalEntries;
+            document.getElementById('activeAgents').textContent = activeAgentCount;
+            document.getElementById('successRate').textContent = successRate + '%';
+            document.getElementById('lastSync').textContent = syncData.coordination_status?.last_coordination 
+                ? new Date(syncData.coordination_status.last_coordination).toLocaleTimeString()
+                : 'Never';
+
+            // Update agent filters
+            updateAgentFilters();
+
+            // Update timeline
+            updateTimeline();
+        }
+
+        function updateAgentFilters() {
+            const filtersContainer = document.getElementById('agentFilters');
+            const agents = new Set();
+            
+            if (syncData.sync_log) {
+                syncData.sync_log.forEach(entry => agents.add(entry.agent));
+            }
+
+            filtersContainer.innerHTML = '';
+            agents.forEach(agent => {
+                const chip = document.createElement('div');
+                chip.className = 'filter-chip';
+                chip.textContent = agent;
+                chip.onclick = () => toggleFilter(agent, chip);
+                filtersContainer.appendChild(chip);
+            });
+        }
+
+        function updateTimeline() {
+            const timeline = document.getElementById('syncTimeline');
+            timeline.innerHTML = '';
+
+            if (!syncData.sync_log || syncData.sync_log.length === 0) {
+                timeline.innerHTML = '<div class="loading">No agent coordination events found</div>';
+                return;
+            }
+
+            const filteredEntries = syncData.sync_log.filter(entry => 
+                activeFilters.size === 0 || activeFilters.has(entry.agent)
+            );
+
+            filteredEntries.forEach(entry => {
+                const entryElement = document.createElement('div');
+                entryElement.className = `timeline-entry ${entry.status}`;
+                
+                entryElement.innerHTML = `
+                    <div class="timeline-header">
+                        <div>
+                            <span class="agent-name">${entry.agent}</span>
+                            <span class="action-type">${entry.action}</span>
+                            <span class="status-badge status-${entry.status}">${entry.status}</span>
+                        </div>
+                        <div class="timestamp">${new Date(entry.timestamp).toLocaleString()}</div>
+                    </div>
+                    <div class="details">${entry.details}</div>
+                `;
+                
+                timeline.appendChild(entryElement);
+            });
+        }
+
+        function toggleFilter(agent, chipElement) {
+            if (activeFilters.has(agent)) {
+                activeFilters.delete(agent);
+                chipElement.classList.remove('active');
+            } else {
+                activeFilters.add(agent);
+                chipElement.classList.add('active');
+            }
+            updateTimeline();
+        }
+
+        function clearFilters() {
+            activeFilters.clear();
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            updateTimeline();
+        }
+
+        function refreshData() {
+            fetchSyncData();
+        }
+
+        function toggleAutoRefresh() {
+            const button = document.getElementById('autoRefreshText');
+            if (autoRefreshInterval) {
+                clearInterval(autoRefreshInterval);
+                autoRefreshInterval = null;
+                button.textContent = 'Start Auto-Refresh';
+            } else {
+                autoRefreshInterval = setInterval(fetchSyncData, 15000); // 15 seconds
+                button.textContent = 'Stop Auto-Refresh';
+            }
+        }
+
+        function exportSyncLog() {
+            if (syncData) {
+                const dataStr = JSON.stringify(syncData, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `abraham-sync-log-${new Date().toISOString().slice(0,10)}.json`;
+                link.click();
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        function showError(message) {
+            const timeline = document.getElementById('syncTimeline');
+            timeline.innerHTML = `<div class="error-message">${message}</div>`;
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchSyncData();
+            autoRefreshInterval = setInterval(fetchSyncData, 15000); // Auto-refresh every 15 seconds
+        });
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', function() {
+            if (autoRefreshInterval) {
+                clearInterval(autoRefreshInterval);
+            }
+        });
+    </script>
+</body>
+</html>
