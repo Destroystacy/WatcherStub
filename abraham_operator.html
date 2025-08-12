@@ -310,29 +310,179 @@
             );
         }
 
+        // Recent Activities Component
+        function RecentActivities() {
+            const [activities, setActivities] = useState([]);
+            const [loading, setLoading] = useState(true);
+
+            useEffect(() => {
+                fetchRecentActivities();
+            }, []);
+
+            const fetchRecentActivities = async () => {
+                try {
+                    const response = await fetch('/api/runs');
+                    const data = await response.json();
+                    const formattedActivities = data.runs.slice(0, 10).map(run => ({
+                        id: run.run_id,
+                        title: `${run.spec || 'Autonomous script generation'}`,
+                        subtitle: `${run.agent_type || 'spec_agent'} • ${run.status}`,
+                        timestamp: formatTimeAgo(run.created_at),
+                        status: run.status,
+                        hasArtifacts: run.artifacts && run.artifacts.length > 0,
+                        type: 'script_generation'
+                    }));
+                    setActivities(formattedActivities);
+                } catch (error) {
+                    console.error('Failed to fetch activities:', error);
+                    // Sample data matching the screenshot
+                    setActivities([
+                        {
+                            id: '1137',
+                            title: 'Parse purchase order #1137',
+                            subtitle: 'spec_agent • completed',
+                            timestamp: '48 minutes ago',
+                            status: 'completed',
+                            hasArtifacts: true,
+                            type: 'parse_order'
+                        },
+                        {
+                            id: 'rhude_q1',
+                            title: 'Generate report for latest Rhude POs',
+                            subtitle: 'report_agent • completed',
+                            timestamp: '53 minutes ago',
+                            status: 'completed',
+                            hasArtifacts: true,
+                            type: 'generate_report',
+                            fileName: 'rhude_pos_q1_24.pdf'
+                        }
+                    ]);
+                }
+                setLoading(false);
+            };
+
+            const formatTimeAgo = (timestamp) => {
+                const now = new Date();
+                const time = new Date(timestamp);
+                const diffMs = now - time;
+                const diffMins = Math.floor(diffMs / 60000);
+                const diffHours = Math.floor(diffMins / 60);
+                
+                if (diffMins < 60) return `${diffMins} minutes ago`;
+                if (diffHours < 24) return `${diffHours} hours ago`;
+                return `${Math.floor(diffHours / 24)} days ago`;
+            };
+
+            const handleRollback = (activityId) => {
+                console.log(`Rollback ${activityId}`);
+            };
+
+            const handleViewChanges = (activityId) => {
+                console.log(`View changes ${activityId}`);
+            };
+
+            const handleDownload = (activityId, fileName) => {
+                console.log(`Download ${fileName || activityId}`);
+            };
+
+            const handleView = (activityId) => {
+                console.log(`View ${activityId}`);
+            };
+
+            return (
+                <div className="space-y-4">
+                    {loading ? (
+                        <div className="action-card p-6 animate-pulse">
+                            <div className="h-4 bg-bg-tertiary rounded w-3/4 mb-2"></div>
+                            <div className="h-3 bg-bg-tertiary rounded w-1/2"></div>
+                        </div>
+                    ) : (
+                        activities.map((activity) => (
+                            <div key={activity.id} className="action-card p-4">
+                                <div className="flex items-start justify-between mb-3">
+                                    <div className="flex items-center gap-3">
+                                        <div className="w-6 h-6 rounded-full bg-success-muted flex items-center justify-center">
+                                            <span className="text-xs text-bg-primary">✓</span>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-text-primary font-medium text-base">{activity.title}</h3>
+                                            <p className="text-text-muted text-sm">{activity.timestamp}</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {activity.type === 'generate_report' && activity.fileName && (
+                                    <div className="mb-4">
+                                        <div className="bg-bg-tertiary rounded-lg p-3 border border-border-subtle">
+                                            <div className="w-16 h-12 bg-text-primary rounded mb-2 flex items-center justify-center text-xs text-bg-primary font-bold">
+                                                REPORT
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <span className="text-error-muted text-sm">📄</span>
+                                                <span className="text-text-secondary text-sm">{activity.fileName}</span>
+                                                <button 
+                                                    onClick={() => handleView(activity.id)}
+                                                    className="ml-auto px-3 py-1 bg-abraham text-bg-primary rounded-lg text-sm hover:bg-abraham-dark transition-all"
+                                                >
+                                                    View
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                <div className="flex gap-2">
+                                    <button 
+                                        onClick={() => handleRollback(activity.id)}
+                                        className="flex items-center gap-1 px-3 py-1 bg-bg-tertiary hover:bg-border-subtle rounded-lg text-text-secondary text-sm transition-all border border-border-subtle"
+                                    >
+                                        <span className="w-3 h-3 border border-text-muted rounded-full"></span>
+                                        Rollback
+                                    </button>
+                                    <button 
+                                        onClick={() => handleViewChanges(activity.id)}
+                                        className="px-3 py-1 bg-bg-tertiary hover:bg-border-subtle rounded-lg text-text-secondary text-sm transition-all border border-border-subtle"
+                                    >
+                                        View changes
+                                    </button>
+                                    <button 
+                                        onClick={() => handleDownload(activity.id, activity.fileName)}
+                                        className="px-3 py-1 bg-bg-tertiary hover:bg-border-subtle rounded-lg text-text-secondary text-sm transition-all border border-border-subtle"
+                                    >
+                                        Download...
+                                    </button>
+                                </div>
+                            </div>
+                        ))
+                    )}
+                </div>
+            );
+        }
+
         // Workspace View
         function WorkspaceView() {
             return (
-                <div className="space-y-4">
-                    <h2 className="text-xl font-semibold text-white">Abraham Workspace</h2>
-                    <div className="grid grid-cols-2 gap-4">
-                        <div className="bg-white/5 rounded-md p-4">
-                            <h3 className="text-lg font-medium text-white mb-2">System Overview</h3>
-                            <div className="space-y-2 text-sm text-gray-300">
-                                <div>Autonomous Evolution: Active</div>
-                                <div>Performance Score: 85/100</div>
-                                <div>Cache Hit Rate: 85%</div>
-                                <div>Validation Success: 92%</div>
-                            </div>
-                        </div>
-                        <div className="bg-white/5 rounded-md p-4">
-                            <h3 className="text-lg font-medium text-white mb-2">Recent Activity</h3>
-                            <div className="space-y-2 text-sm text-gray-300">
-                                <div>• Evolution proposal generated</div>
-                                <div>• Performance improvements applied</div>
-                                <div>• System health check completed</div>
-                                <div>• Registry updated</div>
-                            </div>
+                <div className="max-w-2xl mx-auto space-y-4">
+                    {/* Switch to Desktop Button */}
+                    <button className="w-full p-4 bg-bg-secondary hover:bg-bg-tertiary rounded-lg text-text-primary text-center transition-all border border-border-subtle">
+                        Switch to desktop view
+                    </button>
+
+                    {/* Recent Activities */}
+                    <RecentActivities />
+
+                    {/* Message Abraham Section */}
+                    <div className="action-card p-4">
+                        <h3 className="text-text-primary font-medium text-base mb-2">Message Abraham...</h3>
+                        <div className="flex gap-2">
+                            <input 
+                                type="text" 
+                                placeholder="Ask Abraham to generate scripts, run automations, or check status..."
+                                className="flex-1 chat-input px-3 py-2 text-text-primary placeholder-text-muted text-sm"
+                            />
+                            <button className="px-4 py-2 bg-abraham hover:bg-abraham-dark text-bg-primary rounded-lg text-sm transition-all">
+                                Send
+                            </button>
                         </div>
                     </div>
                 </div>
