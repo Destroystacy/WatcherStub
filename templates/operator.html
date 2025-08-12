@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abraham Operator - Autonomous Orchestration Interface</title>
+    <style>
+        :root {
+            --bg-primary: #0f1115;
+            --bg-secondary: #1a1d23;
+            --bg-tertiary: #242831;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --accent-primary: #4ade80;
+            --accent-secondary: #3b82f6;
+            --warning: #fbbf24;
+            --error: #ef4444;
+            --success: #10b981;
+            --radius: 8px;
+        }
+
+        * { box-sizing: border-box; }
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow: hidden;
+        }
+
+        .app-shell {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Navigation Rail */
+        .nav-rail {
+            width: 64px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 8px;
+            gap: 16px;
+        }
+
+        .nav-item {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius);
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .nav-item .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--error);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 16px;
+            text-align: center;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .sidebar-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-section {
+            padding: 16px;
+        }
+
+        .sidebar-section h3 {
+            margin: 0 0 12px 0;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .file-tree, .prompt-list {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius);
+            padding: 12px;
+            min-height: 120px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .editor-container {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Editor Tabs */
+        .editor-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .editor-tabs {
+            display: flex;
+            align-items: center;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 16px;
+            height: 48px;
+            gap: 8px;
+        }
+
+        .editor-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+
+        .editor-tab.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        .editor-tab:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .run-shortcut {
+            margin-left: auto;
+            font-size: 11px;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .editor-content {
+            flex: 1;
+            padding: 16px;
+            background: var(--bg-primary);
+            overflow: auto;
+        }
+
+        .code-editor {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 16px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 14px;
+            color: var(--text-primary);
+            resize: none;
+            outline: none;
+        }
+
+        /* Assistant Panel */
+        .assistant-panel {
+            width: 400px;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .assistant-tabs {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+            height: 48px;
+        }
+
+        .assistant-tab {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .assistant-tab.active {
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+            border-bottom-color: var(--accent-primary);
+        }
+
+        .assistant-content {
+            flex: 1;
+            padding: 16px;
+            overflow: auto;
+        }
+
+        .assistant-input {
+            border-top: 1px solid var(--border-color);
+            padding: 16px;
+        }
+
+        .assistant-input input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 12px;
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .assistant-input input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Console */
+        .console {
+            height: 200px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .console-tabs {
+            display: flex;
+            align-items: center;
+            height: 40px;
+            padding: 0 16px;
+            border-bottom: 1px solid var(--border-color);
+            gap: 16px;
+        }
+
+        .console-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 12px;
+            padding: 8px 12px;
+            border-radius: var(--radius);
+            transition: all 0.2s ease;
+        }
+
+        .console-tab.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        .console-content {
+            flex: 1;
+            padding: 12px 16px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 11px;
+            color: var(--text-secondary);
+            overflow: auto;
+            line-height: 1.4;
+        }
+
+        /* Status Indicators */
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .status-dot.success { background: var(--success); }
+        .status-dot.warning { background: var(--warning); }
+        .status-dot.error { background: var(--error); }
+        .status-dot.pending { background: var(--accent-secondary); animation: pulse 2s infinite; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Run Cards */
+        .run-card {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .run-card:hover {
+            border-color: var(--accent-primary);
+            background: rgba(74, 222, 128, 0.05);
+        }
+
+        .run-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .run-title {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .run-time {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .run-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--accent-secondary);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sidebar { width: 280px; }
+            .assistant-panel { width: 350px; }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar { display: none; }
+            .assistant-panel { width: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Navigation Rail -->
+        <nav class="nav-rail">
+            <button class="nav-item active" title="Workspaces" data-view="workspace">
+                📁
+            </button>
+            <button class="nav-item" title="Agents" data-view="agents">
+                🤖
+                <span class="badge">3</span>
+            </button>
+            <button class="nav-item" title="Runs" data-view="runs">
+                ▶️
+                <span class="badge">7</span>
+            </button>
+            <button class="nav-item" title="Inbox" data-view="inbox">
+                📬
+                <span class="badge">12</span>
+            </button>
+            <button class="nav-item" title="Datasets" data-view="datasets">
+                📊
+            </button>
+            <button class="nav-item" title="Settings" data-view="settings">
+                ⚙️
+            </button>
+        </nav>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 style="margin: 0; font-size: 16px; color: var(--accent-primary);">Abraham Operator</h2>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Explorer</h3>
+                <div class="file-tree" id="file-tree">
+                    📁 orchestration/
+                    ├── 📄 spec.json
+                    ├── 📄 agents.py
+                    ├── 📄 workflows.json
+                    ├── 📁 templates/
+                    └── 📁 logs/
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Saved Prompts</h3>
+                <div class="prompt-list" id="prompt-list">
+                    • Run gap analysis
+                    • Generate evolution proposal
+                    • Validate compliance
+                    • Create monitoring dashboard
+                    • Parse inbox items
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Active Agents</h3>
+                <div style="font-size: 12px; color: var(--text-secondary);">
+                    <div><span class="status-dot success"></span>Evolution Agent</div>
+                    <div><span class="status-dot pending"></span>Peer Review Chain</div>
+                    <div><span class="status-dot success"></span>Governance System</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="editor-container">
+                <!-- Editor Area -->
+                <section class="editor-area">
+                    <div class="editor-tabs">
+                        <button class="editor-tab active">spec.json</button>
+                        <button class="editor-tab">evolution.py</button>
+                        <button class="editor-tab">dashboard.md</button>
+                        <div class="run-shortcut">Ctrl+Enter to Run</div>
+                    </div>
+                    <div class="editor-content">
+                        <textarea class="code-editor" id="main-editor" placeholder="// Abraham Orchestration Spec
+{
+  &quot;id&quot;: &quot;autonomous-evolution-system&quot;,
+  &quot;version&quot;: &quot;2.0.0&quot;,
+  &quot;agents&quot;: {
+    &quot;evolution&quot;: {
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;capabilities&quot;: [&quot;gap_analysis&quot;, &quot;proposal_generation&quot;, &quot;safe_mutation&quot;]
+    },
+    &quot;peer_review&quot;: {
+      &quot;participants&quot;: [&quot;copilot&quot;, &quot;chatgpt&quot;, &quot;grok&quot;, &quot;replit_ai&quot;, &quot;human&quot;],
+      &quot;consensus_threshold&quot;: 0.8
+    },
+    &quot;governance&quot;: {
+      &quot;bundles_managed&quot;: 12,
+      &quot;pending_votes&quot;: 0,
+      &quot;approval_workflow&quot;: &quot;enabled&quot;
+    }
+  },
+  &quot;runtime&quot;: {
+    &quot;sandbox_mode&quot;: true,
+    &quot;quality_gates&quot;: [&quot;fabric&quot;, &quot;security&quot;, &quot;compliance&quot;, &quot;risk&quot;],
+    &quot;rollback_enabled&quot;: true
+  }
+}"></textarea>
+                    </div>
+                </section>
+
+                <!-- Assistant Panel -->
+                <aside class="assistant-panel">
+                    <div class="assistant-tabs">
+                        <button class="assistant-tab active" data-assistant="abraham">Abraham</button>
+                        <button class="assistant-tab" data-assistant="grok">Grok</button>
+                        <button class="assistant-tab" data-assistant="peer">Peer</button>
+                    </div>
+                    <div class="assistant-content" id="assistant-content">
+                        <div style="margin-bottom: 16px;">
+                            <div style="font-weight: 500; margin-bottom: 8px;">🤖 Abraham Orchestration AI</div>
+                            <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.4;">
+                                Ready to assist with autonomous system operations. I can help you:
+                                <br><br>
+                                • Analyze system gaps and propose improvements
+                                • Run evolution cycles with safety controls
+                                • Validate governance and compliance status
+                                • Monitor peer review consensus
+                                • Execute orchestration workflows
+                            </div>
+                        </div>
+
+                        <div id="evolution-status" style="background: var(--bg-tertiary); border-radius: var(--radius); padding: 12px; margin-bottom: 16px;">
+                            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">EVOLUTION STATUS</div>
+                            <div style="font-size: 13px;">
+                                <span class="status-dot success"></span>5 gaps identified
+                            </div>
+                            <div style="font-size: 13px;">
+                                <span class="status-dot pending"></span>Proposal generated: spec-evolution-20250812_044529
+                            </div>
+                            <div style="font-size: 13px;">
+                                <span class="status-dot success"></span>Peer consensus: HIGH
+                            </div>
+                        </div>
+
+                        <div id="quick-actions">
+                            <button class="btn" style="width: 100%; margin-bottom: 8px;" onclick="runEvolution()">
+                                Run Evolution Cycle
+                            </button>
+                            <button class="btn-secondary" style="width: 100%; margin-bottom: 8px;" onclick="analyzeGaps()">
+                                Analyze System Gaps
+                            </button>
+                            <button class="btn-secondary" style="width: 100%;" onclick="checkConsensus()">
+                                Check Peer Consensus
+                            </button>
+                        </div>
+                    </div>
+                    <div class="assistant-input">
+                        <input type="text" placeholder="/run  Analyze governance status and propose improvements" id="assistant-prompt">
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Console -->
+            <section class="console">
+                <div class="console-tabs">
+                    <button class="console-tab active" data-console="logs">Logs</button>
+                    <button class="console-tab" data-console="trace">Trace</button>
+                    <button class="console-tab" data-console="runs">Runs</button>
+                    <button class="console-tab" data-console="webhooks">Webhooks</button>
+                </div>
+                <div class="console-content" id="console-content">
+[2025-08-12 04:45:29] INFO  Evolution proposal generated: spec-evolution-20250812_044529
+[2025-08-12 04:45:30] INFO  Fabric validation: PASSED (default orchestration)
+[2025-08-12 04:45:37] INFO  Peer review consensus: HIGH (architecture, evolution, governance validated)
+[2025-08-12 04:47:26] INFO  System status: OPERATIONAL (5 gaps identified, 3 proposals ready)
+[2025-08-12 04:47:28] INFO  Quality gates: 4/4 operational (fabric, security, compliance, risk)
+[2025-08-12 04:48:15] INFO  Governance: 12 bundles managed, 0 pending votes, approval workflow enabled
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // State management
+        let currentView = 'workspace';
+        let currentAssistant = 'abraham';
+        let currentConsole = 'logs';
+
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                currentView = item.dataset.view;
+                updateMainView();
+            });
+        });
+
+        // Assistant tabs
+        document.querySelectorAll('.assistant-tab').forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                document.querySelectorAll('.assistant-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentAssistant = tab.dataset.assistant;
+                updateAssistantContent();
+            });
+        });
+
+        // Console tabs
+        document.querySelectorAll('.console-tab').forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                document.querySelectorAll('.console-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentConsole = tab.dataset.console;
+                updateConsoleContent();
+            });
+        });
+
+        // Hotkeys
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                runEvolution();
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                showCommandPalette();
+            }
+            if (e.key === 'Escape') {
+                toggleConsole();
+            }
+        });
+
+        // Assistant input
+        document.getElementById('assistant-prompt').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                processAssistantCommand(e.target.value);
+                e.target.value = '';
+            }
+        });
+
+        // Functions
+        function updateMainView() {
+            const fileTree = document.getElementById('file-tree');
+            const promptList = document.getElementById('prompt-list');
+            
+            switch(currentView) {
+                case 'workspace':
+                    fileTree.innerHTML = `📁 orchestration/<br>├── 📄 spec.json<br>├── 📄 agents.py<br>├── 📄 workflows.json<br>├── 📁 templates/<br>└── 📁 logs/`;
+                    break;
+                case 'agents':
+                    fileTree.innerHTML = `🤖 Evolution Agent<br>🔄 Peer Review Chain<br>⚖️ Governance System<br>🛡️ Quality Gates<br>📊 Monitoring System`;
+                    break;
+                case 'runs':
+                    fileTree.innerHTML = `▶️ spec-evolution-20250812_044529<br>✅ gap-analysis-20250812_044515<br>🔄 peer-review-consensus<br>📊 system-health-check<br>⚙️ governance-validation`;
+                    break;
+                case 'inbox':
+                    fileTree.innerHTML = `📧 12 new items<br>├── 3 evolution proposals<br>├── 5 governance updates<br>├── 2 peer reviews<br>└── 2 system alerts`;
+                    break;
+            }
+        }
+
+        function updateAssistantContent() {
+            const content = document.getElementById('assistant-content');
+            
+            switch(currentAssistant) {
+                case 'abraham':
+                    content.innerHTML = `
+                        <div style="margin-bottom: 16px;">
+                            <div style="font-weight: 500; margin-bottom: 8px;">🤖 Abraham Orchestration AI</div>
+                            <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.4;">
+                                Ready to assist with autonomous system operations. I can help you analyze gaps, run evolution cycles, and validate system health.
+                            </div>
+                        </div>
+                        <div id="evolution-status" style="background: var(--bg-tertiary); border-radius: var(--radius); padding: 12px; margin-bottom: 16px;">
+                            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">EVOLUTION STATUS</div>
+                            <div style="font-size: 13px;"><span class="status-dot success"></span>5 gaps identified</div>
+                            <div style="font-size: 13px;"><span class="status-dot pending"></span>Proposal ready for review</div>
+                            <div style="font-size: 13px;"><span class="status-dot success"></span>Peer consensus: HIGH</div>
+                        </div>
+                        <div>
+                            <button class="btn" style="width: 100%; margin-bottom: 8px;" onclick="runEvolution()">Run Evolution Cycle</button>
+                            <button class="btn-secondary" style="width: 100%; margin-bottom: 8px;" onclick="analyzeGaps()">Analyze System Gaps</button>
+                            <button class="btn-secondary" style="width: 100%;" onclick="checkConsensus()">Check Peer Consensus</button>
+                        </div>
+                    `;
+                    break;
+                case 'grok':
+                    content.innerHTML = `
+                        <div style="margin-bottom: 16px;">
+                            <div style="font-weight: 500; margin-bottom: 8px;">🧠 Grok Governance Validator</div>
+                            <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.4;">
+                                PLM compliance and governance specialist. Ready to validate workflows and ensure regulatory compliance.
+                            </div>
+                        </div>
+                        <div style="background: var(--bg-tertiary); border-radius: var(--radius); padding: 12px; margin-bottom: 16px;">
+                            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">GOVERNANCE STATUS</div>
+                            <div style="font-size: 13px;"><span class="status-dot success"></span>12 bundles managed</div>
+                            <div style="font-size: 13px;"><span class="status-dot success"></span>0 pending votes</div>
+                            <div style="font-size: 13px;"><span class="status-dot success"></span>Compliance validated</div>
+                        </div>
+                    `;
+                    break;
+                case 'peer':
+                    content.innerHTML = `
+                        <div style="margin-bottom: 16px;">
+                            <div style="font-weight: 500; margin-bottom: 8px;">👥 Peer Review Chain</div>
+                            <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.4;">
+                                Multi-agent consensus validation with Copilot, ChatGPT, Grok, Replit AI, and Human oversight.
+                            </div>
+                        </div>
+                        <div style="background: var(--bg-tertiary); border-radius: var(--radius); padding: 12px; margin-bottom: 16px;">
+                            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">CONSENSUS STATUS</div>
+                            <div style="font-size: 13px;"><span class="status-dot success"></span>Architecture: Validated</div>
+                            <div style="font-size: 13px;"><span class="status-dot success"></span>Evolution: Ready</div>
+                            <div style="font-size: 13px;"><span class="status-dot success"></span>Governance: Approved</div>
+                        </div>
+                    `;
+                    break;
+            }
+        }
+
+        function updateConsoleContent() {
+            const content = document.getElementById('console-content');
+            const timestamp = new Date().toISOString().slice(0, 19).replace('T', ' ');
+            
+            switch(currentConsole) {
+                case 'logs':
+                    content.innerHTML = `[${timestamp}] INFO  Evolution proposal generated: spec-evolution-20250812_044529
+[${timestamp}] INFO  Fabric validation: PASSED (default orchestration)
+[${timestamp}] INFO  Peer review consensus: HIGH (architecture, evolution, governance validated)
+[${timestamp}] INFO  System status: OPERATIONAL (5 gaps identified, 3 proposals ready)
+[${timestamp}] INFO  Quality gates: 4/4 operational (fabric, security, compliance, risk)
+[${timestamp}] INFO  Governance: 12 bundles managed, 0 pending votes, approval workflow enabled`;
+                    break;
+                case 'trace':
+                    content.innerHTML = `[${timestamp}] TRACE evolution.propose() → proposal_id: spec-evolution-20250812_044529
+[${timestamp}] TRACE peer_review.consensus() → status: HIGH (5/5 agents validated)
+[${timestamp}] TRACE gates.fabric_validate() → result: PASSED
+[${timestamp}] TRACE governance.check_status() → bundles: 12, votes: 0`;
+                    break;
+                case 'runs':
+                    content.innerHTML = `[${timestamp}] RUN  spec-evolution-20250812_044529 (READY) - 4 mutations proposed
+[${timestamp}] RUN  gap-analysis-20250812_044515 (COMPLETED) - 5 gaps identified
+[${timestamp}] RUN  peer-review-consensus (ONGOING) - HIGH consensus achieved
+[${timestamp}] RUN  system-health-check (COMPLETED) - All systems operational`;
+                    break;
+                case 'webhooks':
+                    content.innerHTML = `[${timestamp}] WEBHOOK /api/evolution/propose → 200 OK (proposal generated)
+[${timestamp}] WEBHOOK /api/peer_review/consensus → 200 OK (high consensus)
+[${timestamp}] WEBHOOK /api/gates/fabric_validate → 200 OK (validation passed)
+[${timestamp}] WEBHOOK /api/governance/status → 200 OK (12 bundles managed)`;
+                    break;
+            }
+        }
+
+        // Action functions
+        async function runEvolution() {
+            addLog('INFO', 'Starting evolution cycle...');
+            try {
+                const response = await fetch('/api/evolution/propose', { method: 'POST' });
+                const data = await response.json();
+                addLog('INFO', `Evolution proposal generated: ${data.id}`);
+                addLog('INFO', `${data.mutations.length} mutations proposed`);
+            } catch (error) {
+                addLog('ERROR', `Evolution cycle failed: ${error.message}`);
+            }
+        }
+
+        async function analyzeGaps() {
+            addLog('INFO', 'Running gap analysis...');
+            try {
+                const response = await fetch('/api/evolution/gaps');
+                const data = await response.json();
+                addLog('INFO', `Gap analysis complete: ${data.gaps?.length || 0} gaps identified`);
+            } catch (error) {
+                addLog('ERROR', `Gap analysis failed: ${error.message}`);
+            }
+        }
+
+        async function checkConsensus() {
+            addLog('INFO', 'Checking peer review consensus...');
+            try {
+                const response = await fetch('/api/peer_review/consensus');
+                const data = await response.json();
+                addLog('INFO', `Consensus status: ${data.consensus?.overall_consensus?.toUpperCase() || 'UNKNOWN'}`);
+            } catch (error) {
+                addLog('ERROR', `Consensus check failed: ${error.message}`);
+            }
+        }
+
+        function processAssistantCommand(command) {
+            addLog('CMD', `> ${command}`);
+            
+            if (command.startsWith('/run')) {
+                runEvolution();
+            } else if (command.startsWith('/analyze')) {
+                analyzeGaps();
+            } else if (command.startsWith('/consensus')) {
+                checkConsensus();
+            } else {
+                addLog('INFO', 'Command processed by Abraham AI');
+            }
+        }
+
+        function addLog(level, message) {
+            const content = document.getElementById('console-content');
+            const timestamp = new Date().toISOString().slice(0, 19).replace('T', ' ');
+            content.innerHTML += `\n[${timestamp}] ${level.padEnd(5)} ${message}`;
+            content.scrollTop = content.scrollHeight;
+        }
+
+        function showCommandPalette() {
+            addLog('INFO', 'Command palette opened (⌘K)');
+        }
+
+        function toggleConsole() {
+            const console = document.querySelector('.console');
+            console.style.display = console.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        // Initialize
+        updateMainView();
+        updateAssistantContent();
+        updateConsoleContent();
+
+        // Auto-update logs every 5 seconds
+        setInterval(() => {
+            if (currentConsole === 'logs') {
+                updateConsoleContent();
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

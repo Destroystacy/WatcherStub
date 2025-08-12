@@ -11,7 +11,7 @@ from pathlib import Path
 # Add the current directory to Python path
 sys.path.insert(0, str(Path(__file__).parent))
 
-from flask import Flask, jsonify, render_template_string
+from flask import Flask, jsonify, render_template_string, render_template
 from flask_cors import CORS
 
 # Initialize Flask app
@@ -415,6 +415,11 @@ def api_agents():
             "error": str(e),
             "timestamp": datetime.now().isoformat()
         }), 500
+
+@app.route('/operator')
+def operator_interface():
+    """Abraham Operator - Agent-facing interface inspired by Replit design"""
+    return render_template('operator.html')
 
 if __name__ == '__main__':
     # Get port from environment variable or default to 5000
