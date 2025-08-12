@@ -14,8 +14,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from flask import Flask, jsonify, render_template_string, render_template
 from flask_cors import CORS
 
-# Initialize Flask app
-app = Flask(__name__)
+# Initialize Flask app with static file serving
+app = Flask(__name__, static_folder='static', static_url_path='/static')
 CORS(app)
 
 # Import and register enhanced API endpoints

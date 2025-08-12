@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { 
+  color-scheme: dark; 
+}
+
+html, body, #root { 
+  height: 100%; 
+  background-color: #160A0A;
+  color: #E7DCAB;
+  font-family: 'Inter Tight', Inter, system-ui, sans-serif;
+}
+
+.font-mono { 
+  font-family: 'JetBrains Mono', 'SF Mono', 'Monaco', monospace; 
+}
+
+.font-sans { 
+  font-family: 'Inter Tight', 'Inter', system-ui, sans-serif; 
+}
+
+/* Enhanced mobile styles */
+.mobile-chat-container {
+  background: linear-gradient(135deg, #160A0A 0%, #241112 100%);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+
+.action-card {
+  background: #241112;
+  border: 1px solid #3A1E20;
+  border-radius: 16px;
+  transition: all 0.2s ease;
+}
+
+.action-card:hover {
+  background: #2C1718;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+
+.chat-input {
+  background: #2C1718;
+  border: 1px solid #3A1E20;
+  border-radius: 22px;
+  color: #E7DCAB;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: #C7A96B;
+  box-shadow: 0 0 0 2px rgba(199, 169, 107, 0.2);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
