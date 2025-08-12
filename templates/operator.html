@@ -691,7 +691,9 @@
                         <div>
                             <button class="btn" style="width: 100%; margin-bottom: 8px;" onclick="runEvolution()">Run Evolution Cycle</button>
                             <button class="btn-secondary" style="width: 100%; margin-bottom: 8px;" onclick="analyzeGaps()">Analyze System Gaps</button>
-                            <button class="btn-secondary" style="width: 100%;" onclick="checkConsensus()">Check Peer Consensus</button>
+                            <button class="btn-secondary" style="width: 100%; margin-bottom: 8px;" onclick="checkConsensus()">Check Peer Consensus</button>
+                            <button class="btn" style="width: 100%; background: var(--warning); margin-bottom: 8px;" onclick="optimizePerformance()">🚀 One-Click Optimize</button>
+                            <button class="btn-secondary" style="width: 100%;" onclick="getPerformanceReport()">📊 Performance Report</button>
                         </div>
                     `;
                     break;
@@ -777,6 +779,98 @@
             }
         }
 
+        async function optimizePerformance() {
+            addLog('INFO', 'Starting one-click performance optimization...');
+            try {
+                const response = await fetch('/api/performance/quick-optimize', { method: 'POST' });
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    addLog('SUCCESS', `Applied ${data.applied_optimizations.length} optimizations`);
+                    addLog('INFO', `${data.summary.manual_review_required} suggestions require manual review`);
+                    
+                    // Update performance metrics in UI
+                    updatePerformanceMetrics();
+                    
+                    // Show optimization results
+                    if (data.applied_optimizations.length > 0) {
+                        data.applied_optimizations.forEach(opt => {
+                            addLog('INFO', `✓ ${opt.suggestion}: ${opt.details}`);
+                        });
+                    }
+                } else {
+                    addLog('ERROR', `Optimization failed: ${data.message}`);
+                }
+            } catch (error) {
+                addLog('ERROR', `Performance optimization failed: ${error.message}`);
+            }
+        }
+
+        async function getPerformanceReport() {
+            addLog('INFO', 'Generating performance report...');
+            try {
+                const response = await fetch('/api/performance/report');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    const report = data.report;
+                    addLog('INFO', `System Health: ${report.system_health.toUpperCase()}`);
+                    addLog('INFO', `Performance Score: ${report.performance_score}/100`);
+                    addLog('INFO', `Found ${report.optimization_opportunities.total_suggestions} optimization opportunities`);
+                    
+                    // Show top recommendations
+                    report.recommended_actions.slice(0, 3).forEach((rec, index) => {
+                        addLog('SUGGEST', `${index + 1}. ${rec.title} (${rec.priority} priority)`);
+                    });
+                } else {
+                    addLog('ERROR', `Report generation failed: ${data.message}`);
+                }
+            } catch (error) {
+                addLog('ERROR', `Performance report failed: ${error.message}`);
+            }
+        }
+
+        async function updatePerformanceMetrics() {
+            try {
+                const response = await fetch('/api/performance/metrics/live');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    const metrics = data.metrics;
+                    
+                    // Update the evolution status section with performance data
+                    const statusElement = document.getElementById('evolution-status');
+                    if (statusElement) {
+                        const performanceHtml = `
+                            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">SYSTEM PERFORMANCE</div>
+                            <div style="font-size: 13px;">
+                                <span class="status-dot ${getHealthStatusClass(metrics.system_health)}"></span>CPU: ${metrics.cpu_usage.toFixed(1)}%
+                            </div>
+                            <div style="font-size: 13px;">
+                                <span class="status-dot ${getHealthStatusClass(metrics.system_health)}"></span>Memory: ${metrics.memory_usage.toFixed(1)}%
+                            </div>
+                            <div style="font-size: 13px;">
+                                <span class="status-dot ${getHealthStatusClass(metrics.system_health)}"></span>API Response: ${metrics.api_response_time}ms
+                            </div>
+                        `;
+                        statusElement.innerHTML = performanceHtml;
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to update performance metrics:', error);
+            }
+        }
+
+        function getHealthStatusClass(health) {
+            switch(health) {
+                case 'excellent': return 'success';
+                case 'good': return 'success';
+                case 'warning': return 'warning';
+                case 'critical': return 'error';
+                default: return 'pending';
+            }
+        }
+
         async function analyzeGaps() {
             addLog('INFO', 'Running gap analysis...');
             try {
@@ -834,12 +928,20 @@
         updateAssistantContent();
         updateConsoleContent();
 
+        // Initial performance metrics load
+        updatePerformanceMetrics();
+
         // Auto-update logs every 5 seconds
         setInterval(() => {
             if (currentConsole === 'logs') {
                 updateConsoleContent();
             }
         }, 5000);
+
+        // Auto-update performance metrics every 10 seconds
+        setInterval(() => {
+            updatePerformanceMetrics();
+        }, 10000);
     </script>
 </body>
 </html>

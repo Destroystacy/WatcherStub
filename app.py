@@ -30,12 +30,14 @@ try:
     from server.api_evolution import evolution_bp
     from server.api_peer_review import peer_review_bp
     from server.api_gates import gates_bp
+    from server.api_performance import performance_bp
     app.register_blueprint(audit_bp)
     app.register_blueprint(multisig_bp)
     app.register_blueprint(governance_bp)
     app.register_blueprint(evolution_bp)
     app.register_blueprint(peer_review_bp)
     app.register_blueprint(gates_bp)
+    app.register_blueprint(performance_bp)
 except ImportError:
     print("Warning: Enhanced API endpoints not available")
 
